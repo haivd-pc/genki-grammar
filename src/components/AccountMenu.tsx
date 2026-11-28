@@ -92,7 +92,7 @@ export function AccountMenu({ account }: { account: AccountController }) {
     return (
       <div
         aria-label="Đang kiểm tra trạng thái đăng nhập"
-        className="inline-flex items-center justify-center h-9 w-9 sm:w-auto sm:px-3 rounded-lg border border-hairline bg-paper text-ink-subtle"
+        className="inline-flex items-center justify-center h-[34px] w-9 sm:w-[106px] rounded-lg border border-hairline bg-paper text-ink-subtle shrink-0"
       >
         <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
       </div>
@@ -191,12 +191,7 @@ export function AccountMenu({ account }: { account: AccountController }) {
                 : 'bg-sage-tint/60 border-sage-border text-sage-ink'
             }`}
           >
-            {syncState === 'syncing' || syncState === 'loading' ? (
-              <>
-                <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 mt-0.5" aria-hidden="true" />
-                <span>Đang đồng bộ tiến độ lên tài khoản Google...</span>
-              </>
-            ) : syncState === 'error' ? (
+            {syncState === 'error' ? (
               <>
                 <CloudAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
                 <span className="leading-snug">
@@ -205,7 +200,11 @@ export function AccountMenu({ account }: { account: AccountController }) {
               </>
             ) : (
               <>
-                <Check className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                {syncState === 'syncing' || syncState === 'loading' ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 mt-0.5" aria-hidden="true" />
+                ) : (
+                  <Check className="w-3.5 h-3.5 shrink-0 mt-0.5" aria-hidden="true" />
+                )}
                 <span>Tiến độ học đang tự động đồng bộ theo tài khoản Google.</span>
               </>
             )}

@@ -1,7 +1,6 @@
 import {
   ArrowRight,
   Check,
-  CheckCircle2,
   Flame,
   Minus,
   Plus,
@@ -146,38 +145,6 @@ export function StudyProgressTracker({
       aria-label="Tiến độ hoàn thành ngữ pháp"
       className="bg-surface paper-sheet border border-hairline rounded-2xl p-6 sm:p-7 space-y-6"
     >
-      {/* Goal-Met Progress Notification Banner */}
-      {daily.goalMet && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3.5 rounded-xl bg-sage-tint border border-sage-border"
-        >
-          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
-            <CheckCircle2
-              className="w-5 h-5 text-sage-ink shrink-0 mt-0.5 sm:mt-0"
-              aria-hidden="true"
-            />
-            <div className="text-sm text-ink leading-snug">
-              <strong className="font-semibold text-sage-ink">
-                Hoàn thành mục tiêu hôm nay!
-              </strong>{' '}
-              <span className="text-ink-secondary tabular-nums">
-                Bạn đã ôn {daily.reviewedToday}/{daily.goal} mục ngữ pháp trong ngày
-                {daily.streakDays > 1 ? ` · Chuỗi ${daily.streakDays} ngày liên tiếp` : ''}.
-              </span>
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setEditingGoal((v) => !v)}
-            className="text-xs font-medium text-sage-ink hover:underline whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
-          >
-            {editingGoal ? 'Đóng chỉnh mục tiêu' : 'Nâng mục tiêu'}
-          </button>
-        </div>
-      )}
-
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
         {/* Left: Circular Progress Ring + Motivation Summary */}
         <div className="lg:col-span-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -433,10 +400,14 @@ export function StudyProgressTracker({
               type="button"
               onClick={() => setEditingGoal((v) => !v)}
               aria-expanded={editingGoal}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-ink-secondary bg-paper border border-hairline-strong rounded-lg hover:border-indigo-ink/50 hover:text-indigo-ink transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium border rounded-lg transition-colors whitespace-nowrap shrink-0 tabular-nums cursor-pointer ${
+                editingGoal
+                  ? 'bg-indigo-tint text-indigo-ink border-indigo-border'
+                  : 'text-ink-secondary bg-paper border-hairline-strong hover:border-indigo-ink/50 hover:text-indigo-ink'
+              }`}
             >
               <SlidersHorizontal className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span>{editingGoal ? 'Xong' : `Đặt mục tiêu (${daily.goal}/ngày)`}</span>
+              <span>Mục tiêu: {daily.goal}/ngày</span>
             </button>
           </div>
 

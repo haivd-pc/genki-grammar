@@ -92,23 +92,31 @@ export function Header({
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeTab === item.id;
-            const label =
-              item.id === 'bookmarks' && bookmarkCount > 0
-                ? `${item.label} (${bookmarkCount})`
-                : item.label;
+            const hasBookmarks = item.id === 'bookmarks' && bookmarkCount > 0;
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleNav(item.id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative h-14 inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer tabular-nums ${
+                aria-label={
+                  hasBookmarks ? `${item.label} (${bookmarkCount} mục)` : item.label
+                }
+                className={`relative h-14 inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   isActive
                     ? 'text-indigo-ink'
                     : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                {label}
+                <span className="relative">
+                  {item.label}
+                  {hasBookmarks && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute -top-0.5 -right-2 w-1.5 h-1.5 rounded-full bg-indigo-ink"
+                    />
+                  )}
+                </span>
                 {isActive && (
                   <span
                     aria-hidden="true"

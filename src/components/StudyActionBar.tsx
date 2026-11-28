@@ -1,4 +1,4 @@
-import { Bookmark, Check, Clock, RotateCcw, StickyNote } from 'lucide-react';
+import { Bookmark, Check, Clock, Eye, EyeOff, RotateCcw, StickyNote } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ItemStudyRecord, ReadingFontScale, StudyStatus } from '../types/grammar';
 import { computeSrsInfo, formatShortDateVi } from '../utils/bookmarks';
@@ -9,6 +9,8 @@ interface StudyActionBarProps {
   section: 'A' | 'B' | 'C';
   record?: ItemStudyRecord;
   fontScale: ReadingFontScale;
+  recallMode?: boolean;
+  onToggleRecallMode?: () => void;
   onToggleBookmark: (id: string, section: 'A' | 'B' | 'C') => void;
   onChangeStatus: (id: string, section: 'A' | 'B' | 'C', status: StudyStatus) => void;
   onConfirmSrsReview: (id: string, section: 'A' | 'B' | 'C') => void;
@@ -28,6 +30,8 @@ export function StudyActionBar({
   section,
   record,
   fontScale,
+  recallMode = false,
+  onToggleRecallMode,
   onToggleBookmark,
   onChangeStatus,
   onConfirmSrsReview,
@@ -43,12 +47,18 @@ export function StudyActionBar({
   const [draftNote, setDraftNote] = useState(savedNote);
   const [justSaved, setJustSaved] = useState(false);
 
-  // Sync draft when switching to a different grammar item
+  // Only reset panel open state when switching to a different grammar item
   useEffect(() => {
     setDraftNote(savedNote);
     setNoteOpen(savedNote.trim().length > 0);
     setJustSaved(false);
-  }, [itemId, savedNote]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [itemId]);
+
+  // Sync draft text if external sync updates savedNote without ever closing an open editor
+  useEffect(() => {
+    setDraftNote((prev) => (prev === savedNote ? prev : savedNote));
+  }, [savedNote]);
 
   const handleNoteChange = (val: string) => {
     setDraftNote(val);
@@ -66,6 +76,7 @@ export function StudyActionBar({
             onClick={() => onToggleBookmark(itemId, section)}
             aria-pressed={bookmarked}
             aria-label={bookmarked ? `Bỏ lưu dấu trang ${itemLabel}` : `Lưu dấu trang ${itemLabel}`}
+            title={bookmarked ? 'Đã lưu dấu trang — bấm để bỏ lưu' : 'Lưu dấu trang'}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               bookmarked
                 ? 'bg-ochre-tint text-ochre-ink border-ochre-border'
@@ -73,11 +84,11 @@ export function StudyActionBar({
             }`}
           >
             <Bookmark
-              className="w-3.5 h-3.5"
+              className="w-3.5 h-3.5 shrink-0"
               fill={bookmarked ? 'currentColor' : 'none'}
               aria-hidden="true"
             />
-            <span>{bookmarked ? 'Đã lưu dấu trang' : 'Lưu dấu trang'}</span>
+            <span>Dấu trang</span>
           </button>
 
           {/* Study Status Segmented Control */}
@@ -94,14 +105,14 @@ export function StudyActionBar({
                   type="button"
                   onClick={() => onChangeStatus(itemId, section, opt.id)}
                   aria-pressed={active}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? opt.id === 'mastered'
-                        ? 'bg-sage-tint text-sage-ink border border-sage-border'
+                        ? 'bg-sage-tint text-sage-ink border-sage-border'
                         : opt.id === 'review'
-                          ? 'bg-indigo-tint text-indigo-ink border border-indigo-border'
-                          : 'bg-surface text-ink shadow-2xs'
-                      : 'text-ink-muted hover:text-ink'
+                          ? 'bg-indigo-tint text-indigo-ink border-indigo-border'
+                          : 'bg-surface text-ink border-hairline-strong shadow-2xs'
+                      : 'border-transparent text-ink-muted hover:text-ink'
                   }`}
                 >
                   {opt.label}
@@ -110,19 +121,47 @@ export function StudyActionBar({
             })}
           </div>
 
+          {/* Active Recall Mode Toggle */}
+          {onToggleRecallMode && (
+            <button
+              type="button"
+              onClick={onToggleRecallMode}
+              aria-pressed={recallMode}
+              title="Ẩn công thức và nghĩa tiếng Việt để tự kiểm tra (Phím H)"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                recallMode
+                  ? 'bg-indigo-ink text-surface border-indigo-ink'
+                  : 'bg-surface text-ink-secondary border-hairline-strong hover:border-indigo-ink/40 hover:text-ink'
+              }`}
+            >
+              {recallMode ? (
+                <EyeOff className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Eye className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              )}
+              <span>Tự kiểm tra</span>
+            </button>
+          )}
+
           {/* Note Toggle */}
           <button
             type="button"
             onClick={() => setNoteOpen((v) => !v)}
             aria-expanded={noteOpen}
+            title={savedNote.trim().length > 0 ? 'Đã có ghi chú cá nhân' : 'Thêm ghi chú cá nhân'}
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               noteOpen || savedNote.trim().length > 0
                 ? 'bg-indigo-tint/70 text-indigo-ink border-indigo-border'
                 : 'bg-surface text-ink-secondary border-hairline-strong hover:text-ink'
             }`}
           >
-            <StickyNote className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{savedNote.trim().length > 0 ? 'Ghi chú (đã có)' : 'Ghi chú cá nhân'}</span>
+            <span className="relative inline-flex shrink-0" aria-hidden="true">
+              <StickyNote className="w-3.5 h-3.5" />
+              {savedNote.trim().length > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-indigo-ink" />
+              )}
+            </span>
+            <span>Ghi chú</span>
           </button>
         </div>
 
@@ -146,10 +185,10 @@ export function StudyActionBar({
               aria-label={opt.title}
               aria-pressed={fontScale === opt.id}
               onClick={() => onChangeFontScale(opt.id)}
-              className={`px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+              className={`w-8 py-1 text-xs font-medium rounded-md border transition-colors text-center cursor-pointer ${
                 fontScale === opt.id
-                  ? 'bg-surface text-indigo-ink border border-hairline-strong'
-                  : 'text-ink-muted hover:text-ink'
+                  ? 'bg-surface text-indigo-ink border-hairline-strong'
+                  : 'border-transparent text-ink-muted hover:text-ink'
               }`}
             >
               {opt.label}
@@ -209,16 +248,19 @@ export function StudyActionBar({
       {/* Collapsible Personal Note Area */}
       {noteOpen && (
         <div className="pt-1">
-          <div className="flex items-center justify-between mb-1.5">
+          <div className="flex items-center justify-between min-h-5 mb-1.5">
             <label htmlFor={`note-${itemId}`} className="text-xs font-medium text-ink-muted">
               Ghi chú học tập cho {itemId}
             </label>
-            {justSaved && (
-              <span className="inline-flex items-center gap-1 text-xs text-sage-ink">
-                <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                Đã tự động lưu
-              </span>
-            )}
+            <span
+              aria-live="polite"
+              className={`inline-flex items-center gap-1 text-xs text-sage-ink transition-opacity duration-200 ${
+                justSaved ? 'opacity-100' : 'opacity-0 pointer-events-none'
+              }`}
+            >
+              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+              Đã lưu
+            </span>
           </div>
           <textarea
             id={`note-${itemId}`}

@@ -82,7 +82,7 @@ export function WeeklyProgressChart({
   return (
     <section
       aria-label="Biểu đồ tiến độ hoàn thành ngữ pháp 7 ngày qua"
-      className="bg-surface paper-sheet border border-hairline rounded-2xl p-6 sm:p-7 space-y-5"
+      className="bg-surface paper-sheet border border-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 h-full"
     >
       {/* Header Row: Title + Quiet 7-Day Metrics */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -221,9 +221,9 @@ export function WeeklyProgressChart({
           <button
             type="button"
             onClick={() => onNavigate({ tab: 'grammarA', itemId: 'A-L01-01' })}
-            className="inline-flex items-center gap-1 font-medium text-indigo-ink hover:underline self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center gap-1 font-medium text-indigo-ink hover:underline self-start sm:self-auto whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Đánh dấu mục đầu tiên để ghi nhận</span>
+            <span>Bắt đầu mục đầu tiên</span>
             <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           </button>
         ) : (

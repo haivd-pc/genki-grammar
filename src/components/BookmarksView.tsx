@@ -14,17 +14,20 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { getItemSummary } from '../data/grammarData';
 import type { NavTarget, StudyStatus, StudyStoreState } from '../types/grammar';
 import {
-  computeSrsInfo,
   computeStudyStats,
   getDueSrsRecords,
   parseStudyState,
   serializeStudyState,
 } from '../utils/bookmarks';
-import { normalizeQuery } from '../utils/search';
+import {
+  buildStableBookmarksEntries,
+  type BookmarkKindFilter,
+  type BookmarkSectionFilter,
+} from '../utils/stableList';
 import { GoogleMark, type AccountController } from './AccountMenu';
 
 interface BookmarksViewProps {
@@ -54,44 +57,40 @@ export function BookmarksView({
   onImportState,
   onResetAll,
 }: BookmarksViewProps) {
-  const [sectionFilter, setSectionFilter] = useState<'ALL' | 'A' | 'B' | 'C'>('ALL');
-  const [kindFilter, setKindFilter] = useState<'all' | 'due' | 'bookmarked' | 'review' | 'mastered' | 'notes'>('all');
+  const [sectionFilter, setSectionFilter] = useState<BookmarkSectionFilter>('ALL');
+  const [kindFilter, setKindFilter] = useState<BookmarkKindFilter>('all');
   const [query, setQuery] = useState('');
+  const [pinnedIds, setPinnedIds] = useState<Set<string>>(() => new Set());
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  // Reset in-place pins whenever user intentionally switches filter or search query
+  useEffect(() => {
+    setPinnedIds((prev) => (prev.size === 0 ? prev : new Set()));
+  }, [sectionFilter, kindFilter, query]);
+
+  const pinItemInPlace = (id: string) => {
+    setPinnedIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  };
+
   const stats = useMemo(() => computeStudyStats(studyState), [studyState]);
   const dueSrsCount = useMemo(() => getDueSrsRecords(studyState).length, [studyState]);
 
-  const savedEntries = useMemo(() => {
-    const q = normalizeQuery(query);
-    return Object.values(studyState.records)
-      .map((rec) => {
-        const summary = getItemSummary(rec.id);
-        return summary ? { rec, summary, srs: computeSrsInfo(rec) } : null;
-      })
-      .filter((x): x is NonNullable<typeof x> => Boolean(x))
-      .filter(({ rec, summary, srs }) => {
-        if (sectionFilter !== 'ALL' && rec.section !== sectionFilter) return false;
-        if (kindFilter === 'due' && !srs?.isDue) return false;
-        if (kindFilter === 'bookmarked' && !rec.bookmarked) return false;
-        if (kindFilter === 'review' && rec.status !== 'review') return false;
-        if (kindFilter === 'mastered' && rec.status !== 'mastered') return false;
-        if (kindFilter === 'notes' && rec.note.trim() === '') return false;
-        if (q) {
-          const hay = normalizeQuery(`${summary.id} ${summary.title} ${summary.meta} ${rec.note}`);
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      })
-      .sort((a, b) => {
-        if (kindFilter === 'due' && a.srs && b.srs) {
-          return a.srs.daysUntilDue - b.srs.daysUntilDue;
-        }
-        return b.rec.updatedAt - a.rec.updatedAt;
-      });
-  }, [studyState.records, sectionFilter, kindFilter, query]);
+  const savedEntries = useMemo(
+    () =>
+      buildStableBookmarksEntries(
+        studyState,
+        { sectionFilter, kindFilter, query },
+        pinnedIds
+      ),
+    [studyState, sectionFilter, kindFilter, query, pinnedIds]
+  );
 
   const recentEntries = useMemo(
     () =>
@@ -243,12 +242,10 @@ export function BookmarksView({
                   Đã kết nối tài khoản Google ({account.user.displayName || account.user.email})
                 </h2>
                 <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
-                  {account.syncState === 'syncing' || account.syncState === 'loading'
-                    ? 'Đang đồng bộ dữ liệu học tập lên Firestore...'
-                    : account.syncState === 'error'
-                      ? account.syncError ||
-                        'Không thể đồng bộ đám mây lúc này. Dữ liệu vẫn được giữ an toàn trên máy.'
-                      : 'Toàn bộ tiến độ nắm vững, chuỗi ngày học, mục tiêu, phiên Pomodoro, ghi chú và thành tựu đều tự động lưu vào tài khoản Google của bạn.'}
+                  {account.syncState === 'error'
+                    ? account.syncError ||
+                      'Không thể đồng bộ đám mây lúc này. Dữ liệu vẫn được giữ an toàn trên máy.'
+                    : 'Toàn bộ tiến độ nắm vững, chuỗi ngày học, mục tiêu, phiên Pomodoro, ghi chú và thành tựu đều tự động lưu vào tài khoản Google của bạn.'}
                 </p>
               </>
             ) : (
@@ -320,6 +317,7 @@ export function BookmarksView({
             <button
               type="button"
               onClick={() => {
+                setPinnedIds(new Set());
                 onResetAll();
                 setConfirmReset(false);
                 setFeedback({ type: 'ok', text: 'Đã xóa toàn bộ dữ liệu học tập cục bộ.' });
@@ -408,7 +406,7 @@ export function BookmarksView({
                   { id: 'all', label: 'Tất cả' },
                   {
                     id: 'due',
-                    label: dueSrsCount > 0 ? `Đến hạn SRS (${dueSrsCount})` : 'Đến hạn SRS',
+                    label: 'Đến hạn SRS',
                   },
                   { id: 'bookmarked', label: 'Đã lưu' },
                   { id: 'review', label: 'Đang ôn' },
@@ -420,13 +418,19 @@ export function BookmarksView({
                   key={tab.id}
                   type="button"
                   onClick={() => setKindFilter(tab.id)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`relative px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer ${
                     kindFilter === tab.id
-                      ? 'bg-surface text-indigo-ink border border-hairline-strong'
-                      : 'text-ink-muted hover:text-ink'
+                      ? 'bg-surface text-indigo-ink border-hairline-strong'
+                      : 'border-transparent text-ink-muted hover:text-ink'
                   }`}
                 >
                   {tab.label}
+                  {tab.id === 'due' && dueSrsCount > 0 && (
+                    <span
+                      aria-hidden="true"
+                      className="inline-block ml-1 w-1.5 h-1.5 rounded-full bg-ochre-ink align-middle"
+                    />
+                  )}
                 </button>
               ))}
             </div>
@@ -441,10 +445,10 @@ export function BookmarksView({
                   key={sec}
                   type="button"
                   onClick={() => setSectionFilter(sec)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
                     sectionFilter === sec
-                      ? 'bg-surface text-indigo-ink border border-hairline-strong'
-                      : 'text-ink-muted hover:text-ink'
+                      ? 'bg-surface text-indigo-ink border-hairline-strong'
+                      : 'border-transparent text-ink-muted hover:text-ink'
                   }`}
                 >
                   {sec === 'ALL' ? 'A/B/C' : `Phần ${sec}`}
@@ -566,7 +570,10 @@ export function BookmarksView({
                   {srs?.isDue && (
                     <button
                       type="button"
-                      onClick={() => onConfirmSrsReview(rec.id, rec.section)}
+                      onClick={() => {
+                        pinItemInPlace(rec.id);
+                        onConfirmSrsReview(rec.id, rec.section);
+                      }}
                       className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-ochre-ink bg-ochre-tint border border-ochre-border rounded-lg hover:bg-ochre-ink hover:text-surface transition-colors whitespace-nowrap cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" aria-hidden="true" />
@@ -576,7 +583,11 @@ export function BookmarksView({
 
                   <button
                     type="button"
-                    onClick={() => onToggleBookmark(rec.id, rec.section)}
+                    onClick={() => {
+                      pinItemInPlace(rec.id);
+                      onToggleBookmark(rec.id, rec.section);
+                    }}
+                    aria-pressed={rec.bookmarked}
                     aria-label={
                       rec.bookmarked
                         ? `Bỏ lưu dấu trang ${summary.id}`
@@ -596,13 +607,15 @@ export function BookmarksView({
 
                   <button
                     type="button"
-                    onClick={() =>
+                    onClick={() => {
+                      pinItemInPlace(rec.id);
                       onChangeStatus(
                         rec.id,
                         rec.section,
                         rec.status === 'mastered' ? 'review' : 'mastered'
-                      )
-                    }
+                      );
+                    }}
+                    aria-pressed={rec.status === 'mastered'}
                     aria-label={`Đổi trạng thái học của ${summary.id}`}
                     className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                       rec.status === 'mastered'

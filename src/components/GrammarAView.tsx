@@ -3,9 +3,13 @@ import {
   ArrowRight,
   Bookmark,
   Check,
+  ChevronDown,
+  ChevronUp,
   Filter,
+  Layers,
   List,
   RotateCcw,
+  SlidersHorizontal,
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -20,7 +24,11 @@ import type {
   StudyStoreState,
 } from '../types/grammar';
 import { computeSrsInfo } from '../utils/bookmarks';
+import { resolveReaderShortcut } from '../utils/keyboardShortcuts';
 import { normalizeQuery } from '../utils/search';
+import type { FlashcardLaunchConfig } from './FlashcardModal';
+import { RecallMask } from './RecallMask';
+import { SpeakButton } from './SpeakButton';
 import { StudyActionBar } from './StudyActionBar';
 
 interface GrammarAViewProps {
@@ -30,11 +38,15 @@ interface GrammarAViewProps {
   initialTagFilter: string | null;
   studyState: StudyStoreState;
   fontScale: ReadingFontScale;
+  recallMode: boolean;
+  shortcutsBlocked: boolean;
   canGoBack: boolean;
   onGoBack: () => void;
   onSelectItem: (id: string) => void;
   onNavigate: (target: NavTarget) => void;
   onClearExternalFilters: () => void;
+  onToggleRecallMode: () => void;
+  onOpenFlashcards: (config: FlashcardLaunchConfig) => void;
   onToggleBookmark: (id: string, section: 'A' | 'B' | 'C') => void;
   onChangeStatus: (id: string, section: 'A' | 'B' | 'C', status: StudyStatus) => void;
   onConfirmSrsReview: (id: string, section: 'A' | 'B' | 'C') => void;
@@ -49,11 +61,15 @@ export function GrammarAView({
   initialTagFilter,
   studyState,
   fontScale,
+  recallMode,
+  shortcutsBlocked,
   canGoBack,
   onGoBack,
   onSelectItem,
   onNavigate,
   onClearExternalFilters,
+  onToggleRecallMode,
+  onOpenFlashcards,
   onToggleBookmark,
   onChangeStatus,
   onConfirmSrsReview,
@@ -68,7 +84,35 @@ export function GrammarAView({
   const [diffFilter, setDiffFilter] = useState<0 | 1 | 2 | 3>(0);
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'bookmarked' | 'review' | 'mastered' | 'due'>('ALL');
   const [inlineQuery, setInlineQuery] = useState('');
+  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(
+    initialGroupFilter !== null
+  );
   const [mobileListOpen, setMobileListOpen] = useState(false);
+  const [pinnedFilterIds, setPinnedFilterIds] = useState<Set<string>>(() => new Set());
+
+  // Clear sidebar pins whenever the user intentionally changes any filter
+  useEffect(() => {
+    setPinnedFilterIds((prev) => (prev.size === 0 ? prev : new Set()));
+  }, [
+    bookFilter,
+    lessonFilter,
+    groupFilter,
+    tagFilter,
+    kindFilter,
+    diffFilter,
+    statusFilter,
+    inlineQuery,
+  ]);
+
+  const pinInSidebarIfFiltered = (id: string) => {
+    if (statusFilter === 'ALL') return;
+    setPinnedFilterIds((prev) => {
+      if (prev.has(id)) return prev;
+      const next = new Set(prev);
+      next.add(id);
+      return next;
+    });
+  };
 
   // Sync external navigation filters when props change
   const [lastExternalKey, setLastExternalKey] = useState(
@@ -101,7 +145,7 @@ export function GrammarAView({
       if (activeTagObj && !activeTagObj.aRefs.includes(item.id)) return false;
       if (kindFilter !== 'ALL' && item.kind !== kindFilter) return false;
       if (diffFilter !== 0 && item.difficulty !== diffFilter) return false;
-      if (statusFilter !== 'ALL') {
+      if (statusFilter !== 'ALL' && !pinnedFilterIds.has(item.id)) {
         const rec = studyState.records[item.id];
         if (statusFilter === 'bookmarked' && !rec?.bookmarked) return false;
         if (statusFilter === 'review' && rec?.status !== 'review') return false;
@@ -126,6 +170,7 @@ export function GrammarAView({
     statusFilter,
     inlineQuery,
     studyState.records,
+    pinnedFilterIds,
   ]);
 
   const activeItem: GrammarAItem =
@@ -158,6 +203,11 @@ export function GrammarAView({
       ? filteredItems[activeIdx + 1]
       : null;
 
+  const secondaryFilterCount =
+    (groupFilter !== null ? 1 : 0) +
+    (kindFilter !== 'ALL' ? 1 : 0) +
+    (diffFilter !== 0 ? 1 : 0);
+
   const hasActiveFilters =
     bookFilter !== 'ALL' ||
     lessonFilter !== null ||
@@ -184,6 +234,68 @@ export function GrammarAView({
   const linkedBItems = bByAId.get(activeItem.id) ?? [];
   const groupInfo = groupById.get(activeItem.groupId);
   const record = studyState.records[activeItem.id];
+
+  // Desktop keyboard shortcuts for calm fast study
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const action = resolveReaderShortcut(
+        {
+          key: e.key,
+          metaKey: e.metaKey,
+          ctrlKey: e.ctrlKey,
+          altKey: e.altKey,
+          shiftKey: e.shiftKey,
+          targetTagName: target?.tagName,
+          targetIsContentEditable: target?.isContentEditable,
+        },
+        shortcutsBlocked || mobileListOpen
+      );
+      if (!action) return;
+
+      if (action === 'prev' && prevItem) {
+        e.preventDefault();
+        onSelectItem(prevItem.id);
+      } else if (action === 'next' && nextItem) {
+        e.preventDefault();
+        onSelectItem(nextItem.id);
+      } else if (action === 'bookmark') {
+        e.preventDefault();
+        pinInSidebarIfFiltered(activeItem.id);
+        onToggleBookmark(activeItem.id, 'A');
+      } else if (action === 'master') {
+        e.preventDefault();
+        pinInSidebarIfFiltered(activeItem.id);
+        const srs = computeSrsInfo(record);
+        if (record?.status === 'mastered' && srs?.isDue) {
+          onConfirmSrsReview(activeItem.id, 'A');
+        } else {
+          onChangeStatus(
+            activeItem.id,
+            'A',
+            record?.status === 'mastered' ? 'none' : 'mastered'
+          );
+        }
+      } else if (action === 'toggle_recall') {
+        e.preventDefault();
+        onToggleRecallMode();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    shortcutsBlocked,
+    mobileListOpen,
+    prevItem,
+    nextItem,
+    activeItem.id,
+    record,
+    onSelectItem,
+    onToggleBookmark,
+    onConfirmSrsReview,
+    onChangeStatus,
+    onToggleRecallMode,
+  ]);
 
   const scaleClass =
     fontScale === 'sm'
@@ -240,10 +352,10 @@ export function GrammarAView({
                   setLessonFilter(null);
                 }
               }}
-              className={`px-2 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-2 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer ${
                 bookFilter === b.id
-                  ? 'bg-surface text-indigo-ink border border-hairline-strong'
-                  : 'text-ink-muted hover:text-ink'
+                  ? 'bg-surface text-indigo-ink border-hairline-strong'
+                  : 'border-transparent text-ink-muted hover:text-ink'
               }`}
             >
               {b.label}
@@ -261,7 +373,7 @@ export function GrammarAView({
           className="w-full px-3 py-1.5 text-xs bg-surface border border-hairline-strong rounded-lg text-ink placeholder:text-ink-subtle focus:border-indigo-ink focus:outline-none"
         />
 
-        {/* Dropdown selectors: Lesson & Group */}
+        {/* Primary selectors: Lesson & Study Status / SRS */}
         <div className="grid grid-cols-2 gap-2">
           <select
             aria-label="Lọc theo bài học"
@@ -282,47 +394,6 @@ export function GrammarAView({
           </select>
 
           <select
-            aria-label="Lọc theo 12 nhóm chức năng"
-            value={groupFilter ?? ''}
-            onChange={(e) => setGroupFilter(e.target.value || null)}
-            className="w-full px-2 py-1.5 text-xs bg-surface border border-hairline rounded-lg text-ink-secondary focus:border-indigo-ink focus:outline-none cursor-pointer"
-          >
-            <option value="">Tất cả 12 nhóm</option>
-            {dataset.functionalGroups.map((g) => (
-              <option key={g.id} value={g.id}>
-                Nhóm {g.id} — {g.title}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        {/* Secondary selectors: Kind, Difficulty, Study Status */}
-        <div className="grid grid-cols-3 gap-1.5">
-          <select
-            aria-label="Lọc theo phân loại"
-            value={kindFilter}
-            onChange={(e) => setKindFilter(e.target.value as 'ALL' | GrammarKind)}
-            className="w-full px-1.5 py-1 text-[11px] bg-surface border border-hairline rounded-md text-ink-secondary cursor-pointer"
-          >
-            <option value="ALL">Mọi loại</option>
-            <option value="Nền tảng">Nền tảng</option>
-            <option value="Mẫu chính">Mẫu chính</option>
-            <option value="Ứng dụng">Ứng dụng</option>
-          </select>
-
-          <select
-            aria-label="Lọc theo mức khó"
-            value={diffFilter}
-            onChange={(e) => setDiffFilter(Number(e.target.value) as 0 | 1 | 2 | 3)}
-            className="w-full px-1.5 py-1 text-[11px] bg-surface border border-hairline rounded-md text-ink-secondary cursor-pointer"
-          >
-            <option value={0}>Mọi mức</option>
-            <option value={1}>Mức 1/3</option>
-            <option value={2}>Mức 2/3</option>
-            <option value={3}>Mức 3/3</option>
-          </select>
-
-          <select
             aria-label="Lọc theo tiến độ học"
             value={statusFilter}
             onChange={(e) =>
@@ -330,9 +401,9 @@ export function GrammarAView({
                 e.target.value as 'ALL' | 'bookmarked' | 'review' | 'mastered' | 'due'
               )
             }
-            className="w-full px-1.5 py-1 text-[11px] bg-surface border border-hairline rounded-md text-ink-secondary cursor-pointer"
+            className="w-full px-2 py-1.5 text-xs bg-surface border border-hairline rounded-lg text-ink-secondary focus:border-indigo-ink focus:outline-none cursor-pointer"
           >
-            <option value="ALL">Tiến độ</option>
+            <option value="ALL">Mọi tiến độ</option>
             <option value="due">Đến hạn SRS</option>
             <option value="bookmarked">Đã lưu</option>
             <option value="review">Đang ôn</option>
@@ -340,9 +411,102 @@ export function GrammarAView({
           </select>
         </div>
 
+        {/* Collapsible Advanced Filters Toggle + Quick Flashcard Trigger */}
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => setAdvancedFiltersOpen((v) => !v)}
+            aria-expanded={advancedFiltersOpen}
+            className={`inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium rounded-md border transition-colors cursor-pointer ${
+              advancedFiltersOpen || secondaryFilterCount > 0
+                ? 'bg-indigo-tint/70 text-indigo-ink border-indigo-border'
+                : 'bg-surface text-ink-muted border-hairline hover:text-ink'
+            }`}
+          >
+            <span className="relative inline-flex shrink-0" aria-hidden="true">
+              <SlidersHorizontal className="w-3 h-3" />
+              {secondaryFilterCount > 0 && (
+                <span className="absolute -top-0.5 -right-0.5 w-1.5 h-1.5 rounded-full bg-indigo-ink" />
+              )}
+            </span>
+            <span>Lọc thêm</span>
+            {advancedFiltersOpen ? (
+              <ChevronUp className="w-3 h-3 shrink-0" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="w-3 h-3 shrink-0" aria-hidden="true" />
+            )}
+          </button>
+
+          {filteredItems.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileListOpen(false);
+                if (lessonFilter !== null && !inlineQuery.trim() && statusFilter === 'ALL' && secondaryFilterCount === 0) {
+                  onOpenFlashcards({ mode: 'lesson', lesson: lessonFilter });
+                } else {
+                  onOpenFlashcards({
+                    mode: 'custom',
+                    customIds: filteredItems.map((i) => i.id),
+                  });
+                }
+              }}
+              className="inline-flex items-center gap-1 text-[11px] font-medium text-indigo-ink hover:underline cursor-pointer whitespace-nowrap"
+            >
+              <Layers className="w-3 h-3 shrink-0" aria-hidden="true" />
+              <span>Ôn thẻ ({Math.min(filteredItems.length, 12)})</span>
+            </button>
+          )}
+        </div>
+
+        {/* Collapsible Secondary Selectors: Group, Kind, Difficulty */}
+        {advancedFiltersOpen && (
+          <div className="space-y-1.5 pt-1 border-t border-hairline">
+            <select
+              aria-label="Lọc theo 12 nhóm chức năng"
+              value={groupFilter ?? ''}
+              onChange={(e) => setGroupFilter(e.target.value || null)}
+              className="w-full px-2 py-1.5 text-xs bg-surface border border-hairline rounded-lg text-ink-secondary focus:border-indigo-ink focus:outline-none cursor-pointer"
+            >
+              <option value="">Tất cả 12 nhóm chức năng</option>
+              {dataset.functionalGroups.map((g) => (
+                <option key={g.id} value={g.id}>
+                  Nhóm {g.id} — {g.title}
+                </option>
+              ))}
+            </select>
+
+            <div className="grid grid-cols-2 gap-1.5">
+              <select
+                aria-label="Lọc theo phân loại"
+                value={kindFilter}
+                onChange={(e) => setKindFilter(e.target.value as 'ALL' | GrammarKind)}
+                className="w-full px-2 py-1 text-[11px] bg-surface border border-hairline rounded-md text-ink-secondary cursor-pointer"
+              >
+                <option value="ALL">Mọi loại</option>
+                <option value="Nền tảng">Nền tảng</option>
+                <option value="Mẫu chính">Mẫu chính</option>
+                <option value="Ứng dụng">Ứng dụng</option>
+              </select>
+
+              <select
+                aria-label="Lọc theo mức khó"
+                value={diffFilter}
+                onChange={(e) => setDiffFilter(Number(e.target.value) as 0 | 1 | 2 | 3)}
+                className="w-full px-2 py-1 text-[11px] bg-surface border border-hairline rounded-md text-ink-secondary cursor-pointer"
+              >
+                <option value={0}>Mọi mức khó</option>
+                <option value={1}>Mức 1/3</option>
+                <option value={2}>Mức 2/3</option>
+                <option value={3}>Mức 3/3</option>
+              </select>
+            </div>
+          </div>
+        )}
+
         {/* Active filter summary & clear */}
         <div className="flex items-center justify-between text-xs text-ink-muted pt-0.5">
-          <span className="tabular-nums">
+          <span className="tabular-nums truncate">
             Hiển thị {filteredItems.length}/137 mục
             {activeTagObj ? ` · ${activeTagObj.label}` : ''}
           </span>
@@ -350,7 +514,7 @@ export function GrammarAView({
             <button
               type="button"
               onClick={resetAllFilters}
-              className="text-indigo-ink hover:underline cursor-pointer"
+              className="text-indigo-ink hover:underline cursor-pointer shrink-0 ml-2"
             >
               Đặt lại lọc
             </button>
@@ -563,16 +727,27 @@ export function GrammarAView({
               </h1>
             </div>
 
-            {/* Study Action Bar (Bookmark, Status, Note, Font Size) */}
+            {/* Study Action Bar (Bookmark, Status, Recall, Note, Font Size) */}
             <StudyActionBar
               itemId={activeItem.id}
               itemLabel={activeItem.title}
               section="A"
               record={record}
               fontScale={fontScale}
-              onToggleBookmark={onToggleBookmark}
-              onChangeStatus={onChangeStatus}
-              onConfirmSrsReview={onConfirmSrsReview}
+              recallMode={recallMode}
+              onToggleRecallMode={onToggleRecallMode}
+              onToggleBookmark={(id, sec) => {
+                pinInSidebarIfFiltered(id);
+                onToggleBookmark(id, sec);
+              }}
+              onChangeStatus={(id, sec, status) => {
+                pinInSidebarIfFiltered(id);
+                onChangeStatus(id, sec, status);
+              }}
+              onConfirmSrsReview={(id, sec) => {
+                pinInSidebarIfFiltered(id);
+                onConfirmSrsReview(id, sec);
+              }}
               onChangeNote={onChangeNote}
               onChangeFontScale={onChangeFontScale}
             />
@@ -582,9 +757,15 @@ export function GrammarAView({
               {/* Formation */}
               <section className="space-y-2">
                 <h2 className="text-sm font-semibold text-ink-muted">Cách tạo</h2>
-                <div className="p-4 bg-paper border border-hairline rounded-lg text-ink font-medium leading-relaxed">
-                  {activeItem.formation}
-                </div>
+                <RecallMask
+                  active={recallMode}
+                  resetKey={`${activeItem.id}-formation`}
+                  revealLabel="Bấm để xem Cách tạo"
+                >
+                  <div className="p-4 bg-paper border border-hairline rounded-lg text-ink font-medium leading-relaxed">
+                    {activeItem.formation}
+                  </div>
+                </RecallMask>
               </section>
 
               {/* Function & Nuance */}
@@ -605,14 +786,27 @@ export function GrammarAView({
 
               {/* Example */}
               <section className="space-y-2">
-                <h2 className="text-sm font-semibold text-ink-muted">Ví dụ minh họa</h2>
-                <div className="p-5 bg-paper border border-hairline rounded-lg space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <h2 className="text-sm font-semibold text-ink-muted">Ví dụ minh họa</h2>
+                  <SpeakButton
+                    text={activeItem.exampleJp}
+                    label={`Nghe phát âm ví dụ ${activeItem.id}`}
+                  />
+                </div>
+                <div className="p-5 bg-paper border border-hairline rounded-lg space-y-2.5">
                   <p className="text-lg sm:text-[19px] font-medium text-ink leading-relaxed">
                     {activeItem.exampleJp}
                   </p>
-                  <p className="text-sm text-ink-secondary leading-relaxed">
-                    {activeItem.exampleVi}
-                  </p>
+                  <RecallMask
+                    active={recallMode}
+                    resetKey={`${activeItem.id}-example-vi`}
+                    revealLabel="Bấm để hiện nghĩa tiếng Việt"
+                    inline
+                  >
+                    <p className="text-sm text-ink-secondary leading-relaxed">
+                      {activeItem.exampleVi}
+                    </p>
+                  </RecallMask>
                 </div>
               </section>
 
@@ -740,6 +934,10 @@ export function GrammarAView({
                 </button>
               )}
             </nav>
+
+            <p className="hidden lg:block text-[11px] text-ink-subtle pt-1">
+              Phím tắt: ← / → (hoặc J / K) chuyển mục · B lưu dấu trang · M đánh dấu Đã nắm · H bật Tự kiểm tra
+            </p>
           </div>
         </article>
       </div>

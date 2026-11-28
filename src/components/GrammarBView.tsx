@@ -10,18 +10,24 @@ import type {
   StudyStoreState,
 } from '../types/grammar';
 import { computeSrsInfo } from '../utils/bookmarks';
+import { resolveReaderShortcut } from '../utils/keyboardShortcuts';
 import { normalizeQuery } from '../utils/search';
 import { DataTable } from './DataTable';
+import { RecallMask } from './RecallMask';
+import { SpeakButton } from './SpeakButton';
 import { StudyActionBar } from './StudyActionBar';
 
 interface GrammarBViewProps {
   selectedId: string;
   studyState: StudyStoreState;
   fontScale: ReadingFontScale;
+  recallMode: boolean;
+  shortcutsBlocked: boolean;
   canGoBack: boolean;
   onGoBack: () => void;
   onSelectItem: (id: string) => void;
   onNavigate: (target: NavTarget) => void;
+  onToggleRecallMode: () => void;
   onToggleBookmark: (id: string, section: 'A' | 'B' | 'C') => void;
   onChangeStatus: (id: string, section: 'A' | 'B' | 'C', status: StudyStatus) => void;
   onConfirmSrsReview: (id: string, section: 'A' | 'B' | 'C') => void;
@@ -41,10 +47,13 @@ export function GrammarBView({
   selectedId,
   studyState,
   fontScale,
+  recallMode,
+  shortcutsBlocked,
   canGoBack,
   onGoBack,
   onSelectItem,
   onNavigate,
+  onToggleRecallMode,
   onToggleBookmark,
   onChangeStatus,
   onConfirmSrsReview,
@@ -101,6 +110,68 @@ export function GrammarBView({
       ? filteredItems[activeIdx + 1]
       : null;
 
+  const activeRecord = studyState.records[activeItem.id];
+
+  useEffect(() => {
+    if (subTab !== 'profiles') return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const action = resolveReaderShortcut(
+        {
+          key: e.key,
+          metaKey: e.metaKey,
+          ctrlKey: e.ctrlKey,
+          altKey: e.altKey,
+          shiftKey: e.shiftKey,
+          targetTagName: target?.tagName,
+          targetIsContentEditable: target?.isContentEditable,
+        },
+        shortcutsBlocked || mobileListOpen
+      );
+      if (!action) return;
+      if (action === 'prev' && prevItem) {
+        e.preventDefault();
+        onSelectItem(prevItem.id);
+      } else if (action === 'next' && nextItem) {
+        e.preventDefault();
+        onSelectItem(nextItem.id);
+      } else if (action === 'bookmark') {
+        e.preventDefault();
+        onToggleBookmark(activeItem.id, 'B');
+      } else if (action === 'master') {
+        e.preventDefault();
+        const srs = computeSrsInfo(activeRecord);
+        if (activeRecord?.status === 'mastered' && srs?.isDue) {
+          onConfirmSrsReview(activeItem.id, 'B');
+        } else {
+          onChangeStatus(
+            activeItem.id,
+            'B',
+            activeRecord?.status === 'mastered' ? 'none' : 'mastered'
+          );
+        }
+      } else if (action === 'toggle_recall') {
+        e.preventDefault();
+        onToggleRecallMode();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    subTab,
+    shortcutsBlocked,
+    mobileListOpen,
+    prevItem,
+    nextItem,
+    activeItem.id,
+    activeRecord,
+    onSelectItem,
+    onToggleBookmark,
+    onConfirmSrsReview,
+    onChangeStatus,
+    onToggleRecallMode,
+  ]);
+
   const scaleClass =
     fontScale === 'sm'
       ? 'reading-scale-sm'
@@ -128,10 +199,10 @@ export function GrammarBView({
               key={c.id}
               type="button"
               onClick={() => setCatFilter(c.id)}
-              className={`px-2 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+              className={`px-2 py-1 text-xs font-medium rounded-md border transition-colors cursor-pointer ${
                 catFilter === c.id
-                  ? 'bg-surface text-indigo-ink border border-hairline-strong'
-                  : 'text-ink-muted hover:text-ink'
+                  ? 'bg-surface text-indigo-ink border-hairline-strong'
+                  : 'border-transparent text-ink-muted hover:text-ink'
               }`}
             >
               {c.label}
@@ -250,10 +321,10 @@ export function GrammarBView({
               type="button"
               aria-selected={subTab === t.id}
               onClick={() => setSubTab(t.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap cursor-pointer ${
                 subTab === t.id
-                  ? 'bg-surface text-indigo-ink border border-hairline-strong'
-                  : 'text-ink-muted hover:text-ink'
+                  ? 'bg-surface text-indigo-ink border-hairline-strong'
+                  : 'border-transparent text-ink-muted hover:text-ink'
               }`}
             >
               {t.label}
@@ -352,8 +423,10 @@ export function GrammarBView({
                   itemId={activeItem.id}
                   itemLabel={activeItem.title}
                   section="B"
-                  record={studyState.records[activeItem.id]}
+                  record={activeRecord}
                   fontScale={fontScale}
+                  recallMode={recallMode}
+                  onToggleRecallMode={onToggleRecallMode}
                   onToggleBookmark={onToggleBookmark}
                   onChangeStatus={onChangeStatus}
                   onConfirmSrsReview={onConfirmSrsReview}
@@ -366,9 +439,15 @@ export function GrammarBView({
                     <h3 className="text-sm font-semibold text-ink-muted">
                       Cách tạo / nhận diện
                     </h3>
-                    <div className="p-4 bg-paper border border-hairline rounded-lg text-ink font-medium">
-                      {activeItem.formation}
-                    </div>
+                    <RecallMask
+                      active={recallMode}
+                      resetKey={`${activeItem.id}-formation`}
+                      revealLabel="Bấm để xem Cách tạo / nhận diện"
+                    >
+                      <div className="p-4 bg-paper border border-hairline rounded-lg text-ink font-medium">
+                        {activeItem.formation}
+                      </div>
+                    </RecallMask>
                   </section>
 
                   <section className="space-y-2">
@@ -385,15 +464,28 @@ export function GrammarBView({
 
                   {activeItem.exampleJp && (
                     <section className="space-y-2">
-                      <h3 className="text-sm font-semibold text-ink-muted">Ví dụ</h3>
-                      <div className="p-5 bg-paper border border-hairline rounded-lg space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <h3 className="text-sm font-semibold text-ink-muted">Ví dụ</h3>
+                        <SpeakButton
+                          text={activeItem.exampleJp}
+                          label={`Nghe phát âm ví dụ ${activeItem.id}`}
+                        />
+                      </div>
+                      <div className="p-5 bg-paper border border-hairline rounded-lg space-y-2">
                         <p className="text-lg font-medium text-ink leading-relaxed">
                           {activeItem.exampleJp}
                         </p>
                         {activeItem.exampleVi && (
-                          <p className="text-sm text-ink-secondary">
-                            {activeItem.exampleVi}
-                          </p>
+                          <RecallMask
+                            active={recallMode}
+                            resetKey={`${activeItem.id}-example-vi`}
+                            revealLabel="Bấm để hiện nghĩa tiếng Việt"
+                            inline
+                          >
+                            <p className="text-sm text-ink-secondary">
+                              {activeItem.exampleVi}
+                            </p>
+                          </RecallMask>
                         )}
                       </div>
                     </section>

@@ -34,6 +34,7 @@ export interface FocusSessionController {
 interface FocusSessionCardProps {
   studyState: StudyStoreState;
   timer: FocusSessionController;
+  compact?: boolean;
   onNavigate: (target: NavTarget) => void;
 }
 
@@ -43,6 +44,7 @@ const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 export function FocusSessionCard({
   studyState,
   timer,
+  compact = false,
   onNavigate,
 }: FocusSessionCardProps) {
   const { mode, status, remainingMs, unflushedFocusSeconds } = timer;
@@ -109,56 +111,36 @@ export function FocusSessionCard({
             : 'nghỉ ngắn';
 
   const statusDescription =
-    status === 'running'
-      ? mode === 'focus'
-        ? 'Đang ghi nhận thời gian ôn ngữ pháp — đồng hồ vẫn tiếp tục chạy khi bạn mở các mục bài học.'
-        : 'Thư giãn mắt trong 5 phút trước khi bước vào khối ôn tập ngữ pháp tiếp theo.'
-      : status === 'paused'
-        ? 'Phiên học đang tạm dừng — phần thời gian tập trung vừa qua đã được lưu.'
-        : status === 'completed'
-          ? mode === 'focus'
-            ? 'Bạn vừa hoàn tất trọn vẹn một phiên tập trung 25 phút.'
-            : 'Đã hết giờ nghỉ ngắn — sẵn sàng quay lại ôn ngữ pháp.'
-          : mode === 'focus'
-            ? 'Khối học 25 phút theo phương pháp Pomodoro giúp duy trì tập trung và theo dõi thời gian ôn ngữ pháp.'
-            : 'Nghỉ ngắn 5 phút giữa các phiên tập trung để tránh mỏi mắt khi đọc dài.';
+    mode === 'focus'
+      ? 'Khối học 25 phút theo Pomodoro — đồng hồ vẫn chạy khi bạn mở các mục bài học.'
+      : 'Nghỉ ngắn 5 phút giữa các phiên tập trung để thư giãn mắt và giữ nhịp học.';
 
   return (
     <section
       aria-label="Phiên tập trung Pomodoro"
-      className="bg-surface paper-sheet border border-hairline rounded-2xl p-6 sm:p-7 space-y-5"
+      className="bg-surface paper-sheet border border-hairline rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5 h-full"
     >
       {/* Completion Banner */}
       {status === 'completed' && (
         <div
           role="status"
           aria-live="polite"
-          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 py-3 rounded-xl bg-sage-tint border border-sage-border"
+          className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-4 py-3 rounded-xl bg-sage-tint border border-sage-border"
         >
-          <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+          <div className="flex items-start sm:items-center gap-2 min-w-0">
             <CheckCircle2
-              className="w-5 h-5 text-sage-ink shrink-0 mt-0.5 sm:mt-0"
+              className="w-4 h-4 text-sage-ink shrink-0 mt-0.5 sm:mt-0"
               aria-hidden="true"
             />
-            <p className="text-sm text-ink leading-snug">
+            <p className="text-xs sm:text-sm text-ink leading-snug">
               {mode === 'focus' ? (
-                <>
-                  <strong className="font-semibold text-sage-ink">
-                    Hoàn thành phiên tập trung 25 phút!
-                  </strong>{' '}
-                  <span className="text-ink-secondary">
-                    Thời gian ôn tập đã được cộng vào thống kê hôm nay.
-                  </span>
-                </>
+                <strong className="font-semibold text-sage-ink">
+                  Hoàn thành phiên 25 phút!
+                </strong>
               ) : (
-                <>
-                  <strong className="font-semibold text-sage-ink">
-                    Hết giờ nghỉ ngắn 5 phút!
-                  </strong>{' '}
-                  <span className="text-ink-secondary">
-                    Bắt đầu phiên tập trung 25 phút tiếp theo bất cứ lúc nào.
-                  </span>
-                </>
+                <strong className="font-semibold text-sage-ink">
+                  Hết giờ nghỉ 5 phút!
+                </strong>
               )}
             </p>
           </div>
@@ -167,14 +149,26 @@ export function FocusSessionCard({
             onClick={() => timer.onSelectMode(mode === 'focus' ? 'break' : 'focus')}
             className="text-xs font-medium text-sage-ink hover:underline whitespace-nowrap shrink-0 self-start sm:self-center cursor-pointer"
           >
-            {mode === 'focus' ? 'Chuyển sang nghỉ 5 phút →' : 'Quay lại phiên 25 phút →'}
+            {mode === 'focus' ? 'Nghỉ 5p →' : 'Phiên 25p →'}
           </button>
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
-        {/* Left: Countdown Ring, Mode Switcher & Timer Controls */}
-        <div className="lg:col-span-6 flex flex-col sm:flex-row items-start sm:items-center gap-5">
+      <div
+        className={
+          compact
+            ? 'flex flex-col justify-between gap-5 flex-1'
+            : 'grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center'
+        }
+      >
+        {/* Left / Top: Countdown Ring, Mode Switcher & Timer Controls */}
+        <div
+          className={
+            compact
+              ? 'flex flex-col sm:flex-row items-start sm:items-center gap-4'
+              : 'lg:col-span-6 flex flex-col sm:flex-row items-start sm:items-center gap-5'
+          }
+        >
           <div
             className="relative w-[96px] h-[96px] shrink-0"
             role="timer"
@@ -238,10 +232,10 @@ export function FocusSessionCard({
                   type="button"
                   onClick={() => timer.onSelectMode('focus')}
                   aria-pressed={mode === 'focus'}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer ${
                     mode === 'focus'
-                      ? 'bg-surface text-indigo-ink border border-hairline-strong'
-                      : 'text-ink-muted hover:text-ink'
+                      ? 'bg-surface text-indigo-ink border-hairline-strong'
+                      : 'border-transparent text-ink-muted hover:text-ink'
                   }`}
                 >
                   Tập trung 25p
@@ -250,10 +244,10 @@ export function FocusSessionCard({
                   type="button"
                   onClick={() => timer.onSelectMode('break')}
                   aria-pressed={mode === 'break'}
-                  className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap cursor-pointer ${
                     mode === 'break'
-                      ? 'bg-surface text-sage-ink border border-hairline-strong'
-                      : 'text-ink-muted hover:text-ink'
+                      ? 'bg-surface text-sage-ink border-hairline-strong'
+                      : 'border-transparent text-ink-muted hover:text-ink'
                   }`}
                 >
                   <Coffee className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -262,7 +256,7 @@ export function FocusSessionCard({
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+            <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed min-h-[2.6rem]">
               {statusDescription}
             </p>
 
@@ -271,7 +265,8 @@ export function FocusSessionCard({
                 <button
                   type="button"
                   onClick={timer.onPause}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-surface bg-indigo-ink hover:bg-indigo-ink-hover rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+                  aria-label="Tạm dừng phiên tập trung"
+                  className="inline-flex items-center justify-center gap-1.5 min-w-[126px] px-3.5 py-2 text-xs sm:text-sm font-medium text-surface bg-indigo-ink hover:bg-indigo-ink-hover rounded-lg transition-colors whitespace-nowrap cursor-pointer"
                 >
                   <Pause className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                   <span>Tạm dừng</span>
@@ -280,78 +275,87 @@ export function FocusSessionCard({
                 <button
                   type="button"
                   onClick={timer.onStart}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-medium text-surface rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+                  aria-label={
+                    status === 'paused'
+                      ? 'Tiếp tục phiên tập trung'
+                      : mode === 'focus'
+                        ? 'Bắt đầu phiên 25 phút'
+                        : 'Bắt đầu nghỉ 5 phút'
+                  }
+                  className={`inline-flex items-center justify-center gap-1.5 min-w-[126px] px-3.5 py-2 text-xs sm:text-sm font-medium text-surface rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                     mode === 'break'
                       ? 'bg-sage-ink hover:bg-sage-ink/90'
                       : 'bg-indigo-ink hover:bg-indigo-ink-hover'
                   }`}
                 >
                   <Play className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>
-                    {status === 'paused'
-                      ? 'Tiếp tục'
-                      : mode === 'focus'
-                        ? 'Bắt đầu phiên 25 phút'
-                        : 'Bắt đầu nghỉ 5 phút'}
-                  </span>
+                  <span>{status === 'paused' ? 'Tiếp tục' : 'Bắt đầu'}</span>
                 </button>
               )}
 
-              {status !== 'idle' && (
-                <button
-                  type="button"
-                  onClick={timer.onReset}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-ink-secondary bg-paper border border-hairline-strong rounded-lg hover:border-indigo-ink/50 hover:text-ink transition-colors whitespace-nowrap cursor-pointer"
-                >
-                  <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                  <span>Đặt lại</span>
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={timer.onReset}
+                disabled={status === 'idle'}
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium text-ink-secondary bg-paper border border-hairline-strong rounded-lg hover:border-indigo-ink/50 hover:text-ink disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span>Đặt lại</span>
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Right: Tracked Grammar Review Time Stats */}
-        <div className="lg:col-span-6 lg:pl-6 lg:border-l lg:border-hairline space-y-3.5">
-          <div className="flex items-baseline justify-between gap-2">
-            <span className="text-sm font-medium text-ink">
-              Thời gian ôn ngữ pháp đã ghi nhận
+        {/* Right / Bottom: Tracked Grammar Review Time Stats */}
+        <div
+          className={
+            compact
+              ? 'pt-4 border-t border-hairline space-y-3'
+              : 'lg:col-span-6 lg:pl-6 lg:border-l lg:border-hairline space-y-3.5'
+          }
+        >
+          <div className="flex items-center gap-2">
+            <span className="text-xs sm:text-sm font-medium text-ink">
+              Thời gian ôn tập đã ghi nhận
             </span>
-            {status === 'running' && mode === 'focus' && (
-              <span className="text-xs font-medium text-indigo-ink tabular-nums">
-                Đang tính giờ
-              </span>
-            )}
+            <span
+              aria-hidden="true"
+              className={`w-2 h-2 rounded-full transition-opacity duration-200 ${
+                status === 'running' && mode === 'focus'
+                  ? 'bg-indigo-ink opacity-100 animate-pulse'
+                  : 'bg-indigo-ink opacity-0'
+              }`}
+            />
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <div className="bg-paper border border-hairline rounded-xl px-3 py-2.5 space-y-0.5">
+          <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+            <div className="bg-paper border border-hairline rounded-xl px-2.5 py-2 space-y-0.5">
               <p className="text-[11px] text-ink-muted">Hôm nay</p>
-              <p className="font-serif text-base sm:text-lg font-semibold text-indigo-ink tabular-nums leading-snug">
+              <p className="font-serif text-sm sm:text-base font-semibold text-indigo-ink tabular-nums leading-snug">
                 {formatFocusDurationVi(displayTodaySeconds)}
               </p>
               <p className="text-[11px] text-ink-subtle tabular-nums">
-                {stats.todaySessions} phiên xong
+                {stats.todaySessions} phiên
               </p>
             </div>
 
-            <div className="bg-paper border border-hairline rounded-xl px-3 py-2.5 space-y-0.5">
-              <p className="text-[11px] text-ink-muted">7 ngày qua</p>
-              <p className="font-serif text-base sm:text-lg font-semibold text-ink tabular-nums leading-snug">
+            <div className="bg-paper border border-hairline rounded-xl px-2.5 py-2 space-y-0.5">
+              <p className="text-[11px] text-ink-muted">7 ngày</p>
+              <p className="font-serif text-sm sm:text-base font-semibold text-ink tabular-nums leading-snug">
                 {formatFocusDurationVi(displayWeekSeconds)}
               </p>
               <p className="text-[11px] text-ink-subtle tabular-nums">
-                {stats.weekSessions} phiên xong
+                {stats.weekSessions} phiên
               </p>
             </div>
 
-            <div className="bg-paper border border-hairline rounded-xl px-3 py-2.5 space-y-0.5">
+            <div className="bg-paper border border-hairline rounded-xl px-2.5 py-2 space-y-0.5">
               <p className="text-[11px] text-ink-muted">Tổng cộng</p>
-              <p className="font-serif text-base sm:text-lg font-semibold text-ink tabular-nums leading-snug">
+              <p className="font-serif text-sm sm:text-base font-semibold text-ink tabular-nums leading-snug">
                 {formatFocusDurationVi(displayTotalSeconds)}
               </p>
               <p className="text-[11px] text-ink-subtle tabular-nums">
-                {stats.totalSessions} phiên xong
+                {stats.totalSessions} phiên
               </p>
             </div>
           </div>
@@ -365,9 +369,11 @@ export function FocusSessionCard({
               <span>{nextStudyTarget.label}</span>
               <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             </button>
-            <span className="text-ink-subtle">
-              Lưu tự động khi tạm dừng hoặc xong phiên
-            </span>
+            {!compact && (
+              <span className="text-ink-subtle">
+                Lưu tự động khi tạm dừng hoặc xong phiên
+              </span>
+            )}
           </div>
         </div>
       </div>

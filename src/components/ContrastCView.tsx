@@ -22,18 +22,24 @@ import type {
   StudyStoreState,
 } from '../types/grammar';
 import { computeSrsInfo } from '../utils/bookmarks';
+import { resolveReaderShortcut } from '../utils/keyboardShortcuts';
 import { normalizeQuery } from '../utils/search';
 import { DataTable } from './DataTable';
+import { RecallMask } from './RecallMask';
+import { SpeakButton } from './SpeakButton';
 import { StudyActionBar } from './StudyActionBar';
 
 interface ContrastCViewProps {
   selectedId: string;
   studyState: StudyStoreState;
   fontScale: ReadingFontScale;
+  recallMode: boolean;
+  shortcutsBlocked: boolean;
   canGoBack: boolean;
   onGoBack: () => void;
   onSelectItem: (id: string) => void;
   onNavigate: (target: NavTarget) => void;
+  onToggleRecallMode: () => void;
   onToggleBookmark: (id: string, section: 'A' | 'B' | 'C') => void;
   onChangeStatus: (id: string, section: 'A' | 'B' | 'C', status: StudyStatus) => void;
   onConfirmSrsReview: (id: string, section: 'A' | 'B' | 'C') => void;
@@ -78,14 +84,38 @@ function MistakeFixCard({
   );
 }
 
-function ExampleList({ examples }: { examples: ContrastExample[] }) {
+function ExampleList({
+  examples,
+  recallMode,
+  itemKey,
+}: {
+  examples: ContrastExample[];
+  recallMode: boolean;
+  itemKey: string;
+}) {
   return (
     <div className="divide-y divide-hairline border border-hairline rounded-xl bg-paper overflow-hidden">
       {examples.map((ex, idx) => (
-        <div key={idx} className="p-4 sm:p-5 space-y-1.5">
-          <p className="text-[17px] font-medium text-ink leading-relaxed">{ex.jp}</p>
-          <p className="text-sm text-ink-secondary leading-relaxed">{ex.vi}</p>
-          <p className="text-xs text-ink-muted leading-relaxed pt-0.5">{ex.note}</p>
+        <div key={idx} className="p-4 sm:p-5 space-y-2">
+          <div className="flex items-start justify-between gap-3">
+            <p className="text-[17px] font-medium text-ink leading-relaxed">{ex.jp}</p>
+            <SpeakButton
+              text={ex.jp}
+              label={`Nghe ví dụ tiếng Nhật số ${idx + 1}`}
+              compact
+            />
+          </div>
+          <RecallMask
+            active={recallMode}
+            resetKey={`${itemKey}-ex-${idx}`}
+            revealLabel="Bấm để hiện nghĩa tiếng Việt & giải thích"
+            inline
+          >
+            <div className="space-y-1">
+              <p className="text-sm text-ink-secondary leading-relaxed">{ex.vi}</p>
+              <p className="text-xs text-ink-muted leading-relaxed pt-0.5">{ex.note}</p>
+            </div>
+          </RecallMask>
         </div>
       ))}
     </div>
@@ -96,10 +126,13 @@ export function ContrastCView({
   selectedId,
   studyState,
   fontScale,
+  recallMode,
+  shortcutsBlocked,
   canGoBack,
   onGoBack,
   onSelectItem,
   onNavigate,
+  onToggleRecallMode,
   onToggleBookmark,
   onChangeStatus,
   onConfirmSrsReview,
@@ -150,6 +183,66 @@ export function ContrastCView({
     activeIdx >= 0 && activeIdx < filteredItems.length - 1
       ? filteredItems[activeIdx + 1]
       : null;
+
+  const activeRecord = studyState.records[activeItem.id];
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const action = resolveReaderShortcut(
+        {
+          key: e.key,
+          metaKey: e.metaKey,
+          ctrlKey: e.ctrlKey,
+          altKey: e.altKey,
+          shiftKey: e.shiftKey,
+          targetTagName: target?.tagName,
+          targetIsContentEditable: target?.isContentEditable,
+        },
+        shortcutsBlocked || mobileListOpen
+      );
+      if (!action) return;
+      if (action === 'prev' && prevItem) {
+        e.preventDefault();
+        onSelectItem(prevItem.id);
+      } else if (action === 'next' && nextItem) {
+        e.preventDefault();
+        onSelectItem(nextItem.id);
+      } else if (action === 'bookmark') {
+        e.preventDefault();
+        onToggleBookmark(activeItem.id, 'C');
+      } else if (action === 'master') {
+        e.preventDefault();
+        const srs = computeSrsInfo(activeRecord);
+        if (activeRecord?.status === 'mastered' && srs?.isDue) {
+          onConfirmSrsReview(activeItem.id, 'C');
+        } else {
+          onChangeStatus(
+            activeItem.id,
+            'C',
+            activeRecord?.status === 'mastered' ? 'none' : 'mastered'
+          );
+        }
+      } else if (action === 'toggle_recall') {
+        e.preventDefault();
+        onToggleRecallMode();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [
+    shortcutsBlocked,
+    mobileListOpen,
+    prevItem,
+    nextItem,
+    activeItem.id,
+    activeRecord,
+    onSelectItem,
+    onToggleBookmark,
+    onConfirmSrsReview,
+    onChangeStatus,
+    onToggleRecallMode,
+  ]);
 
   const scaleClass =
     fontScale === 'sm'
@@ -335,8 +428,10 @@ export function ContrastCView({
               itemId={activeItem.id}
               itemLabel={activeItem.title}
               section="C"
-              record={studyState.records[activeItem.id]}
+              record={activeRecord}
               fontScale={fontScale}
+              recallMode={recallMode}
+              onToggleRecallMode={onToggleRecallMode}
               onToggleBookmark={onToggleBookmark}
               onChangeStatus={onChangeStatus}
               onConfirmSrsReview={onConfirmSrsReview}
@@ -348,9 +443,15 @@ export function ContrastCView({
               {/* Decision Rule */}
               <section className="space-y-2">
                 <h2 className="text-sm font-semibold text-ink-muted">Cách chọn</h2>
-                <div className="p-4 sm:p-5 bg-indigo-tint/45 border border-indigo-border/70 rounded-xl text-ink leading-relaxed">
-                  {activeItem.howToChoose}
-                </div>
+                <RecallMask
+                  active={recallMode}
+                  resetKey={`${activeItem.id}-how-to-choose`}
+                  revealLabel="Bấm để xem quy tắc Cách chọn"
+                >
+                  <div className="p-4 sm:p-5 bg-indigo-tint/45 border border-indigo-border/70 rounded-xl text-ink leading-relaxed">
+                    {activeItem.howToChoose}
+                  </div>
+                </RecallMask>
               </section>
 
               {/* Optional Comparison Table */}
@@ -385,7 +486,11 @@ export function ContrastCView({
                 <h2 className="text-sm font-semibold text-ink-muted">
                   Ví dụ đối chiếu
                 </h2>
-                <ExampleList examples={activeItem.examples} />
+                <ExampleList
+                  examples={activeItem.examples}
+                  recallMode={recallMode}
+                  itemKey={activeItem.id}
+                />
               </section>
 
               {/* Interchangeability */}
@@ -454,7 +559,11 @@ export function ContrastCView({
                       <h3 className="text-sm font-semibold text-ink-muted">
                         Ví dụ đối chiếu
                       </h3>
-                      <ExampleList examples={activeItem.subSection.examples} />
+                      <ExampleList
+                        examples={activeItem.subSection.examples}
+                        recallMode={recallMode}
+                        itemKey={`${activeItem.id}-sub`}
+                      />
                     </div>
                   )}
 

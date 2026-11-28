@@ -7,6 +7,10 @@ import type {
 } from './components/AccountMenu';
 import { BookmarksView } from './components/BookmarksView';
 import { ContrastCView } from './components/ContrastCView';
+import {
+  FlashcardModal,
+  type FlashcardLaunchConfig,
+} from './components/FlashcardModal';
 import type { FocusSessionController } from './components/FocusSessionCard';
 import { GrammarAView } from './components/GrammarAView';
 import { GrammarBView } from './components/GrammarBView';
@@ -15,6 +19,13 @@ import { OverviewView } from './components/OverviewView';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { aByGroup, aByLesson, dataset, getSectionForId } from './data/grammarData';
 import { auth } from './firebase';
+import {
+  clearLocalStudyRecord,
+  getUserProfileKey,
+  GUEST_PROFILE_KEY,
+  readLocalStudyRecord,
+  writeLocalStudyRecord,
+} from './services/localStudyDb';
 import {
   loadOrInitializeCloudProgress,
   saveCloudProgress,
@@ -36,7 +47,6 @@ import {
   loadStudyStateFromStorage,
   pushRecentVisit,
   recordFocusTime,
-  saveStudyStateToStorage,
   setDailyGoal,
   setFontScale,
   setStudyNote,
@@ -50,9 +60,12 @@ import {
   type FocusTimerStatus,
 } from './utils/focusTimer';
 import {
-  clearGuestStorage,
+  CLOUD_SYNC_INTERVAL_MS,
+  coalescePendingStudyState,
+  LocalFirstSyncScheduler,
+} from './utils/localFirstSync';
+import {
   loadUserCacheFromStorage,
-  saveUserCacheToStorage,
   studyStatesEqual,
 } from './utils/studySyncMerge';
 
@@ -99,6 +112,11 @@ export default function App() {
 
   const [navHistory, setNavHistory] = useState<HistoryEntry[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [flashcardOpen, setFlashcardOpen] = useState(false);
+  const [flashcardConfig, setFlashcardConfig] = useState<FlashcardLaunchConfig>({
+    mode: 'smart',
+  });
+  const [recallMode, setRecallMode] = useState(false);
   const [studyState, setStudyState] = useState<StudyStoreState>(() =>
     loadStudyStateFromStorage()
   );
@@ -112,7 +130,11 @@ export default function App() {
   const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
 
   const cloudReadyUidRef = useRef<string | null>(null);
-  const lastRemoteStateRef = useRef<StudyStoreState | null>(null);
+  const syncSchedulerRef = useRef<LocalFirstSyncScheduler | null>(null);
+  const guestBaselineRef = useRef<StudyStoreState>(studyState);
+  const guestSettleTimerRef = useRef<number | null>(null);
+  const lastSyncedAtRef = useRef<number | null>(lastSyncedAt);
+  lastSyncedAtRef.current = lastSyncedAt;
   const studyStateRef = useRef<StudyStoreState>(studyState);
   studyStateRef.current = studyState;
 
@@ -141,16 +163,41 @@ export default function App() {
     return 'Chưa thể đồng bộ với đám mây. Dữ liệu vẫn được giữ trên máy của bạn.';
   }, []);
 
-  // Track Firebase Auth session & subscribe to real-time Firestore progress
+  // Hydrate guest progress from IndexedDB on initial mount if available
+  useEffect(() => {
+    let active = true;
+    void readLocalStudyRecord(GUEST_PROFILE_KEY).then((record) => {
+      if (!active || auth.currentUser) return;
+      if (record && !studyStatesEqual(record.state, studyStateRef.current)) {
+        guestBaselineRef.current = record.state;
+        setStudyState(record.state);
+      } else {
+        guestBaselineRef.current = studyStateRef.current;
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Track Firebase Auth session & wire Local-First IndexedDB + 3s Coalescing Cloud Sync
   useEffect(() => {
     let unsubscribeSnapshot: (() => void) | null = null;
     let cancelled = false;
+
+    const disposeScheduler = () => {
+      if (syncSchedulerRef.current) {
+        syncSchedulerRef.current.dispose();
+        syncSchedulerRef.current = null;
+      }
+    };
 
     const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
       if (unsubscribeSnapshot) {
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
       }
+      disposeScheduler();
 
       setFirebaseUser(user);
       setAuthReady(true);
@@ -158,49 +205,145 @@ export default function App() {
       if (!user) {
         const wasSignedIn = cloudReadyUidRef.current !== null;
         cloudReadyUidRef.current = null;
-        lastRemoteStateRef.current = null;
         setSyncState('idle');
         setSyncError(null);
         if (wasSignedIn) {
-          setStudyState(loadStudyStateFromStorage());
+          const fallbackGuest = loadStudyStateFromStorage();
+          guestBaselineRef.current = fallbackGuest;
+          setStudyState(fallbackGuest);
+          void readLocalStudyRecord(GUEST_PROFILE_KEY).then((record) => {
+            if (cancelled || auth.currentUser) return;
+            if (record) {
+              guestBaselineRef.current = record.state;
+              setStudyState(record.state);
+            }
+          });
         }
         return;
       }
 
-      // Immediately hydrate per-user local cache if available while cloud loads
-      const cached = loadUserCacheFromStorage(user.uid);
-      const guestState = loadStudyStateFromStorage();
-      if (cached) {
-        setStudyState(cached);
+      const profileKey = getUserProfileKey(user.uid);
+      // 1) Synchronous instant hydration from hot mirror so UI never lags
+      const hotCached = loadUserCacheFromStorage(user.uid);
+      if (hotCached) {
+        setStudyState(hotCached);
       }
 
       setSyncState('loading');
       setSyncError(null);
 
-      void loadOrInitializeCloudProgress(user, guestState)
-        .then(({ state, mergedFromGuest }) => {
+      // 2) Read durable local IndexedDB record first, then reconcile with Firestore
+      void Promise.all([
+        readLocalStudyRecord(profileKey),
+        readLocalStudyRecord(GUEST_PROFILE_KEY),
+      ])
+        .then(async ([localUserRecord, localGuestRecord]) => {
           if (cancelled || auth.currentUser?.uid !== user.uid) return;
-          lastRemoteStateRef.current = state;
-          cloudReadyUidRef.current = user.uid;
-          setStudyState(state);
-          saveUserCacheToStorage(user.uid, state);
-          if (mergedFromGuest) {
-            clearGuestStorage();
+
+          if (localUserRecord) {
+            setStudyState(localUserRecord.state);
           }
+
+          const guestState = localGuestRecord?.state ?? loadStudyStateFromStorage();
+          const { state: syncedState, mergedFromGuest } =
+            await loadOrInitializeCloudProgress(user, guestState, localUserRecord);
+
+          if (cancelled || auth.currentUser?.uid !== user.uid) return;
+
+          cloudReadyUidRef.current = user.uid;
+          const now = Date.now();
+          setStudyState(syncedState);
+          void writeLocalStudyRecord({
+            profileKey,
+            state: syncedState,
+            lastSyncedState: syncedState,
+            dirty: false,
+            updatedAt: now,
+            lastSyncedAt: now,
+          });
+
+          if (mergedFromGuest) {
+            void clearLocalStudyRecord(GUEST_PROFILE_KEY);
+          }
+
+          // Initialize 3-second local-first coalescing cloud sync scheduler
+          const scheduler = new LocalFirstSyncScheduler({
+            intervalMs: CLOUD_SYNC_INTERVAL_MS,
+            initialBaseline: syncedState,
+            initialState: syncedState,
+            onFlush: async (coalescedState) => {
+              await saveCloudProgress(user.uid, coalescedState);
+              const syncedAt = Date.now();
+              void writeLocalStudyRecord({
+                profileKey,
+                state: studyStateRef.current,
+                lastSyncedState: coalescedState,
+                dirty: !studyStatesEqual(studyStateRef.current, coalescedState),
+                updatedAt: syncedAt,
+                lastSyncedAt: syncedAt,
+              });
+              if (!cancelled && cloudReadyUidRef.current === user.uid) {
+                setLastSyncedAt(syncedAt);
+              }
+            },
+            onCoalescedNoOp: (cleanState) => {
+              // Strip cancelled side-effects (e.g. bookmark + unbookmark within 3s) cleanly in local DB
+              if (cancelled || cloudReadyUidRef.current !== user.uid) return;
+              const ts = Date.now();
+              void writeLocalStudyRecord({
+                profileKey,
+                state: cleanState,
+                lastSyncedState: cleanState,
+                dirty: false,
+                updatedAt: ts,
+                lastSyncedAt: ts,
+              });
+              setStudyState((prev) =>
+                studyStatesEqual(prev, cleanState) ? prev : cleanState
+              );
+            },
+            onStatusChange: (status, err) => {
+              if (cancelled || cloudReadyUidRef.current !== user.uid) return;
+              if (status === 'syncing') {
+                setSyncState('syncing');
+                setSyncError(null);
+              } else if (status === 'synced' || status === 'idle' || status === 'pending') {
+                // Keep UI calm while local-first edits batch quietly during the 3s window
+                setSyncState('synced');
+                setSyncError(null);
+              } else if (status === 'error') {
+                setSyncState('error');
+                setSyncError(formatSyncError(err));
+              }
+            },
+          });
+
+          syncSchedulerRef.current = scheduler;
           setSyncState('synced');
-          setLastSyncedAt(Date.now());
+          setLastSyncedAt(now);
 
           unsubscribeSnapshot = subscribeCloudProgress(
             user.uid,
             (remoteState) => {
               if (cancelled || auth.currentUser?.uid !== user.uid) return;
-              lastRemoteStateRef.current = remoteState;
-              saveUserCacheToStorage(user.uid, remoteState);
+              const reconciled = scheduler.acceptRemoteState(remoteState);
+              const hasPending = scheduler.hasPendingChanges();
+              const ts = Date.now();
+              void writeLocalStudyRecord({
+                profileKey,
+                state: reconciled,
+                lastSyncedState: remoteState,
+                dirty: hasPending,
+                updatedAt: ts,
+                lastSyncedAt: ts,
+              });
               setStudyState((prev) =>
-                studyStatesEqual(prev, remoteState) ? prev : remoteState
+                studyStatesEqual(prev, reconciled) ? prev : reconciled
               );
-              setSyncState('synced');
-              setLastSyncedAt(Date.now());
+              if (!hasPending) {
+                setSyncState('synced');
+                setLastSyncedAt(ts);
+              }
             },
             (err) => {
               if (cancelled) return;
@@ -218,51 +361,113 @@ export default function App() {
 
     return () => {
       cancelled = true;
+      disposeScheduler();
       unsubscribeAuth();
       if (unsubscribeSnapshot) unsubscribeSnapshot();
     };
   }, [formatSyncError]);
 
-  // Persist study state cleanly to localStorage (guest or per-UID cache) and debounced Firestore sync
+  // Local-first persistence: write EVERY change immediately to local DB (0ms UI latency),
+  // then aggregate & sync net changes to Firestore every 3 seconds (cancelling net no-ops).
   useEffect(() => {
     const uid = firebaseUser?.uid ?? null;
+    const now = Date.now();
+
     if (!uid) {
-      saveStudyStateToStorage(studyState);
+      // Guest local-first persistence to IndexedDB + localStorage mirror
+      void writeLocalStudyRecord({
+        profileKey: GUEST_PROFILE_KEY,
+        state: studyState,
+        lastSyncedState: null,
+        dirty: false,
+        updatedAt: now,
+        lastSyncedAt: null,
+      });
+
+      // Coalesce rapid self-cancelling actions (e.g. bookmark + unbookmark within 3s) for guests too
+      const guestCoalesced = coalescePendingStudyState(guestBaselineRef.current, studyState);
+      if (!guestCoalesced.hasChanges) {
+        if (guestSettleTimerRef.current !== null) {
+          window.clearTimeout(guestSettleTimerRef.current);
+          guestSettleTimerRef.current = null;
+        }
+        if (
+          guestCoalesced.cancelledItemIds.length > 0 &&
+          !studyStatesEqual(studyState, guestCoalesced.state)
+        ) {
+          setStudyState(guestCoalesced.state);
+        }
+        return;
+      }
+
+      if (guestSettleTimerRef.current === null) {
+        guestSettleTimerRef.current = window.setTimeout(() => {
+          guestSettleTimerRef.current = null;
+          const settled = coalescePendingStudyState(
+            guestBaselineRef.current,
+            studyStateRef.current
+          );
+          guestBaselineRef.current = settled.state;
+          if (!studyStatesEqual(studyStateRef.current, settled.state)) {
+            setStudyState(settled.state);
+          }
+        }, CLOUD_SYNC_INTERVAL_MS);
+      }
       return;
     }
 
-    saveUserCacheToStorage(uid, studyState);
+    const profileKey = getUserProfileKey(uid);
+    const scheduler = syncSchedulerRef.current;
 
-    if (cloudReadyUidRef.current !== uid) {
+    if (cloudReadyUidRef.current !== uid || !scheduler) {
       return;
     }
 
-    if (
-      lastRemoteStateRef.current &&
-      studyStatesEqual(studyState, lastRemoteStateRef.current)
-    ) {
-      return;
-    }
+    const baseline = scheduler.getBaseline();
+    const coalesced = coalescePendingStudyState(baseline, studyState);
 
-    setSyncState('syncing');
-    const timerId = window.setTimeout(() => {
-      void saveCloudProgress(uid, studyState)
-        .then(() => {
-          if (cloudReadyUidRef.current !== uid) return;
-          lastRemoteStateRef.current = studyState;
-          setSyncState('synced');
-          setSyncError(null);
-          setLastSyncedAt(Date.now());
-        })
-        .catch((err) => {
-          if (cloudReadyUidRef.current !== uid) return;
-          setSyncState('error');
-          setSyncError(formatSyncError(err));
+    // Priority 1: Always commit immediately to local DB (IndexedDB + localStorage)
+    void writeLocalStudyRecord({
+      profileKey,
+      state: coalesced.hasChanges ? studyState : coalesced.state,
+      lastSyncedState: baseline,
+      dirty: coalesced.hasChanges,
+      updatedAt: now,
+      lastSyncedAt: lastSyncedAtRef.current,
+    });
+
+    // Priority 2: Feed into 3-second batch coalescing scheduler (0 cloud writes if net no-op)
+    scheduler.notifyLocalChange(studyState);
+  }, [studyState, firebaseUser]);
+
+  // Flush any net pending local-first batch cleanly when the tab hides or closes
+  useEffect(() => {
+    const flushPending = () => {
+      const scheduler = syncSchedulerRef.current;
+      if (scheduler && scheduler.hasPendingChanges()) {
+        void scheduler.flushNow().catch(() => {
+          // Safe: changes remain durably saved in IndexedDB with dirty=true
         });
-    }, 650);
+      }
+    };
 
-    return () => window.clearTimeout(timerId);
-  }, [studyState, firebaseUser, formatSyncError]);
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'hidden') {
+        flushPending();
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    window.addEventListener('pagehide', flushPending);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('pagehide', flushPending);
+      if (guestSettleTimerRef.current !== null) {
+        window.clearTimeout(guestSettleTimerRef.current);
+        guestSettleTimerRef.current = null;
+      }
+    };
+  }, []);
 
   const handleSignInGoogle = useCallback(async () => {
     setSigningIn(true);
@@ -282,13 +487,16 @@ export default function App() {
 
   const handleManualSync = useCallback(async () => {
     const uid = firebaseUser?.uid;
-    if (!uid || cloudReadyUidRef.current !== uid) return;
+    const scheduler = syncSchedulerRef.current;
+    if (!uid || cloudReadyUidRef.current !== uid || !scheduler) return;
     setSyncState('syncing');
     setSyncError(null);
     try {
-      await saveCloudProgress(uid, studyStateRef.current);
-      lastRemoteStateRef.current = studyStateRef.current;
-      setSyncState('synced');
+      const result = await scheduler.flushNow();
+      if (!result.synced) {
+        // Already up to date (or all rapid edits cancelled out to no-op)
+        setSyncState('synced');
+      }
       setLastSyncedAt(Date.now());
     } catch (err) {
       setSyncState('error');
@@ -298,16 +506,12 @@ export default function App() {
 
   const handleSignOutGoogle = useCallback(async () => {
     const uid = firebaseUser?.uid;
-    if (
-      uid &&
-      cloudReadyUidRef.current === uid &&
-      (!lastRemoteStateRef.current ||
-        !studyStatesEqual(studyStateRef.current, lastRemoteStateRef.current))
-    ) {
+    const scheduler = syncSchedulerRef.current;
+    if (uid && cloudReadyUidRef.current === uid && scheduler?.hasPendingChanges()) {
       try {
-        await saveCloudProgress(uid, studyStateRef.current);
+        await scheduler.flushNow();
       } catch {
-        // Proceed with sign-out even if final flush fails offline
+        // Proceed with sign-out; unsynced changes remain durable in IndexedDB
       }
     }
     try {
@@ -535,10 +739,11 @@ export default function App() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setFlashcardOpen(false);
         setSearchOpen((v) => !v);
         return;
       }
-      if (e.key === '/' && !searchOpen) {
+      if (e.key === '/' && !searchOpen && !flashcardOpen) {
         const tag = (e.target as HTMLElement | null)?.tagName;
         if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
           e.preventDefault();
@@ -548,7 +753,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [searchOpen]);
+  }, [searchOpen, flashcardOpen]);
 
   const recordVisit = useCallback((id: string) => {
     const sec = getSectionForId(id);
@@ -695,6 +900,17 @@ export default function App() {
     setStudyState((prev) => setDailyGoal(prev, goal));
   }, []);
 
+  const handleOpenFlashcards = useCallback((config: FlashcardLaunchConfig) => {
+    setSearchOpen(false);
+    setFlashcardConfig(config);
+    setFlashcardOpen(true);
+  }, []);
+
+  const handleToggleRecallMode = useCallback(() => {
+    setRecallMode((v) => !v);
+  }, []);
+
+  const shortcutsBlocked = searchOpen || flashcardOpen;
   const stats = computeStudyStats(studyState);
 
   return (
@@ -716,6 +932,7 @@ export default function App() {
             focusTimer={focusTimer}
             onNavigate={handleNavigate}
             onOpenSearch={() => setSearchOpen(true)}
+            onOpenFlashcards={handleOpenFlashcards}
             onChangeDailyGoal={handleChangeDailyGoal}
           />
         )}
@@ -728,6 +945,8 @@ export default function App() {
             initialTagFilter={externalTagFilter}
             studyState={studyState}
             fontScale={studyState.fontScale}
+            recallMode={recallMode}
+            shortcutsBlocked={shortcutsBlocked}
             canGoBack={navHistory.length > 0}
             onGoBack={handleGoBack}
             onSelectItem={handleSelectA}
@@ -737,6 +956,8 @@ export default function App() {
               setExternalGroupFilter(null);
               setExternalTagFilter(null);
             }}
+            onToggleRecallMode={handleToggleRecallMode}
+            onOpenFlashcards={handleOpenFlashcards}
             onToggleBookmark={handleToggleBookmark}
             onChangeStatus={handleChangeStatus}
             onConfirmSrsReview={handleConfirmSrsReview}
@@ -750,10 +971,13 @@ export default function App() {
             selectedId={selectedBId}
             studyState={studyState}
             fontScale={studyState.fontScale}
+            recallMode={recallMode}
+            shortcutsBlocked={shortcutsBlocked}
             canGoBack={navHistory.length > 0}
             onGoBack={handleGoBack}
             onSelectItem={handleSelectB}
             onNavigate={handleNavigate}
+            onToggleRecallMode={handleToggleRecallMode}
             onToggleBookmark={handleToggleBookmark}
             onChangeStatus={handleChangeStatus}
             onConfirmSrsReview={handleConfirmSrsReview}
@@ -767,10 +991,13 @@ export default function App() {
             selectedId={selectedCId}
             studyState={studyState}
             fontScale={studyState.fontScale}
+            recallMode={recallMode}
+            shortcutsBlocked={shortcutsBlocked}
             canGoBack={navHistory.length > 0}
             onGoBack={handleGoBack}
             onSelectItem={handleSelectC}
             onNavigate={handleNavigate}
+            onToggleRecallMode={handleToggleRecallMode}
             onToggleBookmark={handleToggleBookmark}
             onChangeStatus={handleChangeStatus}
             onConfirmSrsReview={handleConfirmSrsReview}
@@ -810,6 +1037,16 @@ export default function App() {
         studyState={studyState}
         onClose={() => setSearchOpen(false)}
         onNavigate={handleNavigate}
+      />
+
+      <FlashcardModal
+        open={flashcardOpen}
+        launchConfig={flashcardConfig}
+        studyState={studyState}
+        onClose={() => setFlashcardOpen(false)}
+        onNavigate={handleNavigate}
+        onChangeStatus={handleChangeStatus}
+        onConfirmSrsReview={handleConfirmSrsReview}
       />
     </div>
   );

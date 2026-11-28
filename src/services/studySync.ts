@@ -25,7 +25,13 @@ import {
   isEmptyStudyState,
   mergeStudyStates,
   sanitizeStudyStateForFirestore,
+  studyStatesEqual,
 } from '../utils/studySyncMerge';
+import {
+  coalescePendingStudyState,
+  reconcileRemoteWithLocalPending,
+} from '../utils/localFirstSync';
+import type { LocalStudyRecord } from './localStudyDb';
 
 export async function signInWithGoogle(): Promise<User> {
   const result = await signInWithPopup(auth, googleProvider);
@@ -99,12 +105,13 @@ export async function ensureUserProfile(user: User): Promise<void> {
 }
 
 /**
- * Hydrates cloud progress on sign-in, merging any unsynced guest local progress once
- * or initializing the cloud document if this Google account is signing in for the first time.
+ * Hydrates cloud progress on sign-in, reconciling any dirty local-first IndexedDB edits
+ * and merging unsynced guest local progress once without overwriting recent offline work.
  */
 export async function loadOrInitializeCloudProgress(
   user: User,
-  localGuestState: StudyStoreState
+  localGuestState: StudyStoreState,
+  localUserRecord: LocalStudyRecord | null = null
 ): Promise<{ state: StudyStoreState; mergedFromGuest: boolean }> {
   await ensureUserProfile(user);
 
@@ -120,37 +127,58 @@ export async function loadOrInitializeCloudProgress(
 
   const sanitizedGuest = sanitizeStudyStateForFirestore(localGuestState);
   const hasGuestProgress = !isEmptyStudyState(sanitizedGuest);
+  const hasDirtyLocal = Boolean(
+    localUserRecord?.dirty &&
+      coalescePendingStudyState(localUserRecord.lastSyncedState, localUserRecord.state).hasChanges
+  );
 
   if (!snap.exists()) {
+    const initialState = hasDirtyLocal
+      ? hasGuestProgress
+        ? mergeStudyStates(sanitizedGuest, localUserRecord!.state)
+        : sanitizeStudyStateForFirestore(localUserRecord!.state)
+      : sanitizedGuest;
+
     try {
       await setDoc(ref, {
         ownerId: user.uid,
-        ...sanitizedGuest,
+        ...initialState,
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
     } catch (error) {
       handleFirestoreError(error, OperationType.CREATE, path);
     }
-    return { state: sanitizedGuest, mergedFromGuest: hasGuestProgress };
+    return { state: initialState, mergedFromGuest: hasGuestProgress };
   }
 
   const remoteState = extractStudyStateFromDocData(snap.data());
-  if (!hasGuestProgress) {
-    return { state: remoteState, mergedFromGuest: false };
+  let nextState = remoteState;
+
+  if (hasDirtyLocal && localUserRecord) {
+    nextState = reconcileRemoteWithLocalPending(
+      localUserRecord.lastSyncedState,
+      localUserRecord.state,
+      nextState
+    );
   }
 
-  const merged = mergeStudyStates(sanitizedGuest, remoteState);
-  try {
-    await updateDoc(ref, {
-      ...merged,
-      updatedAt: serverTimestamp(),
-    });
-  } catch (error) {
-    handleFirestoreError(error, OperationType.UPDATE, path);
+  if (hasGuestProgress) {
+    nextState = mergeStudyStates(sanitizedGuest, nextState);
   }
 
-  return { state: merged, mergedFromGuest: true };
+  if (!studyStatesEqual(nextState, remoteState)) {
+    try {
+      await updateDoc(ref, {
+        ...nextState,
+        updatedAt: serverTimestamp(),
+      });
+    } catch (error) {
+      handleFirestoreError(error, OperationType.UPDATE, path);
+    }
+  }
+
+  return { state: nextState, mergedFromGuest: hasGuestProgress };
 }
 
 /**
