@@ -3,7 +3,12 @@ import {
   Bookmark,
   Check,
   Clock,
+  Cloud,
+  CloudAlert,
   Download,
+  Loader2,
+  LogOut,
+  RefreshCw,
   RotateCcw,
   StickyNote,
   Trash2,
@@ -20,9 +25,11 @@ import {
   serializeStudyState,
 } from '../utils/bookmarks';
 import { normalizeQuery } from '../utils/search';
+import { GoogleMark, type AccountController } from './AccountMenu';
 
 interface BookmarksViewProps {
   studyState: StudyStoreState;
+  account: AccountController;
   onNavigate: (target: NavTarget) => void;
   onToggleBookmark: (id: string, section: 'A' | 'B' | 'C') => void;
   onChangeStatus: (id: string, section: 'A' | 'B' | 'C', status: StudyStatus) => void;
@@ -39,6 +46,7 @@ const STATUS_LABELS: Record<StudyStatus, string> = {
 
 export function BookmarksView({
   studyState,
+  account,
   onNavigate,
   onToggleBookmark,
   onChangeStatus,
@@ -145,7 +153,9 @@ export function BookmarksView({
             Dấu trang &amp; Tiến độ học tập
           </h1>
           <p className="text-sm text-ink-secondary">
-            Toàn bộ dấu trang, trạng thái ôn tập và ghi chú cá nhân được lưu tự động trên trình duyệt của bạn.
+            {account.user
+              ? `Tiến độ, dấu trang, lịch SRS và ghi chú cá nhân đang tự động đồng bộ với tài khoản ${account.user.email}.`
+              : 'Dữ liệu học tập đang lưu cục bộ trên trình duyệt — đăng nhập Google để đồng bộ tiến độ giữa các thiết bị.'}
           </p>
         </div>
 
@@ -191,6 +201,107 @@ export function BookmarksView({
           )}
         </div>
       </div>
+
+      {/* Google Account Cloud Sync Card */}
+      <section
+        aria-label="Đồng bộ tiến độ theo tài khoản Google"
+        className={`rounded-2xl border p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+          account.user
+            ? account.syncState === 'error'
+              ? 'bg-ochre-tint/60 border-ochre-border'
+              : 'bg-sage-tint/45 border-sage-border'
+            : 'bg-surface paper-sheet border-hairline'
+        }`}
+      >
+        <div className="flex items-start gap-3.5 min-w-0">
+          <div
+            className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${
+              account.user
+                ? account.syncState === 'error'
+                  ? 'bg-surface border-ochre-border text-ochre-ink'
+                  : 'bg-surface border-sage-border text-sage-ink'
+                : 'bg-paper border-hairline text-indigo-ink'
+            }`}
+          >
+            {account.user ? (
+              account.syncState === 'syncing' || account.syncState === 'loading' ? (
+                <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />
+              ) : account.syncState === 'error' ? (
+                <CloudAlert className="w-5 h-5" aria-hidden="true" />
+              ) : (
+                <Cloud className="w-5 h-5" aria-hidden="true" />
+              )
+            ) : (
+              <GoogleMark className="w-5 h-5" />
+            )}
+          </div>
+
+          <div className="min-w-0 space-y-1">
+            {account.user ? (
+              <>
+                <h2 className="font-serif text-base font-semibold text-ink">
+                  Đã kết nối tài khoản Google ({account.user.displayName || account.user.email})
+                </h2>
+                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                  {account.syncState === 'syncing' || account.syncState === 'loading'
+                    ? 'Đang đồng bộ dữ liệu học tập lên Firestore...'
+                    : account.syncState === 'error'
+                      ? account.syncError ||
+                        'Không thể đồng bộ đám mây lúc này. Dữ liệu vẫn được giữ an toàn trên máy.'
+                      : 'Toàn bộ tiến độ nắm vững, chuỗi ngày học, mục tiêu, phiên Pomodoro, ghi chú và thành tựu đều tự động lưu vào tài khoản Google của bạn.'}
+                </p>
+              </>
+            ) : (
+              <>
+                <h2 className="font-serif text-base font-semibold text-ink">
+                  Lưu &amp; đồng bộ tiến độ theo tài khoản Google
+                </h2>
+                <p className="text-xs sm:text-sm text-ink-secondary leading-relaxed">
+                  Đăng nhập bằng Google để sao lưu tự động trên Firestore và tiếp tục học mượt mà trên mọi thiết bị. Tiến độ hiện tại trên trình duyệt sẽ được gộp tự động khi bạn đăng nhập.
+                </p>
+              </>
+            )}
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          {account.user ? (
+            <>
+              <button
+                type="button"
+                onClick={account.onManualSync}
+                disabled={account.syncState === 'syncing' || account.syncState === 'loading'}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-ink bg-surface border border-hairline-strong rounded-lg hover:border-sage-ink/60 disabled:opacity-50 transition-colors cursor-pointer"
+              >
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Đồng bộ ngay</span>
+              </button>
+              <button
+                type="button"
+                onClick={account.onSignOut}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-indigo-ink bg-surface border border-hairline-strong rounded-lg hover:border-indigo-ink/50 transition-colors cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Đăng xuất</span>
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={account.onSignIn}
+              disabled={!account.authReady || account.signingIn}
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-medium text-surface bg-indigo-ink hover:bg-indigo-ink-hover disabled:opacity-60 rounded-lg transition-colors whitespace-nowrap cursor-pointer"
+            >
+              {account.signingIn ? (
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <GoogleMark className="w-4 h-4 bg-white rounded-full p-0.5" />
+              )}
+              <span>Đăng nhập bằng Google</span>
+            </button>
+          )}
+        </div>
+      </section>
 
       {/* Inline Reset Confirmation or Import/Export Feedback */}
       {confirmReset && (

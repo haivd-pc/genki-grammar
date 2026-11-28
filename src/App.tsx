@@ -1,4 +1,10 @@
+import { onAuthStateChanged, type User } from 'firebase/auth';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type {
+  AccountController,
+  AuthAccountUser,
+  CloudSyncState,
+} from './components/AccountMenu';
 import { BookmarksView } from './components/BookmarksView';
 import { ContrastCView } from './components/ContrastCView';
 import type { FocusSessionController } from './components/FocusSessionCard';
@@ -8,6 +14,14 @@ import { Header } from './components/Header';
 import { OverviewView } from './components/OverviewView';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { aByGroup, aByLesson, dataset, getSectionForId } from './data/grammarData';
+import { auth } from './firebase';
+import {
+  loadOrInitializeCloudProgress,
+  saveCloudProgress,
+  signInWithGoogle,
+  signOutGoogle,
+  subscribeCloudProgress,
+} from './services/studySync';
 import type {
   NavTarget,
   ReadingFontScale,
@@ -35,6 +49,12 @@ import {
   type FocusTimerMode,
   type FocusTimerStatus,
 } from './utils/focusTimer';
+import {
+  clearGuestStorage,
+  loadUserCacheFromStorage,
+  saveUserCacheToStorage,
+  studyStatesEqual,
+} from './utils/studySyncMerge';
 
 interface HistoryEntry {
   tab: SectionTab;
@@ -83,6 +103,19 @@ export default function App() {
     loadStudyStateFromStorage()
   );
 
+  // Firebase Auth & Firestore cloud sync state
+  const [authReady, setAuthReady] = useState(false);
+  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
+  const [signingIn, setSigningIn] = useState(false);
+  const [syncState, setSyncState] = useState<CloudSyncState>('idle');
+  const [syncError, setSyncError] = useState<string | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
+
+  const cloudReadyUidRef = useRef<string | null>(null);
+  const lastRemoteStateRef = useRef<StudyStoreState | null>(null);
+  const studyStateRef = useRef<StudyStoreState>(studyState);
+  studyStateRef.current = studyState;
+
   // Persistent Pomodoro Focus Session timer state (runs seamlessly across grammar tabs)
   const [focusMode, setFocusMode] = useState<FocusTimerMode>('focus');
   const [focusStatus, setFocusStatus] = useState<FocusTimerStatus>('idle');
@@ -93,10 +126,230 @@ export default function App() {
   const focusEndsAtRef = useRef<number | null>(null);
   const focusLastFlushedAtRef = useRef<number | null>(null);
 
-  // Persist study state cleanly to localStorage
+  // Format human-friendly Vietnamese sync/auth error messages
+  const formatSyncError = useCallback((error: unknown): string => {
+    const raw = error instanceof Error ? error.message : String(error);
+    if (raw.includes('Quota exceeded')) {
+      return 'Đã chạm giới hạn lượt đọc miễn phí trong ngày của Firestore. Hạn mức sẽ đặt lại vào ngày mai.';
+    }
+    if (raw.includes('popup-blocked')) {
+      return 'Trình duyệt đang chặn cửa sổ đăng nhập Google. Vui lòng cho phép popup rồi thử lại.';
+    }
+    if (raw.includes('network-request-failed') || raw.includes('offline')) {
+      return 'Không có kết nối mạng — tiến độ vẫn được lưu tạm trên trình duyệt.';
+    }
+    return 'Chưa thể đồng bộ với đám mây. Dữ liệu vẫn được giữ trên máy của bạn.';
+  }, []);
+
+  // Track Firebase Auth session & subscribe to real-time Firestore progress
   useEffect(() => {
-    saveStudyStateToStorage(studyState);
-  }, [studyState]);
+    let unsubscribeSnapshot: (() => void) | null = null;
+    let cancelled = false;
+
+    const unsubscribeAuth = onAuthStateChanged(auth, (user) => {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+
+      setFirebaseUser(user);
+      setAuthReady(true);
+
+      if (!user) {
+        const wasSignedIn = cloudReadyUidRef.current !== null;
+        cloudReadyUidRef.current = null;
+        lastRemoteStateRef.current = null;
+        setSyncState('idle');
+        setSyncError(null);
+        if (wasSignedIn) {
+          setStudyState(loadStudyStateFromStorage());
+        }
+        return;
+      }
+
+      // Immediately hydrate per-user local cache if available while cloud loads
+      const cached = loadUserCacheFromStorage(user.uid);
+      const guestState = loadStudyStateFromStorage();
+      if (cached) {
+        setStudyState(cached);
+      }
+
+      setSyncState('loading');
+      setSyncError(null);
+
+      void loadOrInitializeCloudProgress(user, guestState)
+        .then(({ state, mergedFromGuest }) => {
+          if (cancelled || auth.currentUser?.uid !== user.uid) return;
+          lastRemoteStateRef.current = state;
+          cloudReadyUidRef.current = user.uid;
+          setStudyState(state);
+          saveUserCacheToStorage(user.uid, state);
+          if (mergedFromGuest) {
+            clearGuestStorage();
+          }
+          setSyncState('synced');
+          setLastSyncedAt(Date.now());
+
+          unsubscribeSnapshot = subscribeCloudProgress(
+            user.uid,
+            (remoteState) => {
+              if (cancelled || auth.currentUser?.uid !== user.uid) return;
+              lastRemoteStateRef.current = remoteState;
+              saveUserCacheToStorage(user.uid, remoteState);
+              setStudyState((prev) =>
+                studyStatesEqual(prev, remoteState) ? prev : remoteState
+              );
+              setSyncState('synced');
+              setLastSyncedAt(Date.now());
+            },
+            (err) => {
+              if (cancelled) return;
+              setSyncState('error');
+              setSyncError(formatSyncError(err));
+            }
+          );
+        })
+        .catch((err) => {
+          if (cancelled) return;
+          setSyncState('error');
+          setSyncError(formatSyncError(err));
+        });
+    });
+
+    return () => {
+      cancelled = true;
+      unsubscribeAuth();
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+    };
+  }, [formatSyncError]);
+
+  // Persist study state cleanly to localStorage (guest or per-UID cache) and debounced Firestore sync
+  useEffect(() => {
+    const uid = firebaseUser?.uid ?? null;
+    if (!uid) {
+      saveStudyStateToStorage(studyState);
+      return;
+    }
+
+    saveUserCacheToStorage(uid, studyState);
+
+    if (cloudReadyUidRef.current !== uid) {
+      return;
+    }
+
+    if (
+      lastRemoteStateRef.current &&
+      studyStatesEqual(studyState, lastRemoteStateRef.current)
+    ) {
+      return;
+    }
+
+    setSyncState('syncing');
+    const timerId = window.setTimeout(() => {
+      void saveCloudProgress(uid, studyState)
+        .then(() => {
+          if (cloudReadyUidRef.current !== uid) return;
+          lastRemoteStateRef.current = studyState;
+          setSyncState('synced');
+          setSyncError(null);
+          setLastSyncedAt(Date.now());
+        })
+        .catch((err) => {
+          if (cloudReadyUidRef.current !== uid) return;
+          setSyncState('error');
+          setSyncError(formatSyncError(err));
+        });
+    }, 650);
+
+    return () => window.clearTimeout(timerId);
+  }, [studyState, firebaseUser, formatSyncError]);
+
+  const handleSignInGoogle = useCallback(async () => {
+    setSigningIn(true);
+    setSyncError(null);
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      const code = (err as { code?: string } | null)?.code ?? '';
+      if (code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+        setSyncState('error');
+        setSyncError(formatSyncError(err));
+      }
+    } finally {
+      setSigningIn(false);
+    }
+  }, [formatSyncError]);
+
+  const handleManualSync = useCallback(async () => {
+    const uid = firebaseUser?.uid;
+    if (!uid || cloudReadyUidRef.current !== uid) return;
+    setSyncState('syncing');
+    setSyncError(null);
+    try {
+      await saveCloudProgress(uid, studyStateRef.current);
+      lastRemoteStateRef.current = studyStateRef.current;
+      setSyncState('synced');
+      setLastSyncedAt(Date.now());
+    } catch (err) {
+      setSyncState('error');
+      setSyncError(formatSyncError(err));
+    }
+  }, [firebaseUser, formatSyncError]);
+
+  const handleSignOutGoogle = useCallback(async () => {
+    const uid = firebaseUser?.uid;
+    if (
+      uid &&
+      cloudReadyUidRef.current === uid &&
+      (!lastRemoteStateRef.current ||
+        !studyStatesEqual(studyStateRef.current, lastRemoteStateRef.current))
+    ) {
+      try {
+        await saveCloudProgress(uid, studyStateRef.current);
+      } catch {
+        // Proceed with sign-out even if final flush fails offline
+      }
+    }
+    try {
+      await signOutGoogle();
+    } catch (err) {
+      setSyncState('error');
+      setSyncError(formatSyncError(err));
+    }
+  }, [firebaseUser, formatSyncError]);
+
+  const accountController = useMemo<AccountController>(() => {
+    const user: AuthAccountUser | null = firebaseUser
+      ? {
+          uid: firebaseUser.uid,
+          displayName: firebaseUser.displayName ?? '',
+          email: firebaseUser.email ?? '',
+          photoURL: firebaseUser.photoURL ?? '',
+        }
+      : null;
+
+    return {
+      user,
+      authReady,
+      signingIn,
+      syncState,
+      syncError,
+      lastSyncedAt,
+      onSignIn: () => void handleSignInGoogle(),
+      onSignOut: () => void handleSignOutGoogle(),
+      onManualSync: () => void handleManualSync(),
+    };
+  }, [
+    firebaseUser,
+    authReady,
+    signingIn,
+    syncState,
+    syncError,
+    lastSyncedAt,
+    handleSignInGoogle,
+    handleSignOutGoogle,
+    handleManualSync,
+  ]);
 
   // Flush any elapsed focus seconds to studyState.focusHistory
   const flushFocusSegment = useCallback(
@@ -450,6 +703,7 @@ export default function App() {
         activeTab={activeTab}
         bookmarkCount={stats.totalBookmarked}
         activeFocusIndicator={activeFocusIndicator}
+        account={accountController}
         onSelectTab={handleSelectTab}
         onOpenSearch={() => setSearchOpen(true)}
       />
@@ -528,6 +782,7 @@ export default function App() {
         {activeTab === 'bookmarks' && (
           <BookmarksView
             studyState={studyState}
+            account={accountController}
             onNavigate={handleNavigate}
             onToggleBookmark={handleToggleBookmark}
             onChangeStatus={handleChangeStatus}

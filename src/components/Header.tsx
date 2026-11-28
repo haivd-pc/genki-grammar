@@ -1,7 +1,8 @@
-import { Bookmark, Menu, Search, Timer, X } from 'lucide-react';
+import { Bookmark, LogOut, Menu, Search, Timer, X } from 'lucide-react';
 import { useState } from 'react';
 import type { SectionTab } from '../types/grammar';
 import type { FocusTimerMode, FocusTimerStatus } from '../utils/focusTimer';
+import { AccountMenu, GoogleMark, type AccountController } from './AccountMenu';
 
 interface HeaderProps {
   activeTab: SectionTab;
@@ -11,6 +12,7 @@ interface HeaderProps {
     mode: FocusTimerMode;
     status: FocusTimerStatus;
   } | null;
+  account: AccountController;
   onSelectTab: (tab: SectionTab) => void;
   onOpenSearch: () => void;
 }
@@ -27,6 +29,7 @@ export function Header({
   activeTab,
   bookmarkCount,
   activeFocusIndicator,
+  account,
   onSelectTab,
   onOpenSearch,
 }: HeaderProps) {
@@ -151,6 +154,8 @@ export function Header({
             </kbd>
           </button>
 
+          <AccountMenu account={account} />
+
           {/* Mobile menu toggle */}
           <button
             type="button"
@@ -198,6 +203,42 @@ export function Header({
               </button>
             );
           })}
+          <div className="pt-2 mt-2 border-t border-hairline">
+            {account.user ? (
+              <div className="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-paper border border-hairline">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-ink truncate">
+                    {account.user.displayName || 'Người học Genki'}
+                  </p>
+                  <p className="text-[11px] text-ink-muted truncate">{account.user.email}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    account.onSignOut();
+                  }}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-indigo-ink hover:bg-indigo-tint rounded-lg transition-colors shrink-0 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Đăng xuất</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  account.onSignIn();
+                }}
+                disabled={!account.authReady || account.signingIn}
+                className="w-full inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-ink bg-paper border border-hairline-strong hover:border-indigo-ink/50 hover:text-indigo-ink disabled:opacity-60 transition-colors cursor-pointer"
+              >
+                <GoogleMark className="w-4 h-4 shrink-0" />
+                <span>Đăng nhập bằng tài khoản Google</span>
+              </button>
+            )}
+          </div>
         </nav>
       )}
     </header>

@@ -1,0 +1,126 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private Google-authenticated learner profile storing basic identity metadata for the owner only.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name from Google profile.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified Google email address (PII, restricted to owner).",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional Google avatar URL or empty string.",
+          "maxLength": 512
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the user profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "photoURL", "createdAt", "updatedAt"]
+    },
+    "StudyProgress": {
+      "title": "StudyProgress",
+      "description": "Synced Genki I & II grammar mastery records, bookmarks, notes, SRS schedule, daily goals, streaks, and Pomodoro focus history for a single authenticated learner.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner (immutable after creation).",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fontScale": {
+          "type": "string",
+          "description": "Preferred reading font size.",
+          "enum": ["sm", "md", "lg"],
+          "maxLength": 8
+        },
+        "dailyGoal": {
+          "type": "integer",
+          "description": "Target number of grammar items to review per day (1 to 30)."
+        },
+        "records": {
+          "type": "object",
+          "description": "Map of grammar item IDs (max 250 entries) to study status, bookmark flag, personal note, completedAt, and SRS level."
+        },
+        "recentIds": {
+          "type": "array",
+          "description": "Most recently visited grammar items (max 15 entries)."
+        },
+        "dailyActivity": {
+          "type": "object",
+          "description": "Map of YYYY-MM-DD keys (max 35 days) to reviewed item IDs."
+        },
+        "dailyCompletions": {
+          "type": "object",
+          "description": "Map of YYYY-MM-DD keys (max 370 days) to mastered item IDs for streaks and 7-day chart."
+        },
+        "focusHistory": {
+          "type": "object",
+          "description": "Map of YYYY-MM-DD keys (max 370 days) to accumulated Pomodoro focus seconds and completed sessions."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the progress document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the progress document was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "fontScale",
+        "dailyGoal",
+        "records",
+        "recentIds",
+        "dailyActivity",
+        "dailyCompletions",
+        "focusHistory",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Private profile document for each authenticated Google user."
+    },
+    "/users/{userId}/progress/{progressId}": {
+      "schema": {
+        "$ref": "#/entities/StudyProgress"
+      },
+      "description": "Single synced study progress document (progressId == 'study') owned by userId."
+    }
+  }
+}

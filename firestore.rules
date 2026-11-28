@@ -1,0 +1,218 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Hardened Primitives ---
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    // --- Validation Blueprints (Create & Update) ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'displayName',
+          'email',
+          'photoURL',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'displayName',
+          'email',
+          'photoURL',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.uid)
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && data.displayName is string
+        && data.displayName.size() <= 120
+        && data.email is string
+        && data.email.size() <= 254
+        && (data.email == '' || data.email == request.auth.token.email)
+        && data.photoURL is string
+        && data.photoURL.size() <= 512
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRecentIds(recentIds) {
+      return recentIds is list
+        && recentIds.size() <= 15
+        && (
+          recentIds.size() == 0
+          || (
+            recentIds[0] is map
+            && recentIds[0].keys().hasAll(['id', 'section', 'visitedAt'])
+            && recentIds[0].keys().hasOnly(['id', 'section', 'visitedAt'])
+            && recentIds[0].id is string
+            && recentIds[0].id.size() >= 1
+            && recentIds[0].id.size() <= 64
+            && recentIds[0].section is string
+            && recentIds[0].section.size() == 1
+            && recentIds[0].section in ['A', 'B', 'C']
+            && recentIds[0].visitedAt is number
+          )
+        );
+    }
+
+    function isValidStudyProgress(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'fontScale',
+          'dailyGoal',
+          'records',
+          'recentIds',
+          'dailyActivity',
+          'dailyCompletions',
+          'focusHistory',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'fontScale',
+          'dailyGoal',
+          'records',
+          'recentIds',
+          'dailyActivity',
+          'dailyCompletions',
+          'focusHistory',
+          'createdAt',
+          'updatedAt'
+        ])
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && data.ownerId == userId
+        && data.fontScale is string
+        && data.fontScale.size() <= 8
+        && data.fontScale in ['sm', 'md', 'lg']
+        && data.dailyGoal is int
+        && data.dailyGoal >= 1
+        && data.dailyGoal <= 30
+        && data.records is map
+        && data.records.size() <= 250
+        && isValidRecentIds(data.recentIds)
+        && data.dailyActivity is map
+        && data.dailyActivity.size() <= 35
+        && data.dailyCompletions is map
+        && data.dailyCompletions.size() <= 370
+        && data.focusHistory is map
+        && data.focusHistory.size() <= 370
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection: Private User Profile (PII strictly isolated to owner) ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action: Sync Google profile metadata
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName',
+            'email',
+            'photoURL',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if false;
+
+      // --- Subcollection: Synced Study Progress (Master Gate enforced) ---
+      match /progress/{progressId} {
+        allow get: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(progressId)
+          && progressId == 'study'
+          && exists(/databases/$(database)/documents/users/$(userId));
+
+        allow list: if false;
+
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(progressId)
+          && progressId == 'study'
+          && isValidStudyProgress(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(progressId)
+          && progressId == 'study'
+          && isValidStudyProgress(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            // Action: Sync study records, goals, preferences, and focus sessions
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fontScale',
+              'dailyGoal',
+              'records',
+              'recentIds',
+              'dailyActivity',
+              'dailyCompletions',
+              'focusHistory',
+              'updatedAt'
+            ])
+          )
+          && exists(/databases/$(database)/documents/users/$(userId))
+          && get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+
+        allow delete: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(progressId)
+          && progressId == 'study'
+          && exists(/databases/$(database)/documents/users/$(userId));
+      }
+    }
+  }
+}
