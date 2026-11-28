@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Noto Sans JP", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", "Noto Sans JP", Georgia, Cambria, "Times New Roman", serif;
+  --font-jp: "Noto Sans JP", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Airy Japanese Sakura-Washi Light Palette (clean blush-ivory canvas + crisp washi sheets) */
+  --color-paper: #FAF5F5;
+  --color-surface: #FFFDFD;
+  --color-surface-muted: #F5ECEE;
+  --color-surface-hover: #EFE2E5;
+  --color-hairline: #EDE0E3;
+  --color-hairline-strong: #DEC9CE;
+
+  /* Crisp, high-clarity warm plum-charcoal ink (sharp legibility without harsh pure black) */
+  --color-ink: #2B2128;
+  --color-ink-secondary: #4E424A;
+  --color-ink-muted: #766770;
+  --color-ink-subtle: #9B8C95;
+
+  /* Authentic Japanese Beni-Crimson accent & soft sakura-petal washes */
+  --color-indigo-ink: #B3283F;
+  --color-indigo-ink-hover: #941E32;
+  --color-indigo-tint: #FAECEF;
+  --color-indigo-border: #ECC7CE;
+
+  /* Harmonized semantic tones */
+  --color-sage-ink: #2D6A50;
+  --color-sage-tint: #EAF5EF;
+  --color-sage-border: #BFE0CE;
+
+  --color-brick-ink: #A6293C;
+  --color-brick-tint: #FCECEE;
+  --color-brick-border: #EBC3CA;
+
+  --color-ochre-ink: #995B24;
+  --color-ochre-tint: #FDF3E7;
+  --color-ochre-border: #E8CFAF;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(235, 200, 206, 0.24) 0%, rgba(235, 200, 206, 0) 26%),
+      radial-gradient(circle at 92% 6%, rgba(235, 200, 206, 0.22) 0%, rgba(235, 200, 206, 0) 24%),
+      radial-gradient(circle at 90% 88%, rgba(235, 200, 206, 0.18) 0%, rgba(235, 200, 206, 0) 28%);
+    background-attachment: fixed;
+    color: var(--color-ink);
+    min-height: 100vh;
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: #F6DCE1;
+    color: var(--color-ink);
+  }
+
+  /* Crisp accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-indigo-ink);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature plum-to-crimson editorial headline tint */
+.hero-title-gradient {
+  background: linear-gradient(100deg, #3D213B 0%, #83223A 52%, #B82942 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Airy floating washi-paper sheet shadow */
+.paper-sheet {
+  box-shadow:
+    0 4px 24px -6px rgba(84, 42, 54, 0.06),
+    0 1px 3px rgba(84, 42, 54, 0.035);
+}
+
+/* Comfortable reading font scales controlled by user preference */
+.reading-scale-sm {
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.75;
+}
+.reading-scale-md {
+  font-size: 1rem; /* 16px */
+  line-height: 1.8;
+}
+.reading-scale-lg {
+  font-size: 1.09375rem; /* 17.5px */
+  line-height: 1.86;
+}
+
+/* Subtle custom scrollbars for reading sidebars */
+.calm-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.calm-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.calm-scroll::-webkit-scrollbar-thumb {
+  background-color: #DEC9CE;
+  border-radius: 9999px;
+}
+.calm-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: #C7ACB3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

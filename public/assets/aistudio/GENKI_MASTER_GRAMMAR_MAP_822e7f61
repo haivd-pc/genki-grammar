@@ -1,0 +1,2619 @@
+﻿GENKI MASTER GRAMMAR MAP
+Genki I và II phiên bản 3
+Bản đồ ngữ pháp và tài liệu đối chiếu
+Cập nhật 29 tháng 11 năm 2026
+Tài liệu giúp chọn cấu trúc theo ý muốn diễn đạt, nhận ra cách chia và phân biệt các mẫu gần nhau. Đọc theo ba lớp: cách hình thành, chức năng, rồi đối chiếu. Danh mục A giữ nguyên 137 đơn vị được đánh số của giáo trình; B ghi riêng các biểu đạt bổ sung đã có bằng chứng; C giải thích cách lựa chọn và giới hạn thay thế.
+Phạm vi bản này Tình trạng: A đã đối chiếu đủ 137 mục. B có 26 hồ sơ bổ sung và bảng kiểm kê phần còn mở. C có 44 nhóm đối chiếu đã biên soạn. Các con số của B là số hồ sơ vị trí nguồn, không phải tổng số cấu trúc bổ sung của toàn bộ sách.
+Căn cứ phạm vi và cấu trúc Genki phiên bản 3
+Mục lục tra cứu
+1 Cách dùng và quy ước
+2 Cách hình thành
+3 Bản đồ mười hai nhóm
+4 Phạm vi A ngữ pháp chính
+5 Phạm vi B biểu đạt bổ sung
+6 Phạm vi C đối chiếu
+7 Phạm vi kiểm kê và nguồn
+1 Cách dùng và quy ước
+Bắt đầu bằng ý muốn nói, tìm nhóm chức năng, kiểm tra dạng đầu vào rồi đọc nhóm đối chiếu liên quan. Khi cần quay lại sách, dùng mã A-Lxx-yy: xx là bài, yy là số mục trong phần ngữ pháp. Mã B còn ghi E, U hoặc C tương ứng Expression Notes, Useful Expressions và Culture Notes. Mã C-xx chỉ một nhóm phân biệt.
+Core Grammar, Foundation, Usage, nhóm chức năng và mức khó là nhãn biên soạn của tài liệu này. Syllabus chính thức xác nhận mục nào thuộc bài nào; nhãn phân loại giúp tra cứu và không phải phân loại do nhà xuất bản công bố.
+Phạm vi
+	Bao phủ
+	Cách hiểu trạng thái
+	A
+	137 đơn vị được đánh số, Lessons 1–23
+	77 mục ở quyển I, 60 mục ở quyển II; giữ nguyên đơn vị đếm.
+	B
+	Biểu đạt bổ sung ở E, U và C
+	Xác minh từng mục và vị trí; chưa tuyên bố kiểm kê hết cả hai quyển.
+	C
+	44 nhóm phân biệt
+	Liên kết A/B với cách dùng, ví dụ và lỗi; mở rộng ngữ pháp được ghi rõ khi vượt mục Genki.
+	
+
+Những điều chỉnh quan trọng
+* 137 là số mục được đánh số trong syllabus, không phải số cấu trúc độc lập. Một mục có thể chứa nhiều mẫu; cùng một mẫu có thể trở lại ở mục khác khi đổi thì hoặc ngữ cảnh sử dụng.
+* Phạm vi A gồm 77 mục của Genki I và 60 mục của Genki II. Giữ nguyên mã bài và số thứ tự để không mất mục khi gom theo chức năng.
+* Mẫu chỉ kinh nghiệm được chuẩn hóa thành Vたことがある. Nhãn ngắn ～ことがある trong syllabus phải đọc cùng ví dụ và cách kết hợp, không áp dụng thẳng sau thể từ điển để nói kinh nghiệm.
+* ～ても và ～でも có thể là hai bề mặt của cùng một cấu trúc nhượng bộ. 読む thành 読んで rồi 読んでも; 遊ぶ thành 遊んで rồi 遊んでも. Vì vậy không thể kết luận thấy でも là danh từ hoặc tính từ な.
+* ～ば ở L22-4, ～のように／～のような ở L22-6 và ～ことにしている ở L23-4 đều thuộc ngữ pháp chính của phiên bản 3. Chúng không bị loại khỏi A.
+* Những mục số lượng, tần suất, tư vấn, xin lỗi và đánh giá kết quả được bổ sung đầy đủ: Numberも／しか, ～ながら, ～ばよかった, ～てすみませんでした, ～てよかった, câu hỏi lồng và ～方.
+* Cặp gần nghĩa không mặc nhiên thay được cho nhau. Mỗi nhóm C nêu ngữ cảnh lựa chọn, ảnh hưởng lên nghĩa và một lỗi cần tránh. Các ví dụ tiếng Nhật trong phần giải thích do tài liệu này biên soạn.
+Syllabus chính thức dùng để khóa mã A
+Bảng đối chiếu phiên bản 2 và phiên bản 3
+Ký hiệu
+Ký hiệu
+	Ý nghĩa
+	Ví dụ hoặc lưu ý
+	V辞書
+	Thể từ điển
+	書く・食べる・する・来る
+	Vます語幹
+	Bỏ ます khỏi dạng lịch sự
+	書き・食べ・し・来（き）
+	Vて／Vた
+	Thể て hoặc た đã chia đúng
+	書いて／書いた、読んで／読んだ
+	Vない
+	Phủ định ngắn
+	書かない・食べない・しない・来ない（こない）
+	普通形
+	Thể ngắn phù hợp khẳng định, phủ định và thời
+	行く・行かない・行った・行かなかった
+	Aい／Aな／N
+	Tính từ い, tính từ な và danh từ
+	高い／静か／学生
+	S
+	Mệnh đề
+	Trước mỗi cấu trúc phải kiểm tra có giữ だ hay đổi thành な hay bỏ だ.
+	Mức 1／2／3
+	Gợi ý ưu tiên ôn do biên soạn
+	Ở A: theo giai đoạn L1–5, L6–17, L18–23; ở C: theo độ phức tạp của nhóm phân biệt. Không phải nhãn JLPT hay mức chính thức.
+	
+
+2 Cách hình thành
+Không gắn nghĩa riêng cho mọi đuôi nhìn thấy. Chẳng hạn くて là dạng nối của tính từ い; くても thêm も để tạo nhượng bộ; ければ tạo điều kiện. Cần xác định từ loại trước khi chọn cách nối.
+Cùng một ý khác cách nối
+Loại vị ngữ
+	Nối ý
+	Nhượng bộ
+	Điều kiện たら
+	Điều kiện ば
+	書く
+	書いて
+	書いても
+	書いたら
+	書けば
+	読む
+	読んで
+	読んでも
+	読んだら
+	読めば
+	食べる
+	食べて
+	食べても
+	食べたら
+	食べれば
+	高い
+	高くて
+	高くても
+	高かったら
+	高ければ
+	静か
+	静かで
+	静かでも
+	静かだったら
+	静かなら／静かであれば
+	学生
+	学生で
+	学生でも
+	学生だったら
+	学生なら／学生であれば
+	行かない
+	行かなくて
+	行かなくても
+	行かなかったら
+	行かなければ
+	
+
+なら là một cấu trúc điều kiện riêng. Với N/Aな, であれば cho dạng ば của である; なら là cách diễn đạt điều kiện thường gặp, không phải phép thay đuôi cơ học giống 書く→書けば. 行かなくて và 行かないで khác chức năng; xem nhóm đối chiếu về phủ định và cách thức.
+Động từ và những biến đổi cần nhớ
+Đầu vào
+	Dạng て
+	Dạng た
+	Dạng ない
+	う・つ・る thuộc nhóm 1
+	買って・待って・帰って
+	買った・待った・帰った
+	買わない・待たない・帰らない
+	む・ぶ・ぬ
+	読んで・遊んで・死んで
+	読んだ・遊んだ・死んだ
+	読まない・遊ばない・死なない
+	く／ぐ
+	書いて／泳いで
+	書いた／泳いだ
+	書かない／泳がない
+	す
+	話して
+	話した
+	話さない
+	Nhóm 2
+	食べて
+	食べた
+	食べない
+	する／来る
+	して／来て（きて）
+	した／来た（きた）
+	しない／来ない（こない）
+	Ngoại lệ hay quên
+	行く→行って
+	行く→行った
+	ある→ない
+	
+
+Không suy ra nhóm động từ chỉ từ đuôi る. 帰る・入る・走る thuộc nhóm 1; 食べる・見る thuộc nhóm 2. Với tính từ いい, dùng よくない・よかった・よくて・よければ. Tính từ な có thể kết thúc bằng chữ い, chẳng hạn きれい.
+Đọc năm câu trước khi nhìn đuôi
+Ý định nói
+	Câu ví dụ
+	Điểm lựa chọn
+	Vì bận nên không đi được
+	忙しくて、行けません。
+	Quan hệ nguyên nhân với kết quả không thực hiện được.
+	Dù bận vẫn đi
+	忙しくても、行きます。
+	Kết quả vẫn giữ nguyên khi điều kiện bất lợi đúng.
+	Nếu rảnh thì đi
+	暇だったら、行きます。
+	Đặt điều kiện cho một hành động cụ thể.
+	Nếu có thời gian thì muốn đi
+	時間があれば、行きたいです。
+	Trạng thái có thời gian làm điều kiện cho mong muốn.
+	Đã bận mà còn phải đi
+	忙しいのに、行かなければいけません。
+	Thực tế trái mong đợi; khác với giả thiết nhượng bộ.
+	
+
+Nguồn đối chiếu: mô-đun tiếng Nhật của Tokyo University of Foreign Studies về điều kiện, nhượng bộ và tương phản. Đây là ví dụ tự biên soạn để giữ cùng một tình huống học tập.
+TUFS về điều kiện
+TUFS về nhượng bộ
+3 Bản đồ mười hai nhóm
+Mỗi mục A có một nhóm chính để đếm không trùng. Một cấu trúc có thể có nhiều liên kết C hoặc nhãn phụ. Riêng nhóm 02 là lớp nền hình thái, được giữ cạnh các nhóm chức năng để tra cứu thuận tiện.
+01 Cấu trúc câu và trợ từ
+Tra cứu vai trò của thành phần câu: nói về ai, ai làm, ở đâu, với ai, bằng gì. Trợ từ phải được nhận diện theo chức năng trong cả câu.
+A-L01-01  XはYです — X là Y; xác định hoặc giới thiệu một đối tượng
+A-L01-02  Câu hỏi với か và từ để hỏi — Hỏi thông tin hoặc xác nhận một mệnh đề
+A-L01-03  N1のN2 — Liên kết hai danh từ: sở hữu, thuộc tính, quan hệ
+A-L02-01  これ・それ・あれ・どれ — Chỉ vật hoặc hỏi chọn vật; dùng độc lập
+A-L02-02  この・その・あの・どの＋N — Chỉ định danh từ; không dùng đứng riêng
+A-L02-03  ここ・そこ・あそこ・どこ — Chỉ hoặc hỏi địa điểm
+A-L02-04  だれのN — Hỏi người sở hữu danh từ
+A-L02-05  Nも — Bổ sung một đối tượng cùng thuộc nhận định
+A-L02-07  ～ね・～よ — Điều chỉnh quan hệ thông tin với người nghe
+A-L03-03  を・で・に・へ trong câu động từ — Đánh dấu tân ngữ, nơi hành động và đích đến
+A-L03-07  Trật tự thành phần trong câu — Tổ chức câu và giữ quan hệ nhờ trợ từ
+A-L03-08  は: chủ đề và đối chiếu — Đặt phạm vi điều được nói tới hoặc tạo tương phản
+A-L04-01  Nがあります・います — Thông báo tồn tại của vật, người hoặc sự kiện
+A-L04-02  Vị trí: Nは場所です・場所にNがあります／います — Nói một đối tượng ở đâu hoặc tại đâu có gì
+A-L04-05  も với thành phần của câu — Thêm một đối tượng/hạng mục vào hành động đã nói
+A-L04-08  N1とN2 — Nối danh từ thành danh sách xác định; quan hệ cùng với
+A-L08-07  が: đánh dấu chủ ngữ — Xác định thành phần thực hiện hoặc mang thuộc tính
+A-L08-08  何か・何も＋phủ định — Diễn đạt cái gì đó hoặc không có gì
+A-L10-06  どこかに・どこにも＋phủ định — Nói đến một nơi nào đó hoặc không nơi nào
+A-L10-07  Nで: phương tiện — Nêu cách/phương tiện dùng để di chuyển hoặc hành động
+A-L11-04  N1やN2 — Liệt kê một số danh từ làm ví dụ
+21 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L01-E-01  あのう／あの
+B-L01-E-03  Cách đọc số khi ghép đơn vị
+B-L01-E-06  Gọi người nghe bằng tên; lược chủ thể đã rõ
+B-L02-E-01  Số＋trợ số từ: biến âm
+B-L08-U-01  Nはありますか
+B-L08-U-03  これはNですか trong kiểm tra loại hàng
+B-L08-U-04  Nアレルギーがあります
+B-L08-C-01  Từ vựng văn hóa bữa ăn: ご飯・おかず・定食
+B-L11-E-02  夢を見る
+B-L13-E-01  Nhạc cụ＋を弾く／吹く／たたく
+02 Chia dạng và nền tảng hình thái
+Lớp nền cách chia. Nhóm này không phải một mục đích giao tiếp; nó cung cấp dạng đầu vào cho các nhóm còn lại.
+A-L02-06  Nじゃないです — Phủ định vị ngữ danh từ ở dạng lịch sự
+A-L03-01  Chia động từ sang ～ます・～ません — Hình thành dạng lịch sự khẳng định và phủ định
+A-L03-02  Nhóm động từ và nghĩa phi quá khứ — Phân loại động từ; phân biệt thói quen với dự định tương lai
+A-L04-03  でした・じゃなかったです — Diễn đạt quá khứ của vị ngữ danh từ
+A-L04-04  ～ました・～ませんでした — Diễn đạt hành động quá khứ ở dạng lịch sự
+A-L05-01  Tính từ い・な: phi quá khứ — Chia khẳng định và phủ định của tính từ
+A-L05-02  Tính từ い・な: quá khứ — Chia tính từ ở quá khứ khẳng định và phủ định
+A-L06-01  Thể て của động từ — Hình thành cơ sở kết hợp nhiều cấu trúc
+A-L08-01  Thể ngắn phi quá khứ — Hình thành khẳng định/phủ định thể thông thường
+A-L09-01  Thể ngắn quá khứ: ～た・～なかった — Hình thành dạng quá khứ thông thường
+A-L13-01  Thể khả năng — Nói có thể hoặc không thể thực hiện hành động
+A-L15-01  Thể ý chí ～う／～よう — Biểu đạt ý chí hoặc đề nghị cùng hành động
+12 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L08-E-01  Nする và Nをする
+B-L13-E-02  楽器をやる／楽器ができる
+03 Thời gian, trình tự và trạng thái
+Phân biệt đang diễn ra, trạng thái còn lại, chuẩn bị, hoàn tất, mốc thời gian và khoảng thời gian.
+A-L03-04  Thời điểm và に — Gắn thời điểm vào mệnh đề; nhận biết thời gian không đi với に
+A-L04-06  Khoảng thời gian: ～時間 — Nói hành động kéo dài bao lâu
+A-L07-01  Vている: hành động đang diễn ra — Đặt người nghe vào giữa tiến trình hành động
+A-L07-02  Vている: trạng thái sau thay đổi — Mô tả trạng thái hiện hữu do một thay đổi
+A-L09-06  もう～ました・まだ～ていません — Đối chiếu việc đã hoàn thành với việc còn chưa làm
+A-L11-03  Vたことがある — Nói từng có trải nghiệm làm gì
+A-L15-03  Vておく — Thực hiện hành động chuẩn bị hoặc duy trì tình trạng cần thiết
+A-L16-04  ～時 — Đặt thời điểm/trạng thái làm bối cảnh cho hành động
+A-L17-06  Vる前に・Vてから — Định vị một hành động trước hoặc sau hành động khác
+A-L18-02  Tự động từ＋ている — Miêu tả trạng thái kết quả bằng tự động từ
+A-L18-03  Vてしまう — Nêu hoàn tất hoặc kết quả có sắc thái tiếc/ngoài ý muốn
+A-L18-05  V-stem＋ながら — Nói một chủ thể làm hai việc đồng thời
+A-L21-02  Vてある — Nêu trạng thái kết quả do hành động có chủ ý để lại
+A-L21-03  ～間に — Nêu sự việc xảy ra trong khoảng thời gian khác
+A-L23-05  ～まで — Nêu mốc kết thúc của trạng thái/hành động kéo dài
+15 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L08-U-02  Nの中にXが入っていますか
+B-L10-E-01  ～てくる — hiện xác minh vị trí
+04 Liên kết, nguyên nhân và giải thích
+Chọn nối sự việc, nêu lý do, đưa nhiều lý do hoặc giải thích bối cảnh. ～んです không phải từ nối có thể thay ～から mọi nơi.
+A-L06-03  Vて、V — Liên kết các hành động trong một câu
+A-L06-06  ～から: nêu lý do sau lời nói — Bổ sung lý do để giải thích nhận định/hành động trước đó
+A-L07-04  Aい→くて・Aな／N→で — Nối các vị ngữ tính từ/danh từ
+A-L09-07  Lý do＋から、kết quả — Đưa nguyên nhân trước kết quả/hành động
+A-L11-02  VたりVたりする — Nêu vài hành động tiêu biểu trong một tập hợp
+A-L12-01  ～んです・～のです — Đưa hoặc yêu cầu lời giải thích gắn với bối cảnh
+A-L12-04  ～ので — Nối nguyên nhân với kết quả hoặc lời đề nghị
+A-L13-02  ～し — Liệt kê lý do/đặc điểm; có thể ngụ ý còn lý do khác
+8 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L14-E-01  ～んです (liên kết lại L12) — hiện xác minh vị trí
+05 Điều kiện và nhượng bộ
+Chọn điều kiện, nhượng bộ hoặc trái mong đợi. Kiểm tra cả nội dung hai vế và loại câu ở vế sau.
+A-L13-05  ～なら — Giới hạn chủ đề hoặc xét điều kiện được nêu ra
+A-L17-03  ～たら — Nêu điều kiện hoặc thời điểm sau một sự việc
+A-L18-04  ～と: điều kiện và kết quả thường gặp — Nêu quan hệ đều đặn, tự nhiên hoặc kết quả quan sát được
+A-L22-04  ～ば — Nêu điều kiện dẫn tới một kết quả
+A-L22-05  ～のに — Nêu kết quả trái kỳ vọng khi sự việc trước là thực tế
+A-L23-02  ～ても・～でも — Nêu kết quả vẫn giữ nguyên dù có điều kiện bất lợi
+6 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L23-C-01  郷に入れば郷に従え
+06 Sở thích, mong muốn, ý định và quyết định
+Xác định ai muốn điều gì, ai có ý định, quyết định đã được đưa ra chưa và có phải quy tắc sinh hoạt lặp lại không.
+A-L05-04  Nが好きです・嫌いです — Nói sở thích hoặc điều không thích
+A-L10-04  Vる／Vない＋つもりだ — Nói dự định làm hoặc không làm gì
+A-L11-01  V-stem＋たい — Nói mong muốn thực hiện hành động
+A-L14-01  Nがほしい — Nói mong muốn có một vật/đối tượng
+A-L15-02  Thể ý chí＋と思っています — Nói ý định đang được duy trì
+A-L16-03  ～といい — Bày tỏ mong điều tốt sẽ xảy ra
+A-L21-05  NgườiにVてほしい — Nói mong muốn người khác làm gì
+A-L23-03  Vる／Vない＋ことにする — Đưa ra quyết định làm hoặc không làm gì
+A-L23-04  Vる／Vない＋ことにしている — Duy trì một quyết định thành nguyên tắc/thói quen
+9 mục A có nhóm chính này.
+07 Yêu cầu, khuyên, mời, cho phép và nghĩa vụ
+Tách yêu cầu, lời mời, đề nghị giúp, lời khuyên, cho phép, cấm và nghĩa vụ. Phủ định thay đổi logic của cả cấu trúc.
+A-L03-05  ～ませんか — Đưa lời mời làm việc cùng nhau
+A-L05-05  ～ましょう・～ましょうか — Rủ hoặc đề nghị cùng thực hiện hành động
+A-L06-02  Vてください — Yêu cầu người nghe thực hiện hành động
+A-L06-04  Vてもいいです — Cho phép hoặc xin phép làm việc gì
+A-L06-05  Vてはいけません — Cấm hoặc nói hành động không được phép
+A-L06-07  ～ましょうか: đề nghị giúp — Người nói đề nghị làm gì cho người nghe
+A-L08-05  Vないでください — Yêu cầu người nghe không làm gì
+A-L12-03  Vた／Vない＋ほうがいいです — Khuyên nên làm hoặc không làm gì
+A-L12-05  Vなければいけません・Vなきゃいけません — Nêu việc bắt buộc phải làm
+A-L14-04  Vたらどうですか — Gợi ý một cách xử lý hoặc hành động
+A-L16-02  Vていただけませんか — Nhờ làm gì một cách kính trọng
+A-L17-04  Vなくてもいいです — Nói không bắt buộc thực hiện hành động
+A-L19-02  お＋V-stem＋ください — Yêu cầu hoặc hướng dẫn bằng cách nói tôn kính
+A-L22-03  V-stem＋なさい — Đưa mệnh lệnh/hướng dẫn từ vị thế có thẩm quyền
+14 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L02-U-01  ～てください trong lời nhắc lớp học — hiện xác minh vị trí
+B-L08-U-05  Nをお願いします
+08 Nhận định, tường thuật và thái độ đánh giá
+Xác định nguồn thông tin: tự nghĩ, nghe kể, nhìn dấu hiệu hay suy luận có căn cứ. Tách hình thức giống nhau nhưng nghĩa khác nhau.
+A-L08-03  Mệnh đề thể ngắn＋と思います — Nêu suy nghĩ hoặc nhận định
+A-L08-04  Mệnh đề thể ngắn＋と言っていました — Tường thuật điều một người đã nói
+A-L09-03  Mệnh đề quá khứ＋と思います — Nêu nhận định về sự việc/trạng thái trước đó
+A-L09-04  Mệnh đề quá khứ＋と言っていました — Tường thuật một lời nói về quá khứ
+A-L12-06  ～でしょうか — Nêu câu hỏi có sắc thái suy đoán hoặc dè dặt
+A-L13-03  ～そうです: ấn tượng hoặc dấu hiệu có vẻ — Nêu ấn tượng dựa trên dấu hiệu cảm nhận được
+A-L14-02  ～かもしれません — Nêu một khả năng chưa chắc chắn
+A-L17-01  Mệnh đề＋そうです: nghe nói — Truyền lại thông tin nhận từ nguồn khác
+A-L17-02  ～って: tường thuật thân mật — Đưa lại lời nói/thông tin trong hội thoại
+A-L17-05  ～みたいです — Nêu sự giống nhau hoặc suy đoán từ dấu hiệu
+A-L18-06  ～ばよかったです — Bày tỏ tiếc nuối vì đã không lựa chọn cách khác
+A-L19-04  Vてよかったです — Nêu sự hài lòng vì hành động/sự việc đã xảy ra
+A-L19-05  ～はずです — Đưa kỳ vọng có căn cứ hoặc suy luận dựa trên điều đã biết
+13 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L01-E-02  そうですか
+09 Cho, nhận và lợi ích
+Vẽ trong đầu người cho, người nhận, người thực hiện và người hưởng lợi trước khi chọn động từ.
+A-L14-03  あげる・くれる・もらう — Diễn đạt trao/nhận vật theo điểm nhìn
+A-L16-01  Vてあげる・Vてくれる・Vてもらう — Diễn đạt lợi ích nhận/cho qua hành động
+A-L19-03  Vてくれてありがとう — Cảm ơn người đã làm một việc có lợi cho mình
+A-L22-02  Sai khiến＋てあげる・てくれる・てもらう — Diễn đạt việc cho/được phép như một lợi ích
+4 mục A có nhóm chính này.
+10 Bổ nghĩa, so sánh và miêu tả
+Xác định một cụm đang bổ nghĩa danh từ, thay danh từ, so sánh hay miêu tả. Chú ý の・な và vị trí của cả mệnh đề.
+A-L05-03  Aい＋N・Aな＋N — Đặt tính từ trước danh từ để miêu tả
+A-L07-03  N1はN2がA — Miêu tả đặc điểm hoặc bộ phận của đối tượng
+A-L08-06  Vるのが好きです・上手です — Danh từ hóa hành động để nói sở thích/năng lực
+A-L09-05  Mệnh đề V／A＋N — Bổ nghĩa danh từ bằng nội dung một mệnh đề
+A-L10-01  AのほうがBより～ — So sánh mức độ giữa hai đối tượng
+A-L10-02  ～の中でNがいちばん～ — So sánh nhiều đối tượng; xác định mức cao nhất
+A-L10-03  Aいの・Aなの・Nの — Dùng の để thay danh từ đã biết hoặc chỉ sở hữu
+A-L15-04  Mệnh đề đầy đủ＋N — Mở rộng danh từ bằng một mệnh đề có các thành phần riêng
+A-L20-04  Câu hỏi nhúng: ～か・～かどうか — Đưa nội dung một câu hỏi vào câu lớn hơn
+A-L20-05  Tên＋という＋N — Giới thiệu tên gọi của một đối tượng
+A-L22-06  Nのように・Nのような — Miêu tả tương tự theo cách thức hoặc bổ nghĩa danh từ
+11 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L08-E-02  Nが好き／Vのが好き
+11 Thay đổi, số lượng, mức độ và cách thức
+Bao gồm thay đổi, số lượng, tần suất, mức độ, cách thức và kinh nghiệm. Gắn nhãn phụ lượng và tần suất để dễ tìm các mục từng bị bỏ sót.
+A-L03-06  Trạng từ tần suất — Nói hành động xảy ra thường xuyên đến đâu
+A-L04-07  たくさん — Biểu đạt lượng lớn và vị trí của từ chỉ lượng
+A-L05-06  Số và trợ số từ — Đếm đối tượng theo loại; đặt lượng trong câu
+A-L07-05  V-stem＋に行く — Nói mục đích của việc đi đến nơi nào đó
+A-L07-06  Số＋人 — Đếm người với trợ số từ và cách đọc đặc biệt
+A-L10-05  Aくなる・Aになる — Diễn đạt sự thay đổi trạng thái
+A-L12-02  V-stem／A-stem＋すぎる — Nói mức độ vượt quá giới hạn phù hợp
+A-L13-04  Vてみる — Thử thực hiện hành động để biết kết quả
+A-L13-06  Đơn vị thời gian＋に＋số lần — Định lượng tần suất theo một khoảng thời gian
+A-L14-05  Số lượng＋も・số lượng＋しか＋phủ định — Đánh giá lượng là nhiều hoặc hạn chế
+A-L20-03  Vないで — Làm việc sau trong khi không làm việc trước
+A-L20-06  V-stem＋やすい・にくい — Nêu việc gì dễ hoặc khó thực hiện
+A-L21-04  Aくする・Aにする — Chủ động làm thay đổi một trạng thái
+A-L23-06  V-stem＋方 — Danh từ hóa cách thực hiện một hành động
+14 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L08-E-03  遅い／遅く・早い／早く
+B-L11-E-01  ～だけ — hiện xác minh vị trí
+B-L13-E-03  い-adj → ～く；な-adj → ～に
+B-L23-C-02  猿も木から落ちる
+12 Thể, quan hệ tự/tha và phép lịch sự
+Tách người làm, người chịu tác động, người ra lệnh, người được cho phép và người cần thể hiện kính trọng. Hình thức giống nhau có thể mang chức năng khác.
+A-L08-02  Thể ngắn trong hội thoại thân mật — Chọn dạng câu phù hợp quan hệ giao tiếp
+A-L09-02  Thể ngắn quá khứ trong hội thoại — Nói thân mật về sự việc đã xảy ra
+A-L16-05  Vて／Vなくてすみませんでした — Xin lỗi về việc đã làm hoặc đã không làm
+A-L18-01  Cặp tự động từ・tha động từ — Phân biệt sự việc xảy ra với hành động tác động lên đối tượng
+A-L19-01  Động từ tôn kính — Nâng hành động của người cần thể hiện kính trọng
+A-L20-01  Cách nói tự hạ khi giới thiệu/trình bày — Nói trang trọng về bản thân/nhóm mình trước người nghe
+A-L20-02  Cách nói khiêm nhường về hành động — Hạ hành động của mình để kính trọng người liên quan
+A-L21-01  Thể bị động — Chọn điểm nhìn từ bên chịu ảnh hưởng của hành động
+A-L22-01  Thể sai khiến — Diễn đạt khiến hoặc cho phép người khác hành động
+A-L23-01  Thể sai khiến bị động — Nêu việc bị khiến/phải làm từ phía người chịu tác động
+10 mục A có nhóm chính này.
+B Biểu đạt bổ sung có liên quan
+B-L01-E-04  先生 và 教師
+B-L01-E-05  名前＋さん／ちゃん／くん／先生
+Các nhãn chạy xuyên nhóm
+Nhãn
+	Mã tra cứu
+	Chú ý
+	Số lượng và tần suất
+	A-L03-06, A-L04-06, A-L04-07, A-L05-06, A-L07-06, A-L13-06, A-L14-05
+	Số đếm, khoảng thời gian, tần suất, たくさん và lượng vượt/thiếu mong đợi.
+	Danh từ hóa và bổ nghĩa
+	A-L01-03, A-L05-03, A-L08-06, A-L09-05, A-L10-03, A-L15-04, A-L20-04, A-L20-05, A-L22-06
+	Không gộp の sở hữu, の thay danh từ và の danh từ hóa thành cùng một quy tắc.
+	Đánh giá và quan hệ giao tiếp
+	A-L02-07, A-L12-01, A-L16-05, A-L19-03, A-L19-04
+	Thái độ người nói, lời giải thích, xin lỗi, cảm ơn và sự nhẹ nhõm.
+	Câu phủ định
+	A-L08-05, A-L12-05, A-L14-05, A-L17-04, A-L20-03
+	Phân biệt không làm, xin đừng, không được, phải làm, không cần và chỉ có.
+	
+
+4 Phạm vi A ngữ pháp chính
+Các hồ sơ sau giữ nguyên thứ tự bài và số mục. Công thức, ví dụ và ghi chú là lời giải thích biên soạn lại; vị trí bài–mục dựa trên syllabus. Số trang dẫn nguồn dưới đây là trang PDF syllabus, không phải trang sách giáo khoa.
+Bài
+	Số mục
+	Bài
+	Số mục
+	Bài
+	Số mục
+	L01
+	3
+	L09
+	7
+	L17
+	6
+	L02
+	7
+	L10
+	7
+	L18
+	6
+	L03
+	8
+	L11
+	4
+	L19
+	5
+	L04
+	8
+	L12
+	6
+	L20
+	6
+	L05
+	6
+	L13
+	6
+	L21
+	5
+	L06
+	7
+	L14
+	5
+	L22
+	6
+	L07
+	6
+	L15
+	4
+	L23
+	6
+	L08
+	8
+	L16
+	5
+	
+
+	
+
+	
+
+Bài 1 Genki I
+A-L01-01  XはYです 
+Chức năng X là Y; xác định hoặc giới thiệu một đối tượng
+Cách ghép N1はN2です
+Cần tránh です nối vị ngữ danh từ; không phải từ thay cho mọi động từ tiếng Việt là
+Ví dụ 私は会社員です。 — Tôi là nhân viên công ty.
+Tra cứu L1-1; nhóm 01; Core Grammar; mức 1. Đối chiếu C-24, C-36
+A-L01-02  Câu hỏi với か và từ để hỏi 
+Chức năng Hỏi thông tin hoặc xác nhận một mệnh đề
+Cách ghép Mệnh đề＋か; từ nghi vấn ở vị trí thông tin cần hỏi
+Cần tránh Không đảo trật tự câu như câu hỏi tiếng Anh
+Ví dụ お仕事は何ですか。 — Công việc của bạn là gì?
+Tra cứu L1-2; nhóm 01; Core Grammar; mức 1. Đối chiếu C-27, C-37
+A-L01-03  N1のN2 
+Chức năng Liên kết hai danh từ: sở hữu, thuộc tính, quan hệ
+Cách ghép N1のN2
+Cần tránh Danh từ trung tâm là N2; quan hệ không luôn là sở hữu
+Ví dụ 日本語の先生です。 — Đó là giáo viên tiếng Nhật.
+Tra cứu L1-3; nhóm 01; Core Grammar; mức 1. Đối chiếu C-23
+Bài 2 Genki I
+A-L02-01  これ・それ・あれ・どれ 
+Chức năng Chỉ vật hoặc hỏi chọn vật; dùng độc lập
+Cách ghép これ／それ／あれ／どれ đứng như danh từ
+Cần tránh Không đặt trực tiếp một danh từ sau これ; dùng このN
+Ví dụ これは鍵です。 — Đây là chìa khóa.
+Tra cứu L2-1; nhóm 01; Core Grammar; mức 1. Đối chiếu C-35
+A-L02-02  この・その・あの・どの＋N 
+Chức năng Chỉ định danh từ; không dùng đứng riêng
+Cách ghép この／その／あの／どの＋N
+Cần tránh Cần danh từ theo sau; không dùng このです
+Ví dụ そのかばんは新しいです。 — Cái túi đó mới.
+Tra cứu L2-2; nhóm 01; Core Grammar; mức 1. Đối chiếu C-35
+A-L02-03  ここ・そこ・あそこ・どこ 
+Chức năng Chỉ hoặc hỏi địa điểm
+Cách ghép ここ／そこ／あそこ／どこ＋です
+Cần tránh Chỉ địa điểm; phân biệt với vật これ／それ
+Ví dụ 出口はどこですか。 — Lối ra ở đâu?
+Tra cứu L2-3; nhóm 01; Core Grammar; mức 1. Đối chiếu C-35
+A-L02-04  だれのN 
+Chức năng Hỏi người sở hữu danh từ
+Cách ghép だれの＋N
+Cần tránh Hỏi người sở hữu; không đồng nhất với だれ là ai
+Ví dụ これはだれの傘ですか。 — Đây là ô của ai?
+Tra cứu L2-4; nhóm 01; Core Grammar; mức 1. Đối chiếu C-35
+A-L02-05  Nも 
+Chức năng Bổ sung một đối tượng cùng thuộc nhận định
+Cách ghép Nも＋vị ngữ
+Cần tránh も mang nghĩa cũng cần một nền so sánh thích hợp
+Ví dụ 私も学生です。 — Tôi cũng là sinh viên.
+Ghi chú Giữ riêng với A-L04-05: cùng họ も nhưng là hai mục giáo trình được đánh số.
+Tra cứu L2-5; nhóm 01; Core Grammar; mức 1. Đối chiếu C-26, C-40
+A-L02-06  Nじゃないです 
+Chức năng Phủ định vị ngữ danh từ ở dạng lịch sự
+Cách ghép N＋じゃないです; dạng trang trọng hơn: N＋ではありません
+Cần tránh Không dùng じゃない sau tính từ い theo cùng quy tắc
+Ví dụ 今日は休みじゃないです。 — Hôm nay không phải ngày nghỉ.
+Tra cứu L2-6; nhóm 02; Foundation; mức 1. Đối chiếu C-36
+A-L02-07  ～ね・～よ 
+Chức năng Điều chỉnh quan hệ thông tin với người nghe
+Cách ghép Mệnh đề＋ね／よ
+Cần tránh ね tìm sự chia sẻ/xác nhận; よ đưa thông tin; dùng quá mạnh có thể thiếu tự nhiên
+Ví dụ この店は静かですね。 — Quán này yên tĩnh nhỉ.
+Tra cứu L2-7; nhóm 01; Usage; mức 1. Đối chiếu C-37
+Bài 3 Genki I
+A-L03-01  Chia động từ sang ～ます・～ません 
+Chức năng Hình thành dạng lịch sự khẳng định và phủ định
+Cách ghép う-verbs: âm i＋ます; る-verbs: bỏる＋ます; する→します; 来る→来ます
+Cần tránh Không xác định nhóm chỉ từ chữ る cuối từ
+Ví dụ 毎朝、パンを食べます。 — Mỗi sáng tôi ăn bánh mì.
+Ghi chú Nhóm động từ không tương ứng đơn giản với mọi từ kết thúc bằng る; phân loại cần từ vựng.
+Tra cứu L3-1; nhóm 02; Foundation; mức 1. Đối chiếu C-36
+A-L03-02  Nhóm động từ và nghĩa phi quá khứ 
+Chức năng Phân loại động từ; phân biệt thói quen với dự định tương lai
+Cách ghép Dạng lịch sự phi quá khứ ～ます／～ません
+Cần tránh Phi quá khứ không tự có nghĩa đang làm lúc này
+Ví dụ 日曜日に泳ぎます。 — Chủ nhật tôi bơi/sẽ đi bơi.
+Tra cứu L3-2; nhóm 02; Foundation; mức 1. Đối chiếu C-36
+A-L03-03  を・で・に・へ trong câu động từ 
+Chức năng Đánh dấu tân ngữ, nơi hành động và đích đến
+Cách ghép NをV; nơiでV; đíchに／へV
+Cần tránh で nơi hành động khác に nơi tồn tại hoặc đích
+Ví dụ 公園で本を読みます。 — Tôi đọc sách ở công viên.
+Tra cứu L3-3; nhóm 01; Foundation; mức 1. Đối chiếu C-25
+A-L03-04  Thời điểm và に 
+Chức năng Gắn thời điểm vào mệnh đề; nhận biết thời gian không đi với に
+Cách ghép Giờ/ngày xác định＋に; 今日／明日 thường không＋に
+Cần tránh Không tự động gắn に sau mọi từ chỉ thời gian
+Ví dụ 六時に起きます。 — Tôi dậy lúc sáu giờ.
+Tra cứu L3-4; nhóm 03; Usage; mức 1. Đối chiếu C-25, C-39
+A-L03-05  ～ませんか 
+Chức năng Đưa lời mời làm việc cùng nhau
+Cách ghép V-stem＋ませんか
+Cần tránh Lời mời có sắc thái cùng làm; không phải câu hỏi phủ định thuần túy trong mọi ngữ cảnh
+Ví dụ 一緒に散歩しませんか。 — Chúng ta đi dạo cùng nhau nhé?
+Tra cứu L3-5; nhóm 07; Core Grammar; mức 1. Đối chiếu C-14
+A-L03-06  Trạng từ tần suất 
+Chức năng Nói hành động xảy ra thường xuyên đến đâu
+Cách ghép いつも／よく／時々＋V; あまり／全然＋phủ định
+Cần tránh Trong mẫu sơ cấp, あまり／全然 đi với phủ định; không bỏ phần phủ định
+Ví dụ 私はあまりテレビを見ません。 — Tôi không xem TV nhiều.
+Tra cứu L3-6; nhóm 11; Usage; mức 1. Đối chiếu C-39
+A-L03-07  Trật tự thành phần trong câu 
+Chức năng Tổ chức câu và giữ quan hệ nhờ trợ từ
+Cách ghép Chủ đề＋thời gian＋địa điểm＋tân ngữ＋V; nhiều thành phần có thể đổi vị trí
+Cần tránh Giữ trợ từ đi cùng thành phần; vị ngữ thường ở cuối
+Ví dụ 私は土曜日に家で映画を見ます。 — Thứ bảy tôi xem phim ở nhà.
+Tra cứu L3-7; nhóm 01; Foundation; mức 1. Đối chiếu C-36
+A-L03-08  は: chủ đề và đối chiếu 
+Chức năng Đặt phạm vi điều được nói tới hoặc tạo tương phản
+Cách ghép Nは＋nhận định; có thể thay を／が hoặc đi sau に／で
+Cần tránh は và が không thay nhau tùy ý; chủ đề không nhất thiết là chủ ngữ
+Ví dụ 朝はコーヒーを飲みます。 — Buổi sáng thì tôi uống cà phê.
+Tra cứu L3-8; nhóm 01; Core Grammar; mức 1. Đối chiếu C-24
+Bài 4 Genki I
+A-L04-01  Nがあります・います 
+Chức năng Thông báo tồn tại của vật, người hoặc sự kiện
+Cách ghép Nがある／いる; lịch sự あります／います
+Cần tránh Dùng います với người/động vật; あります với vật/sự kiện trong cách dùng cơ bản
+Ví dụ 机の上にペンがあります。 — Trên bàn có bút.
+Tra cứu L4-1; nhóm 01; Core Grammar; mức 1. Đối chiếu C-25
+A-L04-02  Vị trí: Nは場所です・場所にNがあります／います 
+Chức năng Nói một đối tượng ở đâu hoặc tại đâu có gì
+Cách ghép Nは場所です; 場所にNがあります／います
+Cần tránh Lựa chọn cấu trúc tùy câu hỏi ở đâu hay có gì; nơi tồn tại dùng に
+Ví dụ 猫は椅子の下にいます。 — Con mèo ở dưới ghế.
+Tra cứu L4-2; nhóm 01; Core Grammar; mức 1. Đối chiếu C-25
+A-L04-03  でした・じゃなかったです 
+Chức năng Diễn đạt quá khứ của vị ngữ danh từ
+Cách ghép Nでした／Nじゃなかったです
+Cần tránh Không dùng でした thay trực tiếp cho quá khứ tính từ い
+Ví dụ 昨日は休日でした。 — Hôm qua là ngày nghỉ.
+Tra cứu L4-3; nhóm 02; Foundation; mức 1. Đối chiếu C-36
+A-L04-04  ～ました・～ませんでした 
+Chức năng Diễn đạt hành động quá khứ ở dạng lịch sự
+Cách ghép V-stem＋ました／ませんでした
+Cần tránh Thì quá khứ đặt ở vị ngữ; không suy từ trạng từ rồi bỏ chia động từ
+Ví dụ 昨日、友だちに電話しました。 — Hôm qua tôi đã gọi cho bạn.
+Tra cứu L4-4; nhóm 02; Foundation; mức 1. Đối chiếu C-30, C-36
+A-L04-05  も với thành phần của câu 
+Chức năng Thêm một đối tượng/hạng mục vào hành động đã nói
+Cách ghép NもV; にも／でも khi giữ trợ từ cần thiết
+Cần tránh Không chồng も lên を thành をも trong mẫu sơ cấp
+Ví dụ お茶も飲みました。 — Tôi cũng đã uống trà.
+Tra cứu L4-5; nhóm 01; Core Grammar; mức 1. Đối chiếu C-26, C-40
+A-L04-06  Khoảng thời gian: ～時間 
+Chức năng Nói hành động kéo dài bao lâu
+Cách ghép Khoảng thời gian＋V, thường không có に
+Cần tránh 三時 là thời điểm; 三時間 là khoảng dài ba giờ
+Ví dụ 二時間勉強しました。 — Tôi đã học hai tiếng.
+Tra cứu L4-6; nhóm 03; Usage; mức 1. Đối chiếu C-39
+A-L04-07  たくさん 
+Chức năng Biểu đạt lượng lớn và vị trí của từ chỉ lượng
+Cách ghép たくさん＋V; たくさんの＋N
+Cần tránh たくさんの本 khác với たくさん本; chọn khung bổ nghĩa phù hợp
+Ví dụ 本をたくさん読みました。 — Tôi đã đọc nhiều sách.
+Tra cứu L4-7; nhóm 11; Usage; mức 1. Đối chiếu C-39
+A-L04-08  N1とN2 
+Chức năng Nối danh từ thành danh sách xác định; quan hệ cùng với
+Cách ghép N1とN2; ngườiとV cho cùng với
+Cần tránh と liệt kê danh từ; không nối trực tiếp hai mệnh đề như và
+Ví dụ パンと卵を買いました。 — Tôi đã mua bánh mì và trứng.
+Tra cứu L4-8; nhóm 01; Core Grammar; mức 1. Đối chiếu C-40
+Bài 5 Genki I
+A-L05-01  Tính từ い・な: phi quá khứ 
+Chức năng Chia khẳng định và phủ định của tính từ
+Cách ghép Aいです／Aくないです; Aな語幹です／じゃないです
+Cần tránh いい biến đổi theo よい: よくない; tính từ な không giữ な ở vị ngữ
+Ví dụ この部屋は明るいです。 — Phòng này sáng.
+Tra cứu L5-1; nhóm 02; Foundation; mức 1. Đối chiếu C-36
+A-L05-02  Tính từ い・な: quá khứ 
+Chức năng Chia tính từ ở quá khứ khẳng định và phủ định
+Cách ghép Aかったです／Aくなかったです; Aな語幹でした／じゃなかったです
+Cần tránh Không nói 高いでした; いい→よかった
+Ví dụ 試験は難しかったです。 — Bài thi đã khó.
+Tra cứu L5-2; nhóm 02; Foundation; mức 1. Đối chiếu C-36
+A-L05-03  Aい＋N・Aな＋N 
+Chức năng Đặt tính từ trước danh từ để miêu tả
+Cách ghép Aい＋N; Aな語幹＋な＋N
+Cần tránh Phân loại きれい là tính từ な dù kết thúc bằng âm い
+Ví dụ 静かな町に住んでいます。 — Tôi sống ở một thị trấn yên tĩnh.
+Tra cứu L5-3; nhóm 10; Core Grammar; mức 1. Đối chiếu C-23
+A-L05-04  Nが好きです・嫌いです 
+Chức năng Nói sở thích hoặc điều không thích
+Cách ghép Nが好き／嫌いです
+Cần tránh 好き／嫌い là tính từ な; không chia như động từ
+Ví dụ 私は猫が好きです。 — Tôi thích mèo.
+Tra cứu L5-4; nhóm 06; Core Grammar; mức 1. Đối chiếu C-24
+A-L05-05  ～ましょう・～ましょうか 
+Chức năng Rủ hoặc đề nghị cùng thực hiện hành động
+Cách ghép V-stem＋ましょう／ましょうか
+Cần tránh Lời rủ có người nói cùng tham gia; đề nghị giúp là chức năng riêng cần ngữ cảnh
+Ví dụ ここで休みましょう。 — Chúng ta nghỉ ở đây nhé.
+Ghi chú Giữ riêng với A-L06-07: lời rủ/đề nghị cùng làm khác chức năng đề nghị giúp người nghe.
+Tra cứu L5-5; nhóm 07; Core Grammar; mức 1. Đối chiếu C-14
+A-L05-06  Số và trợ số từ 
+Chức năng Đếm đối tượng theo loại; đặt lượng trong câu
+Cách ghép Số＋trợ số từ; Nをsố＋counter V
+Cần tránh Chọn trợ số từ theo đối tượng; 一つ không dùng thay mọi cách đếm
+Ví dụ りんごを三つ買いました。 — Tôi đã mua ba quả táo.
+Tra cứu L5-6; nhóm 11; Usage; mức 1. Đối chiếu C-39
+Bài 6 Genki I
+A-L06-01  Thể て của động từ 
+Chức năng Hình thành cơ sở kết hợp nhiều cấu trúc
+Cách ghép Nhómう: quy tắc って／んで／いて／いで／して; nhómる: bỏる＋て; する→して; 来る→来て（きて）
+Cần tránh 行く→行って là ngoại lệ; て-form tự nó không chỉ thì quá khứ
+Ví dụ 書く→書いて、読む→読んで。 — Viết chuyển thành 書いて; đọc chuyển thành 読んで.
+Tra cứu L6-1; nhóm 02; Foundation; mức 2. Đối chiếu C-01, C-03
+A-L06-02  Vてください 
+Chức năng Yêu cầu người nghe thực hiện hành động
+Cách ghép Vて＋ください
+Cần tránh Yêu cầu trực tiếp; với người trên cần cân nhắc dạng nhờ lịch sự hơn
+Ví dụ 名前を書いてください。 — Xin hãy viết tên.
+Tra cứu L6-2; nhóm 07; Core Grammar; mức 2. Đối chiếu C-13
+A-L06-03  Vて、V 
+Chức năng Liên kết các hành động trong một câu
+Cách ghép V1て、V2
+Cần tránh Thì chính thường nằm ở vị ngữ cuối; không khẳng định mọi て đều là quan hệ rồi
+Ví dụ 手を洗って、ご飯を食べます。 — Tôi rửa tay rồi ăn cơm.
+Tra cứu L6-3; nhóm 04; Core Grammar; mức 2. Đối chiếu C-01
+A-L06-04  Vてもいいです 
+Chức năng Cho phép hoặc xin phép làm việc gì
+Cách ghép Vて＋もいいです／もいいですか
+Cần tránh Cho phép không đồng nghĩa với khả năng làm được
+Ví dụ ここに座ってもいいですか。 — Tôi ngồi đây được phép không?
+Tra cứu L6-4; nhóm 07; Core Grammar; mức 2. Đối chiếu C-12
+A-L06-05  Vてはいけません 
+Chức năng Cấm hoặc nói hành động không được phép
+Cách ghép Vて＋はいけません
+Cần tránh Cấm làm khác với không cần làm ～なくてもいい
+Ví dụ ここで写真を撮ってはいけません。 — Không được chụp ảnh ở đây.
+Tra cứu L6-5; nhóm 07; Core Grammar; mức 2. Đối chiếu C-12
+A-L06-06  ～から: nêu lý do sau lời nói 
+Chức năng Bổ sung lý do để giải thích nhận định/hành động trước đó
+Cách ghép Nhận định/hành động。Lý do＋から。
+Cần tránh Lý do có thể ở câu sau; danh từ/tính từ な thể ngắn cần だから
+Ví dụ 今日は出かけません。忙しいですから。 — Hôm nay tôi không đi ra ngoài, vì tôi bận.
+Ghi chú Giữ riêng với A-L09-07; cùng cấu trúc lý do được dạy ở hai vị trí diễn ngôn.
+Tra cứu L6-6; nhóm 04; Core Grammar; mức 2. Đối chiếu C-04
+A-L06-07  ～ましょうか: đề nghị giúp 
+Chức năng Người nói đề nghị làm gì cho người nghe
+Cách ghép V-stem＋ましょうか trong đề nghị giúp
+Cần tránh Chủ thể thực hiện là người nói; không ép người nghe chấp nhận
+Ví dụ 荷物を持ちましょうか。 — Để tôi xách hành lý giúp nhé?
+Tra cứu L6-7; nhóm 07; Core Grammar; mức 2. Đối chiếu C-14
+Bài 7 Genki I
+A-L07-01  Vている: hành động đang diễn ra 
+Chức năng Đặt người nghe vào giữa tiến trình hành động
+Cách ghép Vて＋いる／います
+Cần tránh Với động từ chuyển trạng thái, cùng dạng có thể biểu thị kết quả, không phải đang
+Ví dụ 今、メールを書いています。 — Bây giờ tôi đang viết thư điện tử.
+Tra cứu L7-1; nhóm 03; Core Grammar; mức 2. Đối chiếu C-07
+A-L07-02  Vている: trạng thái sau thay đổi 
+Chức năng Mô tả trạng thái hiện hữu do một thay đổi
+Cách ghép Vて＋いる với sự thay đổi dẫn tới trạng thái
+Cần tránh Không dịch máy móc thành đang; 結婚している là đã kết hôn/đang có gia đình
+Ví dụ 兄は結婚しています。 — Anh trai tôi đã lập gia đình.
+Tra cứu L7-2; nhóm 03; Core Grammar; mức 2. Đối chiếu C-07
+A-L07-03  N1はN2がA 
+Chức năng Miêu tả đặc điểm hoặc bộ phận của đối tượng
+Cách ghép Chủ thể/chủ đềは＋bộ phận/đặc điểmが＋A
+Cần tránh Hai trợ từ có vai trò khác nhau; không đổi hết thành は
+Ví dụ この犬は耳が大きいです。 — Con chó này có tai to.
+Tra cứu L7-3; nhóm 10; Core Grammar; mức 2. Đối chiếu C-24
+A-L07-04  Aい→くて・Aな／N→で 
+Chức năng Nối các vị ngữ tính từ/danh từ
+Cách ghép Aい bỏい＋くて; Aな／N＋で
+Cần tránh Danh từ/tính từ な dùng で, không phải なて; いい→よくて
+Ví dụ この部屋は広くて、明るいです。 — Phòng này rộng và sáng.
+Ghi chú Vừa là Formation, vừa là chức năng nối vị ngữ; không xem て／くて／で là ba mẫu nghĩa ngang hàng.
+Tra cứu L7-4; nhóm 04; Foundation; mức 2. Đối chiếu C-01, C-03, C-33
+A-L07-05  V-stem＋に行く 
+Chức năng Nói mục đích của việc đi đến nơi nào đó
+Cách ghép V-stem＋に＋行く／来る／帰る
+Cần tránh Dùng thân ます trước に, không dùng nguyên dạng từ điển
+Ví dụ 図書館に本を借りに行きます。 — Tôi đến thư viện để mượn sách.
+Tra cứu L7-5; nhóm 11; Core Grammar; mức 2. Đối chiếu C-34
+A-L07-06  Số＋人 
+Chức năng Đếm người với trợ số từ và cách đọc đặc biệt
+Cách ghép Số＋人; 一人ひとり、二人ふたり
+Cần tránh Đọc đúng ngoại lệ; hỏi bao nhiêu người bằng 何人
+Ví dụ 家族は四人です。 — Gia đình tôi có bốn người.
+Tra cứu L7-6; nhóm 11; Usage; mức 2. Đối chiếu C-39
+Bài 8 Genki I
+A-L08-01  Thể ngắn phi quá khứ 
+Chức năng Hình thành khẳng định/phủ định thể thông thường
+Cách ghép V辞書／Vない; Aい／Aくない; Aな・N＋だ／じゃない
+Cần tránh Cần だ ở danh từ/tính từ な trong một số cấu trúc nhúng, nhưng hội thoại có thể lược
+Ví dụ 今日は行かない。 — Hôm nay tôi không đi.
+Tra cứu L8-1; nhóm 02; Foundation; mức 2. Đối chiếu C-36
+A-L08-02  Thể ngắn trong hội thoại thân mật 
+Chức năng Chọn dạng câu phù hợp quan hệ giao tiếp
+Cách ghép Thể ngắn cuối câu; câu hỏi lên giọng hoặc thêm từ cuối câu thích hợp
+Cần tránh Không tự động dùng với người lạ/cấp trên; thân mật là lựa chọn xã hội
+Ví dụ 明日、時間ある？ — Mai bạn có thời gian không?
+Tra cứu L8-2; nhóm 12; Usage; mức 2. Đối chiếu C-29, C-36
+A-L08-03  Mệnh đề thể ngắn＋と思います 
+Chức năng Nêu suy nghĩ hoặc nhận định
+Cách ghép Mệnh đề thể ngắn＋と＋思います
+Cần tránh Danh từ/tính từ な khẳng định phi quá khứ cần だ trước と
+Ví dụ 明日は雨だと思います。 — Tôi nghĩ ngày mai trời mưa.
+Ghi chú Không gộp với A-L09-03 khi kiểm kê số mục; cùng họ trích dẫn với khác mốc thời gian.
+Tra cứu L8-3; nhóm 08; Core Grammar; mức 2. Đối chiếu C-17
+A-L08-04  Mệnh đề thể ngắn＋と言っていました 
+Chức năng Tường thuật điều một người đã nói
+Cách ghép Mệnh đề thể ngắn＋と＋言っていました
+Cần tránh Phân biệt thời điểm nói với thời điểm trong nội dung được thuật lại
+Ví dụ 友だちは明日来ると言っていました。 — Bạn tôi đã nói ngày mai sẽ đến.
+Ghi chú Không gộp với A-L09-04 khi kiểm kê số mục; cùng họ tường thuật.
+Tra cứu L8-4; nhóm 08; Core Grammar; mức 2. Đối chiếu C-15
+A-L08-05  Vないでください 
+Chức năng Yêu cầu người nghe không làm gì
+Cách ghép Vない＋でください
+Cần tránh Không dùng Vなくてください để nhờ đừng làm
+Ví dụ ここで走らないでください。 — Xin đừng chạy ở đây.
+Tra cứu L8-5; nhóm 07; Core Grammar; mức 2. Đối chiếu C-13, C-33
+A-L08-06  Vるのが好きです・上手です 
+Chức năng Danh từ hóa hành động để nói sở thích/năng lực
+Cách ghép V辞書＋の＋が好き／上手です
+Cần tránh の danh từ hóa hành động; không thay bằng の sở hữu
+Ví dụ 料理を作るのが好きです。 — Tôi thích nấu ăn.
+Tra cứu L8-6; nhóm 10; Core Grammar; mức 2. Đối chiếu C-23
+A-L08-07  が: đánh dấu chủ ngữ 
+Chức năng Xác định thành phần thực hiện hoặc mang thuộc tính
+Cách ghép Nが＋vị ngữ; từ nghi vấn＋が
+Cần tránh Đáp án xác định chủ thể thường giữ が; は có thể đổi trọng tâm
+Ví dụ だれが窓を開けましたか。 — Ai đã mở cửa sổ?
+Tra cứu L8-7; nhóm 01; Core Grammar; mức 2. Đối chiếu C-24
+A-L08-08  何か・何も＋phủ định 
+Chức năng Diễn đạt cái gì đó hoặc không có gì
+Cách ghép 何か＋khẳng định/câu hỏi; 何も＋phủ định
+Cần tránh 何も không tự đủ nghĩa không có gì nếu phần vị ngữ còn khẳng định
+Ví dụ 冷蔵庫に何もありません。 — Trong tủ lạnh không có gì.
+Tra cứu L8-8; nhóm 01; Core Grammar; mức 2. Đối chiếu C-38
+Bài 9 Genki I
+A-L09-01  Thể ngắn quá khứ: ～た・～なかった 
+Chức năng Hình thành dạng quá khứ thông thường
+Cách ghép Vた／Vなかった; Aかった／くなかった; N・Aなだった／じゃなかった
+Cần tránh Quy tắc た của động từ tương ứng て; ない→なかった
+Ví dụ 昨日、映画を見た。 — Hôm qua tôi xem phim.
+Tra cứu L9-1; nhóm 02; Foundation; mức 2. Đối chiếu C-30, C-36
+A-L09-02  Thể ngắn quá khứ trong hội thoại 
+Chức năng Nói thân mật về sự việc đã xảy ra
+Cách ghép Dạng quá khứ thể ngắn cuối lời nói thân mật
+Cần tránh Thân mật không đồng nghĩa thiếu lịch sự trong mọi quan hệ; phải hợp người nghe
+Ví dụ 昨日は忙しかった？ — Hôm qua bạn có bận không?
+Tra cứu L9-2; nhóm 12; Usage; mức 2. Đối chiếu C-30, C-36
+A-L09-03  Mệnh đề quá khứ＋と思います 
+Chức năng Nêu nhận định về sự việc/trạng thái trước đó
+Cách ghép Mệnh đề quá khứ thể ngắn＋と思います
+Cần tránh Thì bên trong là thời điểm nội dung; 思います hiện tại vẫn được
+Ví dụ 鍵は机の上にあったと思います。 — Tôi nghĩ chìa khóa đã ở trên bàn.
+Tra cứu L9-3; nhóm 08; Core Grammar; mức 2. Đối chiếu C-17
+A-L09-04  Mệnh đề quá khứ＋と言っていました 
+Chức năng Tường thuật một lời nói về quá khứ
+Cách ghép Mệnh đề quá khứ thể ngắn＋と言っていました
+Cần tránh Không đổi nội dung sang quá khứ chỉ vì động từ nói ở quá khứ
+Ví dụ 妹は昨日忙しかったと言っていました。 — Em gái nói hôm qua em ấy đã bận.
+Tra cứu L9-4; nhóm 08; Core Grammar; mức 2. Đối chiếu C-15
+A-L09-05  Mệnh đề V／A＋N 
+Chức năng Bổ nghĩa danh từ bằng nội dung một mệnh đề
+Cách ghép Mệnh đề thể thông thường＋N; Aな＋な＋N
+Cần tránh Không thêm の giữa động từ và danh từ; chủ ngữ trong mệnh đề thường dùng が
+Ví dụ 昨日買った本を読みます。 — Tôi đọc cuốn sách đã mua hôm qua.
+Tra cứu L9-5; nhóm 10; Core Grammar; mức 2. Đối chiếu C-23
+A-L09-06  もう～ました・まだ～ていません 
+Chức năng Đối chiếu việc đã hoàn thành với việc còn chưa làm
+Cách ghép もう＋Vました; まだ＋Vていません
+Cần tránh まだVません thường nói chưa/sẽ không ở nghĩa khác; dạng chưa hoàn tất cơ bản là ていない
+Ví dụ 宿題はもう終わりました。 — Bài tập đã xong rồi.
+Tra cứu L9-6; nhóm 03; Core Grammar; mức 2. Đối chiếu C-41
+A-L09-07  Lý do＋から、kết quả 
+Chức năng Đưa nguyên nhân trước kết quả/hành động
+Cách ghép Lý do thể ngắn/lịch sự＋から、mệnh đề chính
+Cần tránh N/Aな thể ngắn khẳng định dùng だから; không phải Nから trong nghĩa vì
+Ví dụ 雨だから、家にいます。 — Vì trời mưa nên tôi ở nhà.
+Tra cứu L9-7; nhóm 04; Core Grammar; mức 2. Đối chiếu C-04
+Bài 10 Genki I
+A-L10-01  AのほうがBより～ 
+Chức năng So sánh mức độ giữa hai đối tượng
+Cách ghép AのほうがBより＋tính từ; BよりAのほうが～
+Cần tránh A/B là vai so sánh; đảo は/より có thể đổi đối tượng được đánh giá cao
+Ví dụ 電車のほうがバスより速いです。 — Tàu điện nhanh hơn xe buýt.
+Tra cứu L10-1; nhóm 10; Core Grammar; mức 2. Đối chiếu C-32
+A-L10-02  ～の中でNがいちばん～ 
+Chức năng So sánh nhiều đối tượng; xác định mức cao nhất
+Cách ghép Tập hợpの中で＋Nがいちばん＋A
+Cần tránh Phải rõ tập hợp so sánh; いちばん không có nghĩa rất trong mọi ngữ cảnh
+Ví dụ この店で魚がいちばんおいしいです。 — Ở quán này món cá ngon nhất.
+Tra cứu L10-2; nhóm 10; Core Grammar; mức 2. Đối chiếu C-32
+A-L10-03  Aいの・Aなの・Nの 
+Chức năng Dùng の để thay danh từ đã biết hoặc chỉ sở hữu
+Cách ghép Aい＋の; Aな＋な＋の; sở hữu Nの
+Cần tránh Không thêm な sau tính từ い; đối tượng bị lược phải đoán được
+Ví dụ 赤いのをください。 — Cho tôi cái màu đỏ.
+Ghi chú Phân biệt の thay danh từ với の danh từ hóa mệnh đề ở A-L08-06.
+Tra cứu L10-3; nhóm 10; Core Grammar; mức 2. Đối chiếu C-23
+A-L10-04  Vる／Vない＋つもりだ 
+Chức năng Nói dự định làm hoặc không làm gì
+Cách ghép V辞書／Vない＋つもりです
+Cần tránh Nêu dự định chứ không bảo đảm thực tế; không gắn ます trực tiếp trước つもり
+Ví dụ 来年、日本に行くつもりです。 — Tôi dự định sang Nhật năm sau.
+Tra cứu L10-4; nhóm 06; Core Grammar; mức 2. Đối chiếu C-11
+A-L10-05  Aくなる・Aになる 
+Chức năng Diễn đạt sự thay đổi trạng thái
+Cách ghép Aい bỏい＋くなる; Aな／N＋になる
+Cần tránh なる mô tả thay đổi; する mô tả làm cho thay đổi
+Ví dụ 日本語が上手になりました。 — Tiếng Nhật của tôi đã khá lên.
+Tra cứu L10-5; nhóm 11; Core Grammar; mức 2. Đối chiếu C-20
+A-L10-06  どこかに・どこにも＋phủ định 
+Chức năng Nói đến một nơi nào đó hoặc không nơi nào
+Cách ghép どこか＋に／へ; どこにも＋phủ định
+Cần tránh Giữ trợ từ đích; どこにも cần vị ngữ phủ định cho nghĩa không đâu
+Ví dụ 週末はどこにも行きませんでした。 — Cuối tuần tôi không đi đâu cả.
+Tra cứu L10-6; nhóm 01; Core Grammar; mức 2. Đối chiếu C-38
+A-L10-07  Nで: phương tiện 
+Chức năng Nêu cách/phương tiện dùng để di chuyển hoặc hành động
+Cách ghép Phương tiện＋で＋V
+Cần tránh Không dùng で cho đi bộ theo cùng mẫu; 歩いて行く
+Ví dụ 学校まで自転車で行きます。 — Tôi đi xe đạp đến trường.
+Tra cứu L10-7; nhóm 01; Core Grammar; mức 2. Đối chiếu C-25
+Bài 11 Genki I
+A-L11-01  V-stem＋たい 
+Chức năng Nói mong muốn thực hiện hành động
+Cách ghép V-stem＋たい; phủ định ～たくない
+Cần tránh Thông thường trực tiếp nói mong muốn của mình; người khác cần nguồn/quan sát phù hợp
+Ví dụ 今日は早く帰りたいです。 — Hôm nay tôi muốn về sớm.
+Tra cứu L11-1; nhóm 06; Core Grammar; mức 2. Đối chiếu C-10, C-43
+A-L11-02  VたりVたりする 
+Chức năng Nêu vài hành động tiêu biểu trong một tập hợp
+Cách ghép Vた＋り、Vた＋りする; thì đặt ở する
+Cần tránh Danh sách tiêu biểu không nhất thiết là toàn bộ hay đúng thứ tự
+Ví dụ 休みの日は料理をしたり、本を読んだりします。 — Ngày nghỉ tôi làm những việc như nấu ăn, đọc sách.
+Tra cứu L11-2; nhóm 04; Core Grammar; mức 2. Đối chiếu C-30, C-40
+A-L11-03  Vたことがある 
+Chức năng Nói từng có trải nghiệm làm gì
+Cách ghép Vた＋ことがある／ない
+Cần tránh Trải nghiệm từng làm khác sự kiện một lần gắn với thời điểm cụ thể
+Ví dụ 北海道に行ったことがあります。 — Tôi từng đến Hokkaido.
+Ghi chú Ghi rõ Vたことがある để tránh nhầm Vることがある (thỉnh thoảng có khi).
+Tra cứu L11-3; nhóm 03; Core Grammar; mức 2. Đối chiếu C-30, C-43
+A-L11-04  N1やN2 
+Chức năng Liệt kê một số danh từ làm ví dụ
+Cách ghép N1やN2（など）
+Cần tránh Danh sách mở; không nối mệnh đề theo mẫu NやN
+Ví dụ 机に本やノートがあります。 — Trên bàn có sách, vở và những thứ tương tự.
+Tra cứu L11-4; nhóm 01; Core Grammar; mức 2. Đối chiếu C-40
+Bài 12 Genki I
+A-L12-01  ～んです・～のです 
+Chức năng Đưa hoặc yêu cầu lời giải thích gắn với bối cảnh
+Cách ghép V/Aい thể ngắn＋んです; N/Aな＋なんです; な của N/Aな áp dụng ở phi quá khứ khẳng định; quá khứ và phủ định giữ thể ngắn trước んです.
+Cần tránh Không chỉ là vì; thường liên hệ thông tin với bối cảnh hoặc câu hỏi
+Ví dụ 昨日は眠れなかったんです。 — Chuyện là hôm qua tôi không ngủ được.
+Ghi chú Mang chức năng giải thích/liên hệ bối cảnh; không đồng nhất với liên từ nguyên nhân から／ので.
+Tra cứu L12-1; nhóm 04; Core Grammar; mức 2. Đối chiếu C-04
+A-L12-02  V-stem／A-stem＋すぎる 
+Chức năng Nói mức độ vượt quá giới hạn phù hợp
+Cách ghép V-stem＋すぎる; Aい bỏい／Aな語幹＋すぎる
+Cần tránh Nghĩa quá mức, thường có đánh giá không mong muốn; いい→よすぎる
+Ví dụ このかばんは重すぎます。 — Cái túi này nặng quá.
+Tra cứu L12-2; nhóm 11; Core Grammar; mức 2. Đối chiếu C-31
+A-L12-03  Vた／Vない＋ほうがいいです 
+Chức năng Khuyên nên làm hoặc không làm gì
+Cách ghép Vた＋ほうがいい; Vない＋ほうがいい
+Cần tránh Đây là lời khuyên; cách khẳng định cơ bản dùng た chứ không biểu thị đã làm
+Ví dụ 今日は早く寝たほうがいいです。 — Hôm nay bạn nên ngủ sớm.
+Tra cứu L12-3; nhóm 07; Core Grammar; mức 2. Đối chiếu C-12, C-42
+A-L12-04  ～ので 
+Chức năng Nối nguyên nhân với kết quả hoặc lời đề nghị
+Cách ghép V/Aい thể ngắn＋ので; N/Aな＋なので; な của N/Aな áp dụng ở phi quá khứ khẳng định; quá khứ và phủ định giữ thể ngắn trước ので.
+Cần tránh Không coi ので luôn khách quan còn から luôn chủ quan; khác còn do ngữ cảnh/phép lịch sự
+Ví dụ 電車が遅れたので、遅刻しました。 — Vì tàu bị trễ nên tôi đến muộn.
+Tra cứu L12-4; nhóm 04; Core Grammar; mức 2. Đối chiếu C-04
+A-L12-05  Vなければいけません・Vなきゃいけません 
+Chức năng Nêu việc bắt buộc phải làm
+Cách ghép Vない bỏない＋なければいけない; khẩu ngữ ～なきゃいけない
+Cần tránh Phủ định điều kiện tạo nghĩa phải; khác なくてもいい là không cần
+Ví dụ 明日までに宿題を出さなければいけません。 — Tôi phải nộp bài chậm nhất vào ngày mai.
+Tra cứu L12-5; nhóm 07; Core Grammar; mức 2. Đối chiếu C-12
+A-L12-06  ～でしょうか 
+Chức năng Nêu câu hỏi có sắc thái suy đoán hoặc dè dặt
+Cách ghép V/Aい thể ngắn＋でしょうか; N/Aな bỏだ＋でしょうか
+Cần tránh Không gắn です trước でしょうか; câu hỏi có sắc thái dè dặt/suy xét
+Ví dụ この道でいいでしょうか。 — Đi đường này có đúng không nhỉ?
+Tra cứu L12-6; nhóm 08; Core Grammar; mức 2. Đối chiếu C-17
+Bài 13 Genki II
+A-L13-01  Thể khả năng 
+Chức năng Nói có thể hoặc không thể thực hiện hành động
+Cách ghép う-verbs: âm e＋る; る-verbs: bỏる＋られる; する→できる; 来る→来られる
+Cần tránh Phân biệt khả năng với được phép; không dùng được/không được tiếng Việt để gộp hai nghĩa
+Ví dụ 私は漢字が読めます。 — Tôi đọc được chữ Hán.
+Tiểu mục đã xác minh V辞書形＋ことができる. Thuộc giải thích của A13-1 Potential Verbs; không đếm thành B.
+Tiểu mục đã xác minh ら抜き可能形: 見れる／来れる. Dạng nói ngắn của thể khả năng được nói ngay trong A13-1; không tính là một B mới.
+Tiểu mục đã xác minh を／が trong câu khả năng. Giữ các trợ từ khác của động từ; đối chiếu を/が như tiểu mục A13-1.
+Tra cứu L13-1; nhóm 02; Foundation; mức 2. Đối chiếu C-22, C-31
+A-L13-02  ～し 
+Chức năng Liệt kê lý do/đặc điểm; có thể ngụ ý còn lý do khác
+Cách ghép Mệnh đề thể ngắn＋し; N/Aな＋だし
+Cần tránh し có thể chỉ một lý do được nêu, ngụ ý còn lý do khác
+Ví dụ この店は安いし、おいしいです。 — Quán này vừa rẻ, đồ ăn lại ngon.
+Tra cứu L13-2; nhóm 04; Core Grammar; mức 2. Đối chiếu C-04, C-40
+A-L13-03  ～そうです: ấn tượng hoặc dấu hiệu có vẻ 
+Chức năng Nêu ấn tượng dựa trên dấu hiệu cảm nhận được
+Cách ghép Aい bỏい＋そう; Aな語幹＋そう; よい→よさそう
+Cần tránh Dạng có vẻ khác thể ngắn＋そう truyền đạt; không thêm い: おいしそう
+Ví dụ このスープは辛そうです。 — Món súp này có vẻ cay.
+Tra cứu L13-3; nhóm 08; Core Grammar; mức 2. Đối chiếu C-16
+A-L13-04  Vてみる 
+Chức năng Thử thực hiện hành động để biết kết quả
+Cách ghép Vて＋みる
+Cần tránh Thử làm để biết kết quả; khác 努力して làm được hay thấy bằng mắt
+Ví dụ この靴を履いてみます。 — Tôi thử đi đôi giày này.
+Tra cứu L13-4; nhóm 11; Core Grammar; mức 2. Đối chiếu C-43
+A-L13-05  ～なら 
+Chức năng Giới hạn chủ đề hoặc xét điều kiện được nêu ra
+Cách ghép N／mệnh đề thể ngắn＋なら; N/Aな không thêm だ
+Cần tránh Dựa trên thông tin/chủ đề được đưa ra; không mặc nhiên đồng nghĩa sau khi
+Ví dụ 大阪なら、行ったことがあります。 — Nếu nói Osaka thì tôi từng đến rồi.
+Ghi chú Mục này dạy cả chức năng giới hạn/đối chiếu chủ đề; không chỉ dịch thành nếu.
+Tra cứu L13-5; nhóm 05; Core Grammar; mức 2. Đối chiếu C-02
+A-L13-06  Đơn vị thời gian＋に＋số lần 
+Chức năng Định lượng tần suất theo một khoảng thời gian
+Cách ghép Khoảng thời gian＋に＋số＋回＋V
+Cần tránh 三日間 là thời lượng; 三日に一回 là tần suất khác
+Ví dụ 一週間に二回泳ぎます。 — Tôi bơi hai lần mỗi tuần.
+Tra cứu L13-6; nhóm 11; Usage; mức 2. Đối chiếu C-39
+Bài 14 Genki II
+A-L14-01  Nがほしい 
+Chức năng Nói mong muốn có một vật/đối tượng
+Cách ghép Nがほしい; phủ định ほしくない
+Cần tránh Đối tượng mong muốn là danh từ; hành động của bản thân dùng たい
+Ví dụ 新しい辞書がほしいです。 — Tôi muốn có từ điển mới.
+Tra cứu L14-1; nhóm 06; Core Grammar; mức 2. Đối chiếu C-10
+A-L14-02  ～かもしれません 
+Chức năng Nêu một khả năng chưa chắc chắn
+Cách ghép Thể ngắn＋かもしれない; N/Aな bỏだ
+Cần tránh Nêu khả năng chứ không phải khẳng định; không có phần trăm cố định
+Ví dụ 明日は雪が降るかもしれません。 — Ngày mai có thể có tuyết.
+Tra cứu L14-2; nhóm 08; Core Grammar; mức 2. Đối chiếu C-17
+A-L14-03  あげる・くれる・もらう 
+Chức năng Diễn đạt trao/nhận vật theo điểm nhìn
+Cách ghép AはBにNをあげる／くれる; BはAに／からNをもらう
+Cần tránh くれる hướng về người nói/nhóm mình; thay động từ thường đổi điểm nhìn và trợ từ
+Ví dụ 友だちが私に本をくれました。 — Bạn đã tặng tôi một cuốn sách.
+Tra cứu L14-3; nhóm 09; Core Grammar; mức 2. Đối chiếu C-18
+A-L14-04  Vたらどうですか 
+Chức năng Gợi ý một cách xử lý hoặc hành động
+Cách ghép Vた＋らどうですか
+Cần tránh Có thể nghe như thúc giục/chỉ trích tùy ngữ điệu; không phải mọi câu hỏi nếu thì
+Ví dụ 先生に聞いたらどうですか。 — Hay bạn thử hỏi giáo viên xem?
+Tra cứu L14-4; nhóm 07; Core Grammar; mức 2. Đối chiếu C-42
+A-L14-05  Số lượng＋も・số lượng＋しか＋phủ định 
+Chức năng Đánh giá lượng là nhiều hoặc hạn chế
+Cách ghép Lượng＋も; lượng＋しか＋V phủ định
+Cần tránh も nhấn nhiều so với kỳ vọng; しか bắt buộc đi với phủ định ở mẫu này
+Ví dụ 百円しかありません。 — Tôi chỉ có một trăm yên.
+Ghi chú Là một mục giáo trình gồm hai biến thể đánh giá số lượng; だけ không có mục đánh số riêng ở A.
+Tra cứu L14-5; nhóm 11; Core Grammar; mức 2. Đối chiếu C-26
+Bài 15 Genki II
+A-L15-01  Thể ý chí ～う／～よう 
+Chức năng Biểu đạt ý chí hoặc đề nghị cùng hành động
+Cách ghép う-verbs: âm o＋う; る-verbs: bỏる＋よう; する→しよう; 来る→来よう
+Cần tránh Phân biệt thể ý chí với thể khả năng; 見よう khác 見られる
+Ví dụ 週末、一緒に映画を見よう。 — Cuối tuần cùng xem phim nhé.
+Tra cứu L15-1; nhóm 02; Foundation; mức 2. Đối chiếu C-11
+A-L15-02  Thể ý chí＋と思っています 
+Chức năng Nói ý định đang được duy trì
+Cách ghép V ý chí＋と思っている
+Cần tránh Nêu ý định được duy trì; đừng thay bằng V辞書と思う rồi coi giống nhau
+Ví dụ 新しい仕事を探そうと思っています。 — Tôi đang có ý định tìm công việc mới.
+Tra cứu L15-2; nhóm 06; Core Grammar; mức 2. Đối chiếu C-11
+A-L15-03  Vておく 
+Chức năng Thực hiện hành động chuẩn bị hoặc duy trì tình trạng cần thiết
+Cách ghép Vて＋おく
+Cần tránh Chuẩn bị trước hoặc để giữ trạng thái; không đồng nghĩa trạng thái đã chuẩn bị てある
+Ví dụ 旅行の前に切符を買っておきます。 — Tôi mua vé sẵn trước chuyến đi.
+Tra cứu L15-3; nhóm 03; Core Grammar; mức 2. Đối chiếu C-08, C-09
+A-L15-04  Mệnh đề đầy đủ＋N 
+Chức năng Mở rộng danh từ bằng một mệnh đề có các thành phần riêng
+Cách ghép Mệnh đề thể thông thường＋N; chủ ngữ trong mệnh đề thường＋が
+Cần tránh Không dùng đại từ quan hệ; quan hệ ngữ nghĩa với danh từ phải rõ
+Ví dụ 友だちが作ったケーキを食べました。 — Tôi ăn chiếc bánh bạn tôi làm.
+Ghi chú Giữ riêng với A-L09-05: sách mở rộng khả năng bổ nghĩa danh từ ở quyển II.
+Tra cứu L15-4; nhóm 10; Core Grammar; mức 2. Đối chiếu C-23
+Bài 16 Genki II
+A-L16-01  Vてあげる・Vてくれる・Vてもらう 
+Chức năng Diễn đạt lợi ích nhận/cho qua hành động
+Cách ghép Vて＋あげる／くれる／もらう; giữ trợ từ do động từ chính yêu cầu. Với てもらう, người thực hiện hành động thường được đánh dấu bằng に.
+Cần tránh Điểm nhìn và ai nhận lợi ích phải khớp; てあげる trực tiếp với bề trên dễ áp đặt
+Ví dụ 兄が自転車を直してくれました。 — Anh đã sửa xe đạp giúp tôi.
+Tra cứu L16-1; nhóm 09; Core Grammar; mức 2. Đối chiếu C-19
+A-L16-02  Vていただけませんか 
+Chức năng Nhờ làm gì một cách kính trọng
+Cách ghép Vて＋いただけませんか
+Cần tránh Thể nhờ lịch sự; vẫn cần chú ý mức độ yêu cầu và hoàn cảnh
+Ví dụ もう一度説明していただけませんか。 — Anh/chị có thể giải thích lại một lần được không?
+Tra cứu L16-2; nhóm 07; Core Grammar; mức 2. Đối chiếu C-13, C-19
+A-L16-03  ～といい 
+Chức năng Bày tỏ mong điều tốt sẽ xảy ra
+Cách ghép Thể ngắn phi quá khứ＋といい; N/Aな＋だといい
+Cần tránh Lời mong không phải chỉ thị; với việc tự kiểm soát thường dùng khả năng/điều kiện phù hợp
+Ví dụ 試験に合格するといいですね。 — Mong là bạn sẽ đỗ kỳ thi.
+Tra cứu L16-3; nhóm 06; Core Grammar; mức 2. Đối chiếu C-42
+A-L16-04  ～時 
+Chức năng Đặt thời điểm/trạng thái làm bối cảnh cho hành động
+Cách ghép V辞書／Vた＋時; Aい＋時; Aな＋な時; Nの時
+Cần tránh Thì trước 時 thể hiện quan hệ hoàn tất; không máy móc giống thì câu chính
+Ví dụ 家を出る時、電気を消します。 — Khi ra khỏi nhà, tôi tắt đèn.
+Tra cứu L16-4; nhóm 03; Core Grammar; mức 2. Đối chiếu C-06
+A-L16-05  Vて／Vなくてすみませんでした 
+Chức năng Xin lỗi về việc đã làm hoặc đã không làm
+Cách ghép Vて／Vなくて＋すみません（でした）
+Cần tránh Phủ định xin lỗi dùng なくて, không tự thay bằng ないで
+Ví dụ 返事が遅くなってすみません。 — Xin lỗi vì tôi trả lời muộn.
+Ghi chú Chỉ dùng なくて để xin lỗi vì không làm; ないで là cấu trúc khác cần đối chiếu.
+Tra cứu L16-5; nhóm 12; Core Grammar; mức 2. Đối chiếu C-33
+Bài 17 Genki II
+A-L17-01  Mệnh đề＋そうです: nghe nói 
+Chức năng Truyền lại thông tin nhận từ nguồn khác
+Cách ghép Mệnh đề thể ngắn＋そうです; N/Aな giữだ
+Cần tránh Giữ nội dung truyền đạt có nguồn; khác A-stemそう có vẻ
+Ví dụ 天気予報によると、明日は雨だそうです。 — Theo dự báo thời tiết, nghe nói ngày mai trời mưa.
+Tra cứu L17-1; nhóm 08; Core Grammar; mức 2. Đối chiếu C-15, C-16
+A-L17-02  ～って: tường thuật thân mật 
+Chức năng Đưa lại lời nói/thông tin trong hội thoại
+Cách ghép Mệnh đề thể ngắn＋って trong tường thuật
+Cần tránh Khẩu ngữ; って còn có chức năng khác, phải đọc theo ngữ cảnh
+Ví dụ 田中さんは明日休むって。 — Anh Tanaka bảo ngày mai anh ấy nghỉ.
+Tra cứu L17-2; nhóm 08; Core Grammar; mức 2. Đối chiếu C-15
+A-L17-03  ～たら 
+Chức năng Nêu điều kiện hoặc thời điểm sau một sự việc
+Cách ghép Thể quá khứ ngắn＋ら: Vたら／Aかったら／Nだったら
+Cần tránh Không chỉ giả định; có thể là khi/sau khi sự việc xảy ra; ràng buộc thời gian khác なら
+Ví dụ 家に帰ったら、電話します。 — Khi về đến nhà, tôi sẽ gọi.
+Tra cứu L17-3; nhóm 05; Core Grammar; mức 2. Đối chiếu C-01, C-02
+A-L17-04  Vなくてもいいです 
+Chức năng Nói không bắt buộc thực hiện hành động
+Cách ghép Vない bỏい＋くてもいい
+Cần tránh Không cần làm khác cấm làm; hành động vẫn có thể được phép
+Ví dụ 明日は来なくてもいいです。 — Ngày mai bạn không cần đến.
+Tra cứu L17-4; nhóm 07; Core Grammar; mức 2. Đối chiếu C-12
+A-L17-05  ～みたいです 
+Chức năng Nêu sự giống nhau hoặc suy đoán từ dấu hiệu
+Cách ghép V/Aい thể ngắn／N/Aな語幹＋みたい
+Cần tránh Không dùng Nだみたい trong mẫu cơ bản; phân biệt tương tự với suy đoán
+Ví dụ あの雲は犬みたいです。 — Đám mây kia giống một con chó.
+Tra cứu L17-5; nhóm 08; Core Grammar; mức 2. Đối chiếu C-17, C-44
+A-L17-06  Vる前に・Vてから 
+Chức năng Định vị một hành động trước hoặc sau hành động khác
+Cách ghép V辞書＋前に; Vて＋から
+Cần tránh Trước khi dùng thể từ điển dù toàn bộ câu ở quá khứ; てから nhấn thứ tự
+Ví dụ 寝る前に歯を磨きます。 — Tôi đánh răng trước khi ngủ.
+Tra cứu L17-6; nhóm 03; Core Grammar; mức 2. Đối chiếu C-06
+Bài 18 Genki II
+A-L18-01  Cặp tự động từ・tha động từ 
+Chức năng Phân biệt sự việc xảy ra với hành động tác động lên đối tượng
+Cách ghép Tha động từ: NをV; tự động từ: NがV
+Cần tránh Các cặp cần học theo từ; không có phép đổi đuôi đúng cho mọi động từ
+Ví dụ 私が窓を開けます。窓が開きます。 — Tôi mở cửa sổ. Cửa sổ mở ra.
+Ghi chú Tự/tha là thuộc tính từ vựng và cấu trúc tham tố, không phải phép chia biến mọi động từ thành cặp.
+Tra cứu L18-1; nhóm 12; Foundation; mức 3. Đối chiếu C-08, C-28
+A-L18-02  Tự động từ＋ている 
+Chức năng Miêu tả trạng thái kết quả bằng tự động từ
+Cách ghép Nが＋tự động từている
+Cần tránh Mô tả kết quả hiện tại, không nhất thiết biết ai tác động
+Ví dụ ドアが閉まっています。 — Cửa đang ở trạng thái đóng.
+Tra cứu L18-2; nhóm 03; Core Grammar; mức 3. Đối chiếu C-07, C-08, C-28
+A-L18-03  Vてしまう 
+Chức năng Nêu hoàn tất hoặc kết quả có sắc thái tiếc/ngoài ý muốn
+Cách ghép Vて＋しまう; khẩu ngữ ちゃう／じゃう cần nhận diện riêng
+Cần tránh Không phải mọi てしまう đều hối tiếc; cũng có thể nhấn hoàn tất
+Ví dụ 財布を忘れてしまいました。 — Tôi lỡ quên ví rồi.
+Tra cứu L18-3; nhóm 03; Core Grammar; mức 3. Đối chiếu C-09
+A-L18-04  ～と: điều kiện và kết quả thường gặp 
+Chức năng Nêu quan hệ đều đặn, tự nhiên hoặc kết quả quan sát được
+Cách ghép Thể ngắn phi quá khứ＋と、kết quả; N/Aな＋だと
+Cần tránh Trong nghĩa quy luật sơ cấp, mệnh đề sau không thường là lời nhờ/ý chí một lần
+Ví dụ このボタンを押すと、電気がつきます。 — Bấm nút này thì đèn bật.
+Tra cứu L18-4; nhóm 05; Core Grammar; mức 3. Đối chiếu C-02
+A-L18-05  V-stem＋ながら 
+Chức năng Nói một chủ thể làm hai việc đồng thời
+Cách ghép V-stem＋ながら、hành động chính
+Cần tránh Hai hành động thường cùng chủ thể; hành động chính ở mệnh đề cuối
+Ví dụ 音楽を聞きながら料理をします。 — Tôi vừa nghe nhạc vừa nấu ăn.
+Tra cứu L18-5; nhóm 03; Core Grammar; mức 3. Đối chiếu C-34
+A-L18-06  ～ばよかったです 
+Chức năng Bày tỏ tiếc nuối vì đã không lựa chọn cách khác
+Cách ghép Dạng điều kiện ば＋よかった; phủ định なければよかった
+Cần tránh Đánh giá lại điều đã qua; khác lời khuyên hướng về tương lai
+Ví dụ もっと早く出ればよかったです。 — Giá mà tôi đã đi sớm hơn.
+Ghi chú Không gộp với điều kiện ば ở A-L22-04; đây là cấu trúc tiếc nuối chuyên biệt.
+Tra cứu L18-6; nhóm 08; Core Grammar; mức 3. Đối chiếu C-42
+Bài 19 Genki II
+A-L19-01  Động từ tôn kính 
+Chức năng Nâng hành động của người cần thể hiện kính trọng
+Cách ghép Động từ tôn kính riêng hoặc お＋V-stem＋になる trong phạm vi phù hợp
+Cần tránh Nâng hành động người khác; không tự nâng hành động của mình
+Ví dụ 先生はもうお帰りになりました。 — Thầy/cô đã về rồi.
+Tra cứu L19-1; nhóm 12; Foundation; mức 3. Đối chiếu C-22, C-29
+A-L19-02  お＋V-stem＋ください 
+Chức năng Yêu cầu hoặc hướng dẫn bằng cách nói tôn kính
+Cách ghép お＋V-stem＋ください; một số danh động từ dùng ご～ください
+Cần tránh Không tạo máy móc cho mọi từ; không dùng kiểu tôn kính thay khiêm nhường
+Ví dụ 少々お待ちください。 — Xin vui lòng đợi một chút.
+Tra cứu L19-2; nhóm 07; Core Grammar; mức 3. Đối chiếu C-13, C-29
+A-L19-03  Vてくれてありがとう 
+Chức năng Cảm ơn người đã làm một việc có lợi cho mình
+Cách ghép Vてくれて＋ありがとう（ございます）
+Cần tránh Cảm ơn việc người nghe/khác đã làm cho mình; lịch sự hơn có てくださって
+Ví dụ 手伝ってくれてありがとう。 — Cảm ơn bạn đã giúp.
+Tra cứu L19-3; nhóm 09; Core Grammar; mức 3. Đối chiếu C-19
+A-L19-04  Vてよかったです 
+Chức năng Nêu sự hài lòng vì hành động/sự việc đã xảy ra
+Cách ghép Vて／Vなくて＋よかった
+Cần tránh Hài lòng về thực tế đã xảy ra; khác tiếc về điều trái thực tế ～ばよかった
+Ví dụ 傘を持ってきてよかったです。 — May là tôi đã mang ô theo.
+Tra cứu L19-4; nhóm 08; Core Grammar; mức 3. Đối chiếu C-42
+A-L19-05  ～はずです 
+Chức năng Đưa kỳ vọng có căn cứ hoặc suy luận dựa trên điều đã biết
+Cách ghép V/Aい thể ngắn＋はず; Nの／Aな＋なはず
+Cần tránh Cần căn cứ kỳ vọng; không đồng nghĩa với đoán tùy ý hoặc chắc tuyệt đối
+Ví dụ 田中さんは今、会社にいるはずです。 — Theo tôi biết thì giờ anh Tanaka hẳn đang ở công ty.
+Tra cứu L19-5; nhóm 08; Core Grammar; mức 3. Đối chiếu C-17
+Bài 20 Genki II
+A-L20-01  Cách nói tự hạ khi giới thiệu/trình bày 
+Chức năng Nói trang trọng về bản thân/nhóm mình trước người nghe
+Cách ghép Dạng tự hạ/trang trọng như 申す・参る・おる・ございます
+Cần tránh Phân biệt tự hạ với tôn kính; không dùng 申す cho người cần nâng
+Ví dụ 山田と申します。 — Tôi tên là Yamada.
+Tra cứu L20-1; nhóm 12; Foundation; mức 3. Đối chiếu C-29
+A-L20-02  Cách nói khiêm nhường về hành động 
+Chức năng Hạ hành động của mình để kính trọng người liên quan
+Cách ghép Động từ khiêm nhường riêng hoặc お／ご～する thích hợp
+Cần tránh Quan hệ với đối tượng được kính trọng phải phù hợp; không đổi mọi V thành おVする
+Ví dụ 先生に資料をお送りします。 — Tôi sẽ gửi tài liệu cho thầy/cô.
+Tra cứu L20-2; nhóm 12; Foundation; mức 3. Đối chiếu C-29
+A-L20-03  Vないで 
+Chức năng Làm việc sau trong khi không làm việc trước
+Cách ghép Vない＋で、V2
+Cần tránh Không làm V1 trong lúc làm V2; khác なくて chỉ lý do ở nhiều cấu trúc
+Ví dụ 朝ご飯を食べないで出かけました。 — Tôi ra ngoài mà chưa ăn sáng.
+Tra cứu L20-3; nhóm 11; Core Grammar; mức 3. Đối chiếu C-33
+A-L20-04  Câu hỏi nhúng: ～か・～かどうか 
+Chức năng Đưa nội dung một câu hỏi vào câu lớn hơn
+Cách ghép Câu có từ nghi vấn＋か; câu yes/no＋かどうか; N/Aな thường bỏだ
+Cần tránh Không dùng trợ từ hỏi cuối câu lịch sự ですか nhúng nguyên dạng trong mẫu cơ bản
+Ví dụ 店が何時に閉まるか知っていますか。 — Bạn biết cửa hàng đóng cửa lúc mấy giờ không?
+Ghi chú Giữ một mục giáo trình; tách tiểu cấu trúc câu hỏi có từ nghi vấn＋か và có/không＋かどうか khi học.
+Tiểu mục đã xác minh Mệnh đề hỏi＋か／かどうか. Questions within Larger Sentences là mục A20-4, không chuyển sang B chỉ vì tiêu đề không in công thức Nhật.
+Tra cứu L20-4; nhóm 10; Core Grammar; mức 3. Đối chiếu C-27
+A-L20-05  Tên＋という＋N 
+Chức năng Giới thiệu tên gọi của một đối tượng
+Cách ghép Tên＋という＋danh từ loại
+Cần tránh Dùng để giới thiệu tên gọi; không nhầm với tường thuật lời nói と言う
+Ví dụ さくらという店で会いましょう。 — Chúng ta gặp ở quán tên Sakura nhé.
+Tra cứu L20-5; nhóm 10; Core Grammar; mức 3. Đối chiếu C-23
+A-L20-06  V-stem＋やすい・にくい 
+Chức năng Nêu việc gì dễ hoặc khó thực hiện
+Cách ghép V-stem＋やすい／にくい; chia như tính từい
+Cần tránh Nói đặc tính dễ/khó của hành động; không phải đối lập đơn giản được/không được
+Ví dụ このペンは書きやすいです。 — Cây bút này dễ viết.
+Tra cứu L20-6; nhóm 11; Core Grammar; mức 3. Đối chiếu C-31
+Bài 21 Genki II
+A-L21-01  Thể bị động 
+Chức năng Chọn điểm nhìn từ bên chịu ảnh hưởng của hành động
+Cách ghép う-verbs: âm a＋れる; る-verbs: bỏる＋られる; する→される; 来る→来られる; nhóm 1 tận cùng う đổi thành わ: 買う→買われる
+Cần tránh Vai tham gia và trợ từ thay đổi; られる có thể là khả năng hoặc bị động tùy ngữ cảnh
+Ví dụ 私は先生にほめられました。 — Tôi được thầy/cô khen.
+Tra cứu L21-1; nhóm 12; Foundation; mức 3. Đối chiếu C-21, C-22, C-28
+A-L21-02  Vてある 
+Chức năng Nêu trạng thái kết quả do hành động có chủ ý để lại
+Cách ghép Đối tượngが＋tha động từてある
+Cần tránh Nêu kết quả có chủ ý; khác tự động từている chỉ trạng thái, và ておく là hành động chuẩn bị
+Ví dụ 窓が開けてあります。 — Cửa sổ đã được mở sẵn.
+Tra cứu L21-2; nhóm 03; Core Grammar; mức 3. Đối chiếu C-08, C-09, C-28
+A-L21-03  ～間に 
+Chức năng Nêu sự việc xảy ra trong khoảng thời gian khác
+Cách ghép Vている／V辞書＋間に; Nの間に; Aい＋間に; Aな語幹＋な間に
+Cần tránh に đặt sự việc trong khoảng; khác 間 nhấn suốt khoảng thời gian
+Ví dụ 子どもが寝ている間に、仕事をします。 — Tôi làm việc trong lúc con đang ngủ.
+Tra cứu L21-3; nhóm 03; Core Grammar; mức 3. Đối chiếu C-06
+A-L21-04  Aくする・Aにする 
+Chức năng Chủ động làm thay đổi một trạng thái
+Cách ghép Aい bỏい＋くする; Aな／N＋にする
+Cần tránh する tác động chủ động; なる mô tả thay đổi xảy ra
+Ví dụ 音を小さくしてください。 — Xin hãy vặn tiếng nhỏ lại.
+Tra cứu L21-4; nhóm 11; Core Grammar; mức 3. Đối chiếu C-20
+A-L21-05  NgườiにVてほしい 
+Chức năng Nói mong muốn người khác làm gì
+Cách ghép Ngườiに＋Vてほしい; không muốn: Vないでほしい
+Cần tránh Người được mong thực hiện hành động dùng に; tân ngữ của V giữ trợ từ riêng, thường là を. Người mong muốn và người làm là hai vai khác nhau.
+Ví dụ 友だちに写真を送ってほしいです。 — Tôi muốn bạn gửi ảnh cho mình.
+Tra cứu L21-5; nhóm 06; Core Grammar; mức 3. Đối chiếu C-10
+Bài 22 Genki II
+A-L22-01  Thể sai khiến 
+Chức năng Diễn đạt khiến hoặc cho phép người khác hành động
+Cách ghép う-verbs: âm a＋せる; る-verbs: bỏる＋させる; する→させる; 来る→来させる; nhóm 1 tận cùng う đổi thành わ: 買う→買わせる
+Cần tránh Có thể là bắt hoặc cho phép; trợ từ người bị khiến tùy cấu trúc và tránh hai を
+Ví dụ 母は子どもに野菜を食べさせました。 — Người mẹ cho/bắt con ăn rau.
+Tra cứu L22-1; nhóm 12; Foundation; mức 3. Đối chiếu C-21
+A-L22-02  Sai khiến＋てあげる・てくれる・てもらう 
+Chức năng Diễn đạt việc cho/được phép như một lợi ích
+Cách ghép Sai khiến dạngて＋あげる／くれる／もらう
+Cần tránh Tách người cho phép, người được phép và điểm nhìn lợi ích; không diễn giải mọi trường hợp là cưỡng ép
+Ví dụ 先生が私たちを早く帰らせてくれました。 — Thầy/cô đã cho chúng tôi về sớm.
+Tra cứu L22-2; nhóm 09; Core Grammar; mức 3. Đối chiếu C-19, C-21
+A-L22-03  V-stem＋なさい 
+Chức năng Đưa mệnh lệnh/hướng dẫn từ vị thế có thẩm quyền
+Cách ghép V-stem＋なさい
+Cần tránh Mệnh lệnh; không dùng như lời nhờ lịch sự với người trên
+Ví dụ 早く寝なさい。 — Đi ngủ sớm đi.
+Tra cứu L22-3; nhóm 07; Core Grammar; mức 3. Đối chiếu C-13
+A-L22-04  ～ば 
+Chức năng Nêu điều kiện dẫn tới một kết quả
+Cách ghép う-verbs: âm e＋ば; る-verbs: bỏる＋れば; Aい→ければ; phủ định→なければ; する→すれば; 来る→来れば（くれば）; いい→よければ
+Cần tránh Các ràng buộc với ý chí/lời nhờ phụ thuộc loại mệnh đề; không dùng quy tắc cấm tuyệt đối
+Ví dụ 時間があれば、手伝います。 — Nếu có thời gian, tôi sẽ giúp.
+Tra cứu L22-4; nhóm 05; Core Grammar; mức 3. Đối chiếu C-01, C-02
+A-L22-05  ～のに 
+Chức năng Nêu kết quả trái kỳ vọng khi sự việc trước là thực tế
+Cách ghép V/Aい thể ngắn＋のに; N/Aな＋なのに; な của N/Aな áp dụng ở phi quá khứ khẳng định; quá khứ và phủ định giữ thể ngắn trước のに.
+Cần tránh のに thường nêu sự thật trái kỳ vọng; ても nhấn kết quả vẫn giữ nguyên và dùng được cho cả giả định lẫn sự thật.
+Ví dụ 雨なのに、人がたくさんいます。 — Dù trời mưa, vẫn có nhiều người.
+Tra cứu L22-5; nhóm 05; Core Grammar; mức 3. Đối chiếu C-05
+A-L22-06  Nのように・Nのような 
+Chức năng Miêu tả tương tự theo cách thức hoặc bổ nghĩa danh từ
+Cách ghép Nのように＋V/A; Nのような＋N
+Cần tránh に bổ nghĩa cách thức/vị ngữ, な bổ nghĩa danh từ; không hoán đổi tùy ý
+Ví dụ 鳥のように空を飛びたいです。 — Tôi muốn bay trên trời như chim.
+Ghi chú Danh từ＋のように／のような; không mặc nhiên mở rộng sang mọi cấu trúc ように khác.
+Tra cứu L22-6; nhóm 10; Core Grammar; mức 3. Đối chiếu C-44
+Bài 23 Genki II
+A-L23-01  Thể sai khiến bị động 
+Chức năng Nêu việc bị khiến/phải làm từ phía người chịu tác động
+Cách ghép Nhóm 1: đuôi hàng a＋せられる, thường rút thành hàng a＋される, trừ động từ tận cùng す; 読む→読ませられる→読まされる. Nhóm 2: bỏる＋させられる; 食べる→食べさせられる. する→させられる; 来る→来させられる（こさせられる）.
+Cần tránh Không rút gọn máy móc động từ す; không phải mọi câu đều diễn đạt cưỡng ép rõ
+Ví dụ 子どものころ、毎日ピアノを練習させられました。 — Hồi nhỏ tôi bị bắt tập piano mỗi ngày.
+Tra cứu L23-1; nhóm 12; Foundation; mức 3. Đối chiếu C-21
+A-L23-02  ～ても・～でも 
+Chức năng Nêu kết quả vẫn giữ nguyên dù có điều kiện bất lợi
+Cách ghép Vて＋も; Aい→くても; N/Aな＋でも
+Cần tránh でも ở đây là biến thể kết hợp của nhượng bộ; phân biệt でも đứng đầu câu
+Ví dụ 雨が降っても、出かけます。 — Dù trời có mưa, tôi vẫn đi ra ngoài.
+Ghi chú でも là biến thể kết hợp với N/Aな; không đếm thêm thành mục A độc lập.
+Tra cứu L23-2; nhóm 05; Core Grammar; mức 3. Đối chiếu C-01, C-03, C-05
+A-L23-03  Vる／Vない＋ことにする 
+Chức năng Đưa ra quyết định làm hoặc không làm gì
+Cách ghép V辞書／Vない＋ことにする
+Cần tránh Quyết định của chủ thể khác việc được sắp xếp ～ことになる
+Ví dụ 毎日、日本語を勉強することにしました。 — Tôi đã quyết định học tiếng Nhật mỗi ngày.
+Tra cứu L23-3; nhóm 06; Core Grammar; mức 3. Đối chiếu C-11
+A-L23-04  Vる／Vない＋ことにしている 
+Chức năng Duy trì một quyết định thành nguyên tắc/thói quen
+Cách ghép V辞書／Vない＋ことにしている
+Cần tránh Thói quen có chủ trương/quy tắc; không bao hàm mọi thói quen tự phát
+Ví dụ 夜はコーヒーを飲まないことにしています。 — Tôi đặt lệ không uống cà phê buổi tối.
+Tra cứu L23-4; nhóm 06; Core Grammar; mức 3. Đối chiếu C-11
+A-L23-05  ～まで 
+Chức năng Nêu mốc kết thúc của trạng thái/hành động kéo dài
+Cách ghép Mốc thời gian/N＋まで; V辞書＋まで
+Cần tránh Hành động/trạng thái kéo dài tới mốc; hạn chót hoàn thành dùng までに
+Ví dụ 九時まで図書館で勉強します。 — Tôi học ở thư viện đến chín giờ.
+Ghi chú まで chỉ ranh giới kéo dài; までに là hạn hoàn thành, không phải cùng nghĩa.
+Tra cứu L23-5; nhóm 03; Core Grammar; mức 3. Đối chiếu C-41
+A-L23-06  V-stem＋方 
+Chức năng Danh từ hóa cách thực hiện một hành động
+Cách ghép V-stem＋方; danh từ đối tượng thường＋の
+Cần tránh 方 là danh từ; đổi quan hệ を sang の khi tạo cách dùng N; する→仕方（しかた）, 勉強する→勉強の仕方, không dùng 勉強し方.
+Ví dụ この漢字の読み方を教えてください。 — Xin hãy chỉ cách đọc chữ Hán này.
+Tra cứu L23-6; nhóm 11; Core Grammar; mức 3. Đối chiếu C-31
+5 Phạm vi B biểu đạt bổ sung
+Danh mục B phân biệt mẫu mới, cách dùng bổ sung của mẫu A và ghi chú ngữ dụng hoặc từ vựng. Chỉ những gì có nguồn xác nhận mới được gắn vị trí Genki. Nguồn chỉ xác nhận vị trí chưa đủ xác nhận mọi chi tiết của trang.
+Mức xác minh 22 hồ sơ đã đọc được nội dung; 4 hồ sơ mới xác nhận vị trí từ Grammar Index hoặc đính chính. Nhóm thứ hai giữ ghi chú giới hạn nguồn ngay trong hồ sơ.
+B-L01-E-01 あのう／あの
+Chức năng Mở lời khi hơi ngập ngừng hoặc ngại làm phiền.
+Cách ghép Đặt trước lời hỏi hoặc mở lời.
+Sắc thái Âm kéo dài hay ngắn đều gặp; sắc thái phụ thuộc giọng nói.
+Cần tránh Đây là dấu hiệu hội thoại, không phải đại từ chỉ định あの + N.
+Ví dụ あのう、受付はどこですか。 — Xin lỗi, quầy tiếp tân ở đâu ạ?
+Vị trí và trạng thái Genki I; bài 1; Expression Notes; trang sách 44; Đã xác minh nội dung
+Căn cứ xác minh Đã đọc ở Expression Notes của L1; đính chính cũng xác nhận vị trí trang sách 44.
+Nguồn xác minh mục bổ sung
+B-L01-E-02 そうですか
+Chức năng Phản hồi khi tiếp nhận thông tin.
+Cách ghép そうですか với ngữ điệu lên hoặc xuống.
+Sắc thái Ngữ điệu lên có thể hỏi lại; ngữ điệu xuống thường biểu thị đã hiểu.
+Cần tránh Không đồng nhất với ～そうです chỉ vẻ ngoài hoặc nghe kể.
+Ví dụ A：店は六時に閉まります。 B：そうですか。 — A: Cửa hàng đóng lúc sáu giờ. B: Ra vậy.
+Vị trí và trạng thái Genki I; bài 1; Expression Notes; đầu phần ở trang sách 44; chưa khóa trang riêng của mục; Đã xác minh nội dung
+Căn cứ xác minh Đã đọc trong mẫu dịch tiếng Nhật. Trang 44 là đầu phần ghi chú của bản tiếng Anh; chưa khóa riêng trang của mục này.
+Liên kết A A-L13-03, A-L17-01
+Nguồn xác minh mục bổ sung
+B-L01-E-03 Cách đọc số khi ghép đơn vị
+Chức năng Đọc giờ, tuổi và số lượng chính xác.
+Cách ghép Số + đơn vị; học cả cụm phát âm.
+Sắc thái Các biến thể phát âm là một phần của cụm, không suy từ chữ số đơn lẻ.
+Cần tránh Không áp một quy tắc âm duy nhất cho mọi trợ số từ.
+Ví dụ 会議は四時、休憩は十分（じゅっぷん）です。 — Cuộc họp lúc bốn giờ; giờ nghỉ dài mười phút.
+Vị trí và trạng thái Genki I; bài 1; Expression Notes; đầu phần ở trang sách 44; chưa khóa trang riêng của mục; Đã xác minh nội dung
+Căn cứ xác minh Mẫu chính thức giải thích cách đọc số và dẫn bảng số ở trang 380–381; đây không phải một mục ngữ pháp chính mới.
+Liên kết A A-L01-02, A-L05-06
+Nguồn xác minh mục bổ sung
+B-L01-E-04 先生 và 教師
+Chức năng Phân biệt tên nghề với cách gọi có kính trọng.
+Cách ghép Nêu nghề bằng 教師; dùng 先生 để gọi/nhắc người phù hợp.
+Sắc thái Khi tự giới thiệu nghề, 教師 thường là cách trung tính hơn.
+Cần tránh Đừng biến khác biệt xã hội này thành lệnh cấm tuyệt đối mọi câu 私は先生です.
+Ví dụ 私は高校の教師です。 — Tôi là giáo viên trung học.
+Vị trí và trạng thái Genki I; bài 1; Expression Notes; đầu phần ở trang sách 44; chưa khóa trang riêng của mục; Đã xác minh nội dung
+Căn cứ xác minh Đã đọc ở trang 9 của bản dịch tiếng Nhật. Phần tương ứng của sách tiếng Anh bắt đầu ở trang 44; chưa khóa trang riêng của mục.
+Liên kết A A-L01-01, A-L19-01, A-L20-01
+Nguồn xác minh mục bổ sung
+B-L01-E-05 名前＋さん／ちゃん／くん／先生
+Chức năng Gọi người khác theo mức thân mật và vai trò.
+Cách ghép Tên + cách gọi phù hợp quan hệ.
+Sắc thái さん là lựa chọn thông dụng; các cách khác cần quan hệ phù hợp.
+Cần tránh Không thêm さん vào tên chính mình khi tự giới thiệu.
+Ví dụ 田中さん、こちらへどうぞ。 — Anh/chị Tanaka, mời sang bên này.
+Vị trí và trạng thái Genki I; bài 1; Expression Notes; đầu phần ở trang sách 44; chưa khóa trang riêng của mục; Đã xác minh nội dung
+Căn cứ xác minh Đã đọc ở trang 9 của bản dịch tiếng Nhật; phần ghi chú tương ứng của sách tiếng Anh bắt đầu ở trang 44.
+Liên kết A A-L01-01, A-L19-01
+Nguồn xác minh mục bổ sung
+B-L01-E-06 Gọi người nghe bằng tên; lược chủ thể đã rõ
+Chức năng Hỏi trực tiếp mà không lặp あなた.
+Cách ghép Tên + さん/先生 + は …; hoặc bỏ chủ thể khi đủ rõ.
+Sắc thái Chọn cách xưng gọi theo quan hệ và ngữ cảnh.
+Cần tránh Không coi あなた là sai ngữ pháp trong mọi trường hợp.
+Ví dụ リーさんは会社員ですか。 — Anh/chị Lee là nhân viên công ty phải không?
+Vị trí và trạng thái Genki I; bài 1; Expression Notes; đầu phần ở trang sách 44; chưa khóa trang riêng của mục; Đã xác minh nội dung
+Căn cứ xác minh Đã đọc toàn bộ ghi chú L1; chưa khóa trang riêng của mục trong bản sách tiếng Anh.
+Liên kết A A-L01-01, A-L01-02, A-L03-08
+Nguồn xác minh mục bổ sung
+B-L02-E-01 Số＋trợ số từ: biến âm
+Chức năng Tránh đọc máy móc từng thành tố.
+Cách ghép Ghép số với đúng đơn vị rồi kiểm tra âm đọc.
+Sắc thái Một số đơn vị bắt đầu bằng s gây biến âm khi ghép số.
+Cần tránh Phải tra theo từng đơn vị; không hiểu rằng mọi từ bắt đầu bằng s đều đổi giống nhau.
+Ví dụ 三千円と八千円です。 — Là ba nghìn yên và tám nghìn yên.
+Vị trí và trạng thái Genki I; bài 2; Expression Notes; trang sách 65; Đã xác minh nội dung
+Căn cứ xác minh Đính chính xác nhận Expression Notes L2 ở trang 65 và sửa lời giải thích về biến âm với 3 và 8. Toàn bộ phần này chưa được kiểm kê.
+Liên kết A A-L05-06
+Nguồn xác minh mục bổ sung
+B-L02-U-01 ～てください trong lời nhắc lớp học
+Chức năng Yêu cầu người nghe làm một việc.
+Cách ghép Vて + ください.
+Sắc thái Cụm được giới thiệu trong Useful Expressions trước bài chia thể て.
+Cần tránh Không đếm lại thành một mẫu ngữ pháp mới ngoài L6-2.
+Ví dụ 二番を読んでください。 — Hãy đọc câu số hai.
+Vị trí và trạng thái Genki I; bài 2; Useful Expressions; Đã xác minh vị trí qua chỉ mục
+Căn cứ xác minh Đính chính sửa tham chiếu thành L2-U và L6-2. Trang 359 của quyển I và 349 của quyển II là trang Grammar Index, không phải trang nội dung L2-U.
+Liên kết A A-L06-02
+Nguồn xác minh mục bổ sung
+B-L08-E-01 Nする và Nをする
+Chức năng Nhận ra danh từ bên trong động từ ghép với する.
+Cách ghép Danh từ hành động + する; một số danh từ cũng dùng Nをする.
+Sắc thái Từ loại quyết định trợ từ và cấu trúc bao quanh.
+Cần tránh Không tự động chèn を vào mọi động từ する.
+Ví dụ 週末に庭の掃除をしました。 — Cuối tuần tôi đã dọn vườn.
+Vị trí và trạng thái Genki I; bài 8; Expression Notes; trang sách 197; Đã xác minh nội dung
+Liên kết A A-L03-01, A-L01-03
+Nguồn xác minh mục bổ sung
+B-L08-E-02 Nが好き／Vのが好き
+Chức năng Diễn đạt sở thích bằng danh từ hoặc hành động được danh từ hóa.
+Cách ghép Danh từ hành động + が好き; hoặc mệnh đề V + のが好き.
+Sắc thái Khi đổi cách xây câu, điều chỉnh cả trợ từ nằm trước danh từ/động từ.
+Cần tránh Không đặt の sau một danh từ hành động chỉ để bắt chước công thức Vの.
+Ví dụ 旅行が好きです。／旅行するのが好きです。 — Tôi thích du lịch.
+Vị trí và trạng thái Genki I; bài 8; Expression Notes; trang sách 197; Đã xác minh nội dung
+Liên kết A A-L05-04, A-L08-06
+Nguồn xác minh mục bổ sung
+B-L08-E-03 遅い／遅く・早い／早く
+Chức năng Phân biệt miêu tả sự vật với cách/thời điểm thực hiện hành động.
+Cách ghép い-adj bổ nghĩa N; bỏ い + く để bổ nghĩa V.
+Sắc thái Cùng gốc từ nhưng chức năng cú pháp khác nhau.
+Cần tránh Không dùng 遅い trực tiếp bổ nghĩa 寝る như một trạng từ.
+Ví dụ 今日は早く帰ります。 — Hôm nay tôi về sớm.
+Vị trí và trạng thái Genki I; bài 8; Expression Notes; trang sách 197; Đã xác minh nội dung
+Căn cứ xác minh Cùng họ quy tắc tạo trạng từ với L13-E; giữ hai vị trí nguồn nhưng không coi là hai mẫu không liên quan.
+Liên kết A A-L05-03
+Nguồn xác minh mục bổ sung
+B-L08-U-01 Nはありますか
+Chức năng Hỏi cửa hàng có một món hàng hay không.
+Cách ghép Mặt hàng + はありますか.
+Sắc thái は nêu món đang cần tìm.
+Cần tránh Đây là ứng dụng của ある và は, không phải mẫu tồn tại mới.
+Ví dụ 豆乳はありますか。 — Ở đây có sữa đậu nành không?
+Vị trí và trạng thái Genki I; bài 8; Useful Expressions; trang sách 209; Đã xác minh nội dung
+Liên kết A A-L03-08, A-L04-01
+Nguồn xác minh mục bổ sung
+B-L08-U-02 Nの中にXが入っていますか
+Chức năng Hỏi một sản phẩm có chứa thành phần nào đó.
+Cách ghép Vật chứa + の中に + thành phần + が入っている.
+Sắc thái 入っている diễn tả trạng thái có bên trong, không nhất thiết hành động đang cho vào.
+Cần tránh Dùng が với chủ thể của 入る; phân biệt với tha động từ 入れる.
+Ví dụ このスープの中に牛乳が入っていますか。 — Món súp này có sữa bò bên trong không?
+Vị trí và trạng thái Genki I; bài 8; Useful Expressions; trang sách 209; Đã xác minh nội dung
+Liên kết A A-L04-02, A-L07-02, A-L18-01, A-L18-02
+Nguồn xác minh mục bổ sung
+B-L08-U-03 これはNですか trong kiểm tra loại hàng
+Chức năng Xác nhận phân loại của sản phẩm.
+Cách ghép これは + loại hàng/nhãn phù hợp + ですか.
+Sắc thái Ngữ cảnh giao tiếp bổ sung cho câu danh từ rất cơ bản.
+Cần tránh Xác nhận tên gọi không tự nó chứng minh mọi thành phần của sản phẩm.
+Ví dụ これは豆乳ですか。 — Đây có phải sữa đậu nành không?
+Vị trí và trạng thái Genki I; bài 8; Useful Expressions; trang sách 209; Đã xác minh nội dung
+Căn cứ xác minh Nguồn dùng câu hỏi danh từ để kiểm tra thực phẩm halal; ví dụ trong tài liệu này được biên soạn riêng.
+Liên kết A A-L01-02, A-L02-01
+Nguồn xác minh mục bổ sung
+B-L08-U-04 Nアレルギーがあります
+Chức năng Thông báo dị ứng trong tình huống mua thực phẩm.
+Cách ghép Loại dị ứng + アレルギーがあります.
+Sắc thái Đây là cụm diễn đạt thực dụng với ある.
+Cần tránh Không suy rằng câu nói thay thế việc kiểm tra thành phần cụ thể.
+Ví dụ 卵アレルギーがあります。 — Tôi bị dị ứng trứng.
+Vị trí và trạng thái Genki I; bài 8; Useful Expressions; trang sách 209; Đã xác minh nội dung
+Liên kết A A-L04-01
+Nguồn xác minh mục bổ sung
+B-L08-U-05 Nをお願いします
+Chức năng Xin món đồ hoặc dịch vụ một cách lịch sự.
+Cách ghép N + をお願いします.
+Sắc thái Đặt trọng tâm vào thứ cần được cung cấp.
+Cần tránh Không gắn trực tiếp động từ chia ます trước をお願いします.
+Ví dụ 領収書をお願いします。 — Cho tôi xin hóa đơn.
+Vị trí và trạng thái Genki I; bài 8; Useful Expressions; trang sách 209; Đã xác minh nội dung
+Liên kết A A-L06-02, A-L16-02
+Nguồn xác minh mục bổ sung
+B-L08-C-01 Từ vựng văn hóa bữa ăn: ご飯・おかず・定食
+Chức năng Hiểu các nhãn thường gặp ở quán ăn.
+Cách ghép Danh từ trong ngữ cảnh bữa ăn.
+Sắc thái Đây là hỗ trợ từ vựng/văn hóa cho việc dùng câu.
+Cần tránh Sau khi đọc trang, không phát hiện một mẫu ngữ pháp sản sinh mới cần tách khỏi A.
+Ví dụ 食堂で定食を注文しました。 — Tôi đã gọi một suất ăn ở nhà ăn.
+Vị trí và trạng thái Genki I; bài 8; Culture Notes; trang sách 208; Đã xác minh nội dung
+Căn cứ xác minh Đã đọc trang Culture Notes. Giữ ở lớp hỗ trợ từ vựng và ngữ dụng, không tính thành cấu trúc ngữ pháp độc lập.
+Nguồn xác minh mục bổ sung
+B-L10-E-01 ～てくる
+Chức năng Minh họa thông dụng: đi làm một việc rồi quay về.
+Cách ghép Vて + くる.
+Sắc thái Phạm vi nghĩa cụ thể được giảng ở L10-E cần đối chiếu nguyên trang.
+Cần tránh Không tự gán mọi nghĩa phát triển theo thời gian của てくる vào Genki L10.
+Ví dụ 郵便局で荷物を出してきます。 — Tôi đi bưu điện gửi kiện hàng rồi về.
+Vị trí và trạng thái Genki I; bài 10; Expression Notes; Đã xác minh vị trí, nội dung còn mở
+Căn cứ xác minh Đính chính thêm てくる → L10-E ở Grammar Index quyển I trang 358. Nguồn xác minh vị trí; lời giải thích và ví dụ ở đây minh họa ngữ pháp, không đại diện cho việc đã đọc hết ghi chú L10.
+Liên kết A A-L06-01, A-L06-03, A-L07-05
+Nguồn xác minh mục bổ sung
+B-L11-E-01 ～だけ
+Chức năng Giới hạn phạm vi ở một đối tượng hoặc lượng.
+Cách ghép N hoặc số lượng + だけ.
+Sắc thái Đối chiếu だけ với しか＋phủ định và số lượng＋も.
+Cần tránh Không bắt buộc phủ định sau だけ như với しか.
+Ví dụ 今日は一時間だけ勉強します。 — Hôm nay tôi chỉ học một giờ.
+Vị trí và trạng thái Genki I; bài 11; Expression Notes; Đã xác minh vị trí, nội dung còn mở
+Căn cứ xác minh Đính chính thêm だけ → L11-E vào Grammar Index quyển I trang 358. Trang riêng và toàn bộ cách trình bày của ghi chú còn cần đối chiếu.
+Liên kết A A-L14-05
+Nguồn xác minh mục bổ sung
+B-L11-E-02 夢を見る
+Chức năng Nói về giấc mơ khi ngủ.
+Cách ghép 夢 + を見る.
+Sắc thái Học như kết hợp từ; không dịch động từ tiếng Việt từng chữ.
+Cần tránh Phân biệt nghĩa giấc mơ khi ngủ với việc mô tả ước mơ/mục tiêu.
+Ví dụ 昨夜、海の夢を見ました。 — Đêm qua tôi mơ thấy biển.
+Vị trí và trạng thái Genki I; bài 11; Expression Notes; trang sách 263; Đã xác minh nội dung
+Căn cứ xác minh Đính chính xác nhận mục 夢 trong Expression Notes L11, trang sách 263. Ví dụ tại đây được biên soạn riêng.
+Liên kết A A-L03-03
+Nguồn xác minh mục bổ sung
+B-L13-E-01 Nhạc cụ＋を弾く／吹く／たたく
+Chức năng Nói việc chơi nhạc cụ bằng động từ thích hợp.
+Cách ghép Chọn động từ theo cách chơi nhạc cụ.
+Sắc thái Một động từ tiếng Việt có thể tương ứng nhiều động từ Nhật.
+Cần tránh Không dùng 遊ぶ cho mọi trường hợp chơi nhạc cụ.
+Ví dụ 姉は毎朝フルートを吹きます。 — Chị tôi thổi sáo flute mỗi sáng.
+Vị trí và trạng thái Genki II; bài 13; Expression Notes; trang sách 32; Đã xác minh nội dung
+Liên kết A A-L03-03
+Nguồn xác minh mục bổ sung
+B-L13-E-02 楽器をやる／楽器ができる
+Chức năng Nói chung về việc chơi và khả năng chơi nhạc cụ.
+Cách ghép Nをやる cho hoạt động; Nができる cho khả năng.
+Sắc thái Câu hỏi về thói quen khác câu hỏi về khả năng.
+Cần tránh Không đồng nhất やる và できる chỉ vì cùng một danh từ nhạc cụ.
+Ví dụ 弟さんは何か楽器ができますか。 — Em trai bạn có chơi được nhạc cụ nào không?
+Vị trí và trạng thái Genki II; bài 13; Expression Notes; trang sách 32; Đã xác minh nội dung
+Liên kết A A-L13-01
+Nguồn xác minh mục bổ sung
+B-L13-E-03 い-adj → ～く；な-adj → ～に
+Chức năng Biến tính chất thành cách thức thực hiện hành động.
+Cách ghép Bỏ い + く + V; gốc な-adj + に + V.
+Sắc thái Liên kết với 遅い/遅く ở L8-E và dạng trước なる/する.
+Cần tránh Không dùng 静かな話す; trước động từ cần 静かに話す.
+Ví dụ 図書館では静かに話してください。 — Hãy nói nhỏ trong thư viện.
+Vị trí và trạng thái Genki II; bài 13; Expression Notes; trang sách 32; Đã xác minh nội dung
+Căn cứ xác minh Cùng họ quy tắc tạo trạng từ với B-L08-E-03; tại đây ghi rõ cả hai lớp tính từ.
+Liên kết A A-L05-03, A-L10-05, A-L21-04
+Nguồn xác minh mục bổ sung
+B-L14-E-01 ～んです (liên kết lại L12)
+Chức năng Gắn lời giải thích với điều đang được bàn đến.
+Cách ghép V/い-adj thể thường + んです; N/な-adj hiện tại khẳng định + なんです.
+Sắc thái Có một lần trình bày bổ sung trong L14-E, nhưng nội dung ấy chưa đọc được.
+Cần tránh Không ghi một sắc thái cụ thể của L14-E là đã xác minh chỉ từ chỉ mục.
+Ví dụ 今日は試験があるんです。 — Hôm nay tôi có bài thi mà.
+Vị trí và trạng thái Genki II; bài 14; Expression Notes; Đã xác minh vị trí, nội dung còn mở
+Căn cứ xác minh Đính chính thêm L14-E bên cạnh L12-1 cho んです ở Grammar Index quyển II trang 351. Chưa có trang nội dung riêng của ghi chú.
+Liên kết A A-L12-01
+Nguồn xác minh mục bổ sung
+B-L23-C-01 郷に入れば郷に従え
+Chức năng Hiểu cách nói tương đương nhập gia tùy tục.
+Cách ghép 入れば (điều kiện) + 従え (mệnh lệnh trong tục ngữ).
+Sắc thái Tục ngữ là một đơn vị văn hóa; nối lại kiến thức ～ば.
+Cần tránh Không thêm cả thể mệnh lệnh làm một mục chính mới của Genki chỉ vì gặp trong thành ngữ.
+Ví dụ 郷に入れば郷に従え。 — Nhập gia tùy tục.
+Vị trí và trạng thái Genki II; bài 23; Culture Notes; trang sách 272; Đã xác minh nội dung
+Căn cứ xác minh Đính chính xác nhận Culture Notes L23 trang 272 và cách đọc 入れば là いれば. Đây là thành ngữ truyền thống.
+Liên kết A A-L22-04
+Nguồn xác minh mục bổ sung
+B-L23-C-02 猿も木から落ちる
+Chức năng Nhấn mạnh ngay người giỏi cũng có lúc sai.
+Cách ghép Nも + V trong tục ngữ.
+Sắc thái も ở đây gợi sắc thái ngay cả, mở rộng cách hiểu chỉ là cũng.
+Cần tránh Không dịch máy móc thành một báo cáo động vật học.
+Ví dụ 猿も木から落ちる。 — Khỉ cũng có khi ngã cây; người giỏi cũng có lúc sai.
+Vị trí và trạng thái Genki II; bài 23; Culture Notes; trang sách 272; Đã xác minh nội dung
+Căn cứ xác minh Đính chính xác nhận Culture Notes L23 trang 272 và cách viết 猿.
+Liên kết A A-L02-05, A-L04-05
+Nguồn xác minh mục bổ sung
+6 Phạm vi C đối chiếu
+Đọc mỗi nhóm theo câu hỏi lựa chọn: mình muốn nói điều gì, dùng loại vị ngữ nào, vế sau có phải lời yêu cầu hoặc ý định không, và ai thực hiện hành động. Các trường hợp có thể thay thường vẫn đổi sắc thái; không học bảng này như danh sách từ đồng nghĩa.
+C-01 Cùng một từ, ba chức năng: nối ý, điều kiện, nhượng bộ
+Các mẫu ～て／～くて／～で; ～たら／～ば; ～ても／～でも
+Cách hình thành 忙しい → 忙しくて／忙しかったら／忙しければ／忙しくても; 静かだ → 静かで／静かだったら／静かなら／静かでも.
+Khác biệt cốt lõi Chọn quan hệ nghĩa trước, chia từ sau. Nối ý hoặc nêu nguyên nhân khác với đặt điều kiện; nhượng bộ khẳng định kết quả vẫn giữ dù gặp điều kiện cản trở.
+Điều kiện lựa chọn 
+* Muốn nói “vì bận nên…”: chọn quan hệ nguyên nhân.
+* Muốn nói “nếu rảnh…”: đặt điều kiện chưa xác lập.
+* Muốn nói “dù bận vẫn…”: chọn nhượng bộ, giữ kết quả bất chấp A.
+Giới hạn thay thế Không đổi đuôi chỉ vì chúng có âm gần nhau. くて là một dạng nối; không phải mọi くて đều có nghĩa “vì”.
+Ví dụ 忙しくて、旅行できません。 — Vì bận nên tôi không thể đi du lịch.
+Ví dụ 暇だったら、旅行します。 — Nếu rảnh, tôi sẽ đi du lịch.
+Ví dụ 忙しくても、旅行します。 — Dù bận, tôi vẫn đi du lịch.
+Lỗi và cách sửa 高くても買えません đúng về hình thức nhưng không diễn đạt “vì đắt nên không mua được”; với nghĩa đó dùng 高くて買えません.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L06-01, A-L06-03, A-L07-04, A-L17-03, A-L22-04, A-L23-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-02 Bốn điều kiện: たら・ば・と・なら
+Các mẫu ～たら; ～ば; ～と; ～なら
+Cách hình thành た形＋ら; nhóm 1: đổi âm cuối u→e＋ば（書く→書けば）, nhóm 2: bỏる＋れば（食べる→食べれば）, する→すれば, 来る→来れば; い-adj bỏい＋ければ; thể thường phi quá khứ＋と; thể thường＋なら, bỏだ của N/な-adj.
+Khác biệt cốt lõi たら: điều kiện hoặc mốc A hoàn tất rồi B. と: hệ quả đều đặn/tự nhiên. ば: nêu điều kiện để B thành lập. なら: nhận một giả định/thông tin làm tiền đề để đưa ý kiến.
+Điều kiện lựa chọn 
+* “Sau khi đến nơi hãy gọi”: たら thuận tiện.
+* Hướng dẫn máy, quy luật, thói quen: thường dùng と.
+* Lời khuyên dựa trên kế hoạch vừa nêu, kể cả việc cần làm trước kế hoạch: なら.
+* ば với trạng thái, khả năng hoặc phủ định có thể đi với mong muốn/đề nghị; tránh quy tắc “ば cấm mọi mệnh lệnh”.
+Giới hạn thay thế と trong điều kiện dự báo thông thường không nối trực tiếp với ý chí/yêu cầu mới. ば có giới hạn khi A và B là hành động chủ ý cùng chủ thể; たら thường dễ dùng hơn. Bốn mẫu không chỉ khác mức lịch sự.
+Ví dụ 駅に着いたら、連絡してください。 — Đến ga rồi hãy liên lạc.
+Ví dụ このキーを押すと、画面が変わります。 — Bấm phím này thì màn hình thay đổi.
+Ví dụ 時間があれば、少し休みましょう。 — Nếu có thời gian, nghỉ một chút nhé.
+Ví dụ 京都へ行くなら、先にホテルを予約してください。 — Nếu định đi Kyoto, hãy đặt khách sạn trước.
+Lỗi và cách sửa Không sửa 時間があれば、休みましょう thành “sai” chỉ vì vế sau là đề nghị; ある biểu thị trạng thái.
+Mức 3 theo thang biên soạn.
+Liên kết A A-L13-05, A-L17-03, A-L18-04, A-L22-04
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-03 ても・でも: cùng phép nối nhượng bộ, nhiều dạng bề mặt
+Các mẫu Vても; Vでも; い-adjくても; な-adj／Nでも
+Cách hình thành Lấy thể て rồi thêm も: 食べて→食べても; 読んで→読んでも; 高くて→高くても; 元気で→元気でも.
+Khác biệt cốt lõi ても và でも không phải hai nghĩa nhượng bộ riêng. Dạng bề mặt phụ thuộc cách chia. Động từ cũng có でも: 読んでも、泳いでも.
+Điều kiện lựa chọn 
+* Xác định từ loại và thể て.
+* Thêm も sau て/で; phủ định: Vなくても、安くなくても、Nじゃなくても.
+* Phân biệt Nでも nhượng bộ với Nでも nêu ví dụ trong lời mời.
+Giới hạn thay thế コーヒーでも飲みませんか gợi ý “cà phê hay gì đó”; không cần nghĩa “dù là cà phê”. でも đầu câu có thể là liên từ “nhưng”.
+Ví dụ 説明を読んでも、わかりません。 — Dù đọc giải thích, tôi vẫn không hiểu.
+Ví dụ 説明が短くても、よくわかります。 — Dù giải thích ngắn, tôi vẫn hiểu rõ.
+Ví dụ お茶でも飲みませんか。 — Uống trà hay gì đó nhé?
+Lỗi và cách sửa ×読んても → ○読んでも. ×静かくても → ○静かでも.
+Phạm vi Đối chiếu ngoài các mục A được liên kết: Nでも gợi ví dụ; でも đầu câu. Chỉ gán vào B khi đã xác nhận nguồn bổ sung và vị trí.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L06-01, A-L07-04, A-L23-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-04 から・ので・し・んです: lý do và lời giải thích
+Các mẫu ～から; ～ので; ～し; ～んです
+Cách hình thành から／し sau thể thường; N/な-adj giữ だ. ので／んです: N/な-adj＋な. V/い-adj dùng thể thường.
+Khác biệt cốt lõi から/ので nối lý do với kết quả. し gom một hoặc nhiều cơ sở, thường gợi còn lý do khác. んです đặt câu vào bối cảnh giải thích hoặc yêu cầu giải thích.
+Điều kiện lựa chọn 
+* Nói trực tiếp lý do: から; trình bày hoàn cảnh cho đề nghị/xin phép: ので thường mềm hơn.
+* Liệt kê điểm làm cơ sở đánh giá: し.
+* Giải thích tình huống người nghe đang thắc mắc: んです.
+Giới hạn thay thế Không gọi ので “khách quan tuyệt đối” và から “chủ quan tuyệt đối”. んです không phải liên từ thay máy móc vào chỗ から; cả hai còn có thể kết hợp như ～んですから.
+Ví dụ 明日は試験なので、今夜は出かけません。 — Vì mai thi nên tối nay tôi không đi chơi.
+Ví dụ この店は近いし、安いし、よく来ます。 — Quán này gần, lại rẻ, nên tôi thường đến.
+Ví dụ 今夜は出かけません。明日、試験があるんです。 — Tối nay tôi không đi chơi. Mai tôi có bài thi.
+Lỗi và cách sửa ×学生だんです → ○学生なんです. Không thêm んです vào mọi câu giới thiệu trung tính.
+Phạm vi B-L14-E-01 là điểm liên kết bổ sung đã xác nhận trong chỉ mục; toàn bộ ghi chú L14 còn cần đối chiếu.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L06-06, A-L09-07, A-L12-01, A-L12-04, A-L13-02
+Liên kết B B-L14-E-01
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-05 ても・のに・けど: bất chấp, trái mong đợi, đối lập
+Các mẫu ～ても; ～のに; ～けど／が
+Cách hình thành Thể て + も. のに sau thể thường, N/な-adj＋な. けど／が có thể sau thể thường hoặc lịch sự.
+Khác biệt cốt lõi ても: B không đổi dù A. のに: A đã được chấp nhận mà kết quả trái điều dự đoán, thường có ngạc nhiên/tiếc/bất mãn. けど: nối đối lập hoặc mở lời nhẹ hơn.
+Điều kiện lựa chọn 
+* Giả sử “dù mai mưa vẫn đi”: ても.
+* “Đã học kỹ mà vẫn quên”: のに.
+* Đối lập trung tính hoặc mở lời trước yêu cầu: けど／が.
+Giới hạn thay thế Không giản lược thành “ても luôn giả định, のに luôn quá khứ”: ても có thể nói sự thật, のに có thể nói trạng thái hiện tại. Với lời mời/yêu cầu mới, けど thường dễ dùng hơn のに.
+Ví dụ 何度聞いても、覚えられません。 — Dù nghe bao nhiêu lần tôi vẫn không nhớ được.
+Ví dụ 何度も聞いたのに、忘れてしまいました。 — Đã nghe nhiều lần vậy mà tôi lại quên mất.
+Ví dụ 難しいですけど、説明していただけませんか。 — Nội dung khó, anh/chị giải thích giúp tôi được không?
+Lỗi và cách sửa ×日曜日だのに → ○日曜日なのに. Không loại bỏ mọi câu のに＋yêu cầu: có ngoại lệ như ngăn hành vi đang xảy ra.
+Phạm vi Đối chiếu ngoài các mục A được liên kết: けど／が nối đối lập. Chỉ gán vào B khi đã xác nhận nguồn bổ sung và vị trí.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L22-05, A-L23-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-06 前に・てから・とき・間に: vị trí của sự kiện trên trục thời gian
+Các mẫu ～前に; ～てから; ～とき; ～間に
+Cách hình thành V辞書形＋前に／Nの前に; Vて＋から; V thường＋とき／Nのとき／な-adjなとき; Vている間に／Nの間に.
+Khác biệt cốt lõi 前に đặt B trước A; てから đặt B sau A. とき đặt một mốc/tình huống. 間に đặt một sự kiện hoặc thay đổi bên trong một khoảng thời gian.
+Điều kiện lựa chọn 
+* Đọc 行くとき và 行ったとき theo quan hệ trước/sau khi đi, không chỉ theo thì của câu chính.
+* 間に nhấn một việc xảy ra trong khoảng A; 間 thường nhấn kéo dài suốt khoảng A.
+* てから nhấn trình tự; không tự mang nghĩa nguyên nhân.
+Giới hạn thay thế “Aとき” không tự nói rõ toàn bộ A diễn ra trước hay sau B; thể của A và nội dung động từ quyết định cách hiểu.
+Ví dụ 店に入る前に、電話しました。 — Tôi gọi điện trước khi vào cửa hàng.
+Ví dụ 店に入ってから、電話しました。 — Tôi vào cửa hàng rồi mới gọi điện.
+Ví dụ 留学している間に、富士山に登りました。 — Trong thời gian du học, tôi đã leo núi Phú Sĩ.
+Lỗi và cách sửa ×食べた前に → ○食べる前に; trước một việc đã xảy ra vẫn dùng辞書形＋前に.
+Phạm vi 間 không có に dùng để đối chiếu; xác minh vị trí A/B trước khi cộng vào inventory.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L16-04, A-L17-06, A-L21-03
+Nguồn ngữ pháp đối chiếu
+C-07 ている: đang làm, trạng thái kết quả, thói quen
+Các mẫu ～ている（進行）; ～ている（結果）; ～ている（習慣）
+Cách hình thành Vて＋いる／います; quá khứ ていた, phủ định ていない. Cách hiểu phụ thuộc loại động từ và ngữ cảnh.
+Khác biệt cốt lõi 読んでいる thường là hành động đang diễn ra; 結婚している là trạng thái sau kết hôn; 毎朝走っている có thể là thói quen.
+Điều kiện lựa chọn 
+* Hỏi động từ diễn tả quá trình hay thay đổi tới một trạng thái.
+* Dùng trạng từ 今／毎日／もう để kiểm tra cách hiểu phù hợp.
+* 知っている → phủ định thông thường 知らない; không áp dụng máy móc 知っていない.
+Giới hạn thay thế Không dịch mọi ている thành “đang”. Tự động từ và tha động từ đều có thể dùng ている.
+Ví dụ 姉は今、眼鏡をかけています。 — Chị tôi hiện đang đeo kính; kính ở trên mặt.
+Ví dụ 姉は今、手紙を書いています。 — Chị tôi đang viết thư.
+Ví dụ 姉は毎朝、公園を走っています。 — Chị tôi chạy ở công viên mỗi sáng.
+Lỗi và cách sửa 結婚しています không phải “đang tiến hành đám cưới”; dùng 結婚式をしています nếu muốn diễn đạt lễ cưới đang diễn ra.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L07-01, A-L07-02, A-L18-02
+Liên kết B B-L08-U-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-08 ている・てある・ておく: trạng thái và sự chuẩn bị
+Các mẫu 自動詞＋ている; 他動詞＋てある; ～ておく
+Cách hình thành 窓が開いている; 窓が開けてある; 窓を開けておく.
+Khác biệt cốt lõi ている quan sát trạng thái; てある trình bày kết quả còn lại của một tác động có chủ đích; ておく nói việc làm trước/giữ nguyên để phục vụ việc sau.
+Điều kiện lựa chọn 
+* Chỉ thấy cửa đang mở: 開いている.
+* Thấy cửa đã được ai đó mở sẵn: 開けてある.
+* Quyết định mở trước để thông gió: 開けておく.
+Giới hạn thay thế Không coi てある là mọi dạng “đã làm”. Mẫu kết quả thường dùng tha động từ, nhưng てある cũng có cách dùng hoàn tất chuẩn bị với を: 予約をしてある.
+Ví dụ 窓が開いています。 — Cửa sổ đang mở.
+Ví dụ 換気のために、窓が開けてあります。 — Cửa sổ đã được mở sẵn để thông gió.
+Ví dụ 客が来る前に、窓を開けておきます。 — Tôi sẽ mở cửa sổ trước khi khách tới.
+Lỗi và cách sửa ×窓が開いてあります → ○窓が開けてあります hoặc 窓が開いています, tùy ý nghĩa.
+Mức 3 theo thang biên soạn.
+Liên kết A A-L18-01, A-L18-02, A-L21-02, A-L15-03
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-09 てしまう・てある・ておく: hoàn tất không đồng nghĩa với chuẩn bị
+Các mẫu ～てしまう; ～てある; ～ておく
+Cách hình thành Vて＋しまう／ある／おく; dạng nói ちゃう／じゃう chỉ ghi như biến thể khi có nguồn B.
+Khác biệt cốt lõi てしまう có thể nhấn làm xong hết hoặc sự việc không mong muốn. てある chú ý kết quả đã sẵn. ておく chú ý mục đích chuẩn bị hoặc để nguyên.
+Điều kiện lựa chọn 
+* Xong toàn bộ: 読んでしまう.
+* Chuẩn bị trước: 読んでおく.
+* Tình trạng đã chuẩn bị: 読んである.
+Giới hạn thay thế Không dịch てしまう luôn là “lỡ”; ý tiếc hay hoàn tất do ngữ cảnh. Không thay ておく bằng てある khi đang quyết định hành động tương lai.
+Ví dụ 今日中に、この本を読んでしまいます。 — Tôi sẽ đọc xong hẳn cuốn này trong hôm nay.
+Ví dụ 授業の前に、この章を読んでおきます。 — Tôi sẽ đọc trước chương này để chuẩn bị cho buổi học.
+Ví dụ 大事なメモを捨ててしまいました。 — Tôi lỡ vứt mất ghi chú quan trọng.
+Lỗi và cách sửa 宿題をしてしまいました có thể chỉ là “làm xong bài tập”, không buộc phải hiểu “lỡ làm bài tập”.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L18-03, A-L21-02, A-L15-03
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-10 たい・ほしい・てほしい: muốn làm, muốn có, muốn ai làm
+Các mẫu Vたい; Nがほしい; 人にVてほしい
+Cách hình thành Vます bỏ ます＋たい; Nがほしい; người thực hiện＋に＋Vてほしい. たい／ほしい chia như tính từ い.
+Khác biệt cốt lõi たい giữ người mong muốn làm chủ thể hành động; ほしい nhắm tới một vật; てほしい nhắm tới hành động của người khác.
+Điều kiện lựa chọn 
+* Tôi muốn uống: 飲みたい.
+* Tôi muốn một thứ: Nがほしい.
+* Tôi muốn người khác giải thích: 人に説明してほしい.
+Giới hạn thay thế Với mong muốn riêng tư của người thứ ba, thường cần báo cáo, suy đoán hoặc たがっている thay vì khẳng định trực tiếp. てほしい nói thẳng với người nghe có thể tạo áp lực.
+Ví dụ 新しい辞書がほしいです。 — Tôi muốn có từ điển mới.
+Ví dụ 新しい辞書を買いたいです。 — Tôi muốn mua từ điển mới.
+Ví dụ 先生に、この文を説明してほしいです。 — Tôi muốn thầy/cô giải thích câu này.
+Lỗi và cách sửa ×辞書をほしいです → thông thường ○辞書がほしいです. Phân biệt 私が行きたい với 友達に行ってほしい.
+Phạm vi Đối chiếu ngoài các mục A được liên kết: たがっている. Chỉ gán vào B khi đã xác nhận nguồn bổ sung và vị trí.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L11-01, A-L14-01, A-L21-05
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-11 つもり・ようと思う・ことにする: ý định và quyết định
+Các mẫu ～つもり; 意向形＋と思う; ～ことにする; ～ことにしている
+Cách hình thành V辞書形／ない形＋つもり; volitional＋と思う／思っている; V辞書形／ない形＋ことにする.
+Khác biệt cốt lõi つもり trình bày ý định; ようと思っている cho biết ý định đang được duy trì; ことにする nêu lựa chọn/quyết định; ことにしている thường nêu quy tắc tự đặt.
+Điều kiện lựa chọn 
+* Nói dự định: つもり.
+* Nói mình đang tính làm: ようと思っている.
+* Thông báo vừa quyết: ことにした.
+* Quy tắc duy trì: ことにしている; đây là mục chính A-L23-04.
+Giới hạn thay thế Không xếp thành thang chắc chắn tuyệt đối. つもり không đảm bảo sự việc xảy ra. ことになる là đối chiếu mở rộng về quyết định/kết quả được thiết lập, không được cộng vào A.
+Ví dụ 来年、日本へ行くつもりです。 — Tôi dự định sang Nhật năm sau.
+Ví dụ 来年、日本へ行こうと思っています。 — Tôi đang có ý định sang Nhật năm sau.
+Ví dụ 来年、日本へ行くことにしました。 — Tôi đã quyết định sang Nhật năm sau.
+Lỗi và cách sửa ×行こうつもりです → ○行くつもりです; ×行くと思っています không tự mang nghĩa ý định tương đương 行こうと思っています.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L10-04, A-L15-01, A-L15-02, A-L23-03, A-L23-04
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-12 Bốn cực nghĩa: phải, được, không cần, bị cấm
+Các mẫu ～なければいけない; ～てもいい; ～なくてもいい; ～てはいけない
+Cách hình thành Vない bỏ い＋ければいけない; Vて＋もいい; Vない bỏ い＋くてもいい; Vて＋はいけない.
+Khác biệt cốt lõi なければいけない = phải làm; てもいい = được làm; なくてもいい = không bắt buộc; てはいけない = bị cấm.
+Điều kiện lựa chọn 
+* Đọc cả cụm phủ định; không suy ra nghĩa chỉ từ một chữ ない.
+* Không cần làm vẫn có thể làm; bị cấm là không được làm.
+* Phải làm khác lời khuyên たほうがいい.
+Giới hạn thay thế Các biến thể なきゃ／なくちゃ／ないと không tự đồng nhất về mức lịch sự. Phải giữ sắc thái và bối cảnh khi đổi sang dạng nói.
+Ví dụ 明日は来なければいけません。 — Ngày mai bắt buộc phải tới.
+Ví dụ 明日は来なくてもいいです。 — Ngày mai không cần tới.
+Ví dụ ここに入ってはいけません。 — Không được vào đây.
+Ví dụ ここに入ってもいいです。 — Có thể vào đây.
+Lỗi và cách sửa Không dịch 来なくてもいい thành “không được tới”; đó là 来てはいけない.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L06-04, A-L06-05, A-L12-05, A-L17-04, A-L12-03
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-13 ください・ないでください・なさい・いただけませんか
+Các mẫu ～てください; ～ないでください; ～なさい; ～ていただけませんか; お＋V-stem＋ください
+Cách hình thành Vて＋ください; Vないで＋ください; Vます bỏ ます＋なさい; Vて＋いただけませんか. Yêu cầu tôn kính: お＋Vます-stem＋ください, như お入りください.
+Khác biệt cốt lõi ください đưa yêu cầu/chỉ dẫn; ないでください yêu cầu đừng làm; なさい là mệnh lệnh có vai trên; いただけませんか xin nhận sự giúp đỡ một cách kính trọng.
+Điều kiện lựa chọn 
+* Xác định ai phải làm hành động.
+* Chỉ dẫn lớp học/biểu mẫu có thể dùng てください.
+* Xin người trên giúp mình: ていただけませんか thường phù hợp hơn なさい.
+Giới hạn thay thế なさい không phải phiên bản lịch sự hơn của てください. Việc có ください không làm mọi yêu cầu tự động phù hợp trong mọi quan hệ.
+Ví dụ ここに名前を書いてください。 — Vui lòng viết tên ở đây.
+Ví dụ ここに名前を書かないでください。 — Vui lòng đừng viết tên ở đây.
+Ví dụ もう一度説明していただけませんか。 — Thầy/cô giải thích lại giúp tôi được không?
+Ví dụ どうぞお入りください。 — Xin mời vào. [cách nói tôn kính]
+Lỗi và cách sửa ×書くなさい → ○書きなさい. Không nhầm なさい chỉ dẫn với câu hỏi xin nhờ ていただけませんか.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L06-02, A-L08-05, A-L16-02, A-L19-02, A-L22-03
+Liên kết B B-L02-U-01
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-14 ませんか・ましょう・ましょうか: lời mời và lời đề nghị giúp
+Các mẫu ～ませんか; ～ましょう; ～ましょうか
+Cách hình thành Vます bỏ ます＋ませんか／ましょう／ましょうか.
+Khác biệt cốt lõi ませんか mở lời rủ và hỏi sự đồng ý; ましょう chốt hoặc đề xuất cùng làm; ましょうか có thể đề nghị người nói làm giúp.
+Điều kiện lựa chọn 
+* Cùng đi ăn: 食べませんか／食べましょう.
+* Tôi cầm giúp nhé: 持ちましょうか.
+* Ngữ cảnh quyết định ましょうか là “cùng làm nhé?” hay “để tôi làm nhé?”.
+Giới hạn thay thế ませんか không luôn là câu hỏi phủ định thông thường. ましょう không phải yêu cầu người nghe tự làm một mình.
+Ví dụ 一緒に昼ご飯を食べませんか。 — Cùng ăn trưa không?
+Ví dụ では、十二時に食べましょう。 — Vậy ta ăn lúc mười hai giờ nhé.
+Ví dụ その荷物を持ちましょうか。 — Để tôi xách hành lý đó giúp nhé?
+Lỗi và cách sửa Muốn “anh hãy mở cửa” không dùng 開けましょう; dùng 開けてください với bối cảnh phù hợp.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L03-05, A-L05-05, A-L06-07
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-15 そうだ・と言っていた・って: thông tin nghe lại
+Các mẫu 伝聞そうです; ～と言っていました; ～って
+Cách hình thành 伝聞: mệnh đề thể thường＋そうです; trích dẫn: mệnh đề thể thường＋と＋言う; って là dạng khẩu ngữ có nhiều chức năng.
+Khác biệt cốt lõi そうです truyền đạt tin từ nguồn; と言っていました gắn phát ngôn với người đã nói; って có thể rút gọn lời dẫn hoặc tin nghe lại tùy câu.
+Điều kiện lựa chọn 
+* Cần nêu rõ ai nói: 人が～と言っていました.
+* Báo tin nghe được: ～そうです.
+* Dùng って trong lời nói thân mật, giữ rõ nguồn và ngữ cảnh.
+Giới hạn thay thế Không phải mọi って đều là truyền đạt: Nって còn có thể nêu đề tài hoặc tên gọi. Đổi từ trích dẫn trực tiếp sang gián tiếp có thể cần sửa tôi/mai/ở đây theo góc nhìn.
+Ví dụ ミンさんは、明日来ると言っていました。 — Minh đã nói rằng ngày mai sẽ tới.
+Ví dụ ミンさんは明日来るそうです。 — Nghe nói Minh sẽ tới ngày mai.
+Ví dụ ミンさん、明日来るって。 — Minh nói mai sẽ tới đấy.
+Lỗi và cách sửa ×学生そうです với nghĩa “nghe nói là sinh viên” → ○学生だそうです.
+Phạm vi Đối chiếu ngoài các mục A được liên kết: Nって nêu đề tài/tên. Chỉ gán vào B khi đã xác nhận nguồn bổ sung và vị trí.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L08-04, A-L09-04, A-L17-01, A-L17-02
+Nguồn ngữ pháp đối chiếu
+C-16 Hai そうです: vẻ ngoài và truyền văn
+Các mẫu 様態そうです; 伝聞そうです
+Cách hình thành Vます-stem／い-adj bỏ い／な-adj＋そう; truyền văn dùng mệnh đề thể thường＋そう. いい→よさそう; ない→なさそう trong tính từ.
+Khác biệt cốt lõi 降りそう: nhìn dấu hiệu mà dự đoán sắp mưa. 降るそう: nghe nguồn khác nói trời sẽ mưa. おいしそう: trông ngon. おいしいそう: nghe nói ngon.
+Điều kiện lựa chọn 
+* Tìm nguồn nhận biết: dấu hiệu trực tiếp hay lời/tin được truyền lại?
+* Kiểm tra phần ngay trước そう: gốc từ hay cả mệnh đề.
+* Danh từ không ghép trực tiếp để tạo 様態そう theo cách 学生そう.
+* そうですか “ra vậy/thế à” ở B-L01-E-02 là lời đáp tiếp nhận thông tin, không thuộc hai mẫu そうです này.
+Giới hạn thay thế Vないそうです là tin “không làm”; vẻ không có dấu hiệu làm cần dạng phù hợp như 降りそうにない. Không lấy cùng một công thức phủ định cho cả hai そう.
+Ví dụ 空が暗いです。雨が降りそうです。 — Trời tối sầm. Có vẻ sắp mưa.
+Ví dụ 天気予報によると、明日は雨が降るそうです。 — Theo dự báo, nghe nói mai trời sẽ mưa.
+Ví dụ このスープはおいしそうです。 — Món súp này trông ngon.
+Lỗi và cách sửa ×おいしいそうです khi đang chỉ nhìn món ăn → ○おいしそうです; おいしいそうです lại đúng nếu đang truyền lời đánh giá.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L13-03, A-L17-01
+Liên kết B B-L01-E-02
+Nguồn ngữ pháp đối chiếu
+C-17 と思う・みたい・はず・かもしれない・でしょう: loại nhận định
+Các mẫu ～と思う; ～みたい; ～はず; ～かもしれない; ～でしょう
+Cách hình thành みたい: thể thường, bỏ だ của N/な-adj; はず: Nの／な-adjな／V hoặcい-adj thường; かもしれない／でしょう: bỏ だ phi quá khứ. と思う: mệnh đề thể thường＋と, giữ だ của N/な-adj khẳng định phi quá khứ.
+Khác biệt cốt lõi みたい nêu nhận định theo dấu hiệu hoặc sự giống nhau; はず nêu điều hợp lý theo cơ sở đã biết; かもしれない mở một khả năng; でしょう nêu phỏng đoán hoặc xác nhận tùy ngữ điệu. と思う cho biết đây là suy nghĩ/nhận định của người nói, không tự quy định nguồn chứng cứ hay một độ chắc chắn cố định.
+Điều kiện lựa chọn 
+* Có lịch trình/căn cứ để kỳ vọng: はず.
+* Chỉ nêu một khả năng: かもしれない.
+* Suy từ dấu hiệu quanh mình: みたい.
+* Không gán phần trăm cố định cho các mẫu.
+* Thì trước と nói về nội dung nhận định; thì của 思う nói khi nào có nhận định: 休みだったと思います là hiện giờ nghĩ về việc đã qua.
+Giới hạn thay thế はず không bảo đảm sự thật; có thể phát hiện kỳ vọng sai. でしょうか là cách hỏi/phân vân, không chỉ “でしょう＋câu hỏi” để tăng độ chắc chắn. Nのように／Nのような ở A-L22-06 biểu thị so sánh tương tự, không tự chứng minh toàn bộ ～ようだ chỉ suy đoán là một mục main.
+Ví dụ 電気が消えています。もう帰ったみたいです。 — Đèn tắt rồi. Có vẻ họ đã về.
+Ví dụ 今日は休みなので、店は閉まっているはずです。 — Hôm nay là ngày nghỉ nên cửa hàng hẳn đang đóng.
+Ví dụ 店はもう閉まっているかもしれません。 — Cửa hàng có thể đã đóng rồi.
+Ví dụ 昨日は休みだったと思います。 — Tôi nghĩ hôm qua là ngày nghỉ.
+Lỗi và cách sửa ×学生だかもしれません → ○学生かもしれません; ×学生だはず → ○学生のはず.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L17-05, A-L19-05, A-L14-02, A-L12-06, A-L08-03, A-L09-03
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-18 あげる・くれる・もらう: xác định chiều cho nhận
+Các mẫu あげる; くれる; もらう
+Cách hình thành Người choは người nhậnに vậtをあげる／くれる; người nhậnは người choに／から vậtをもらう.
+Khác biệt cốt lõi あげる nhìn chiều cho ra; くれる nhìn món được đưa về phía người nói/nhóm gần; もらう đặt người nhận làm chủ thể.
+Điều kiện lựa chọn 
+* Gạch dưới chủ thể trước khi chọn động từ.
+* Giữ “điểm nhìn” nhất quán khi nói về mình và người thân.
+* Cùng một sự kiện có thể đổi từ くれる sang もらう nếu đổi chủ thể và trợ từ.
+Giới hạn thay thế Không chỉ ghi “cho = あげる”. Giao dịch, giao nộp hay vật bất lợi đôi khi cần 渡す／出す thay vì khung ân huệ.
+Ví dụ 友達が私に切符をくれました。 — Bạn đã cho tôi vé.
+Ví dụ 私は友達に切符をもらいました。 — Tôi đã nhận vé từ bạn.
+Ví dụ 私は弟に切符をあげました。 — Tôi đã cho em trai vé.
+Lỗi và cách sửa ×私は友達に切符をくれました khi tôi là người cho → ○あげました.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L14-03
+Nguồn ngữ pháp đối chiếu
+C-19 てあげる・てくれる・てもらう: người làm và người hưởng lợi
+Các mẫu ～てあげる; ～てくれる; ～てもらう
+Cách hình thành Người làmは Vてあげる／くれる; người hưởng lợiは người làmに Vてもらう. Các trợ từ khác vẫn tùy động từ gốc. Sau thể sai khiến: Vさせてくれる／Vさせてもらう nêu việc cho/được phép làm như một lợi ích.
+Khác biệt cốt lõi Các mẫu này thêm góc nhìn lợi ích vào hành động. くれる và もらう có thể diễn tả cùng việc nhưng tổ chức chủ thể khác nhau.
+Điều kiện lựa chọn 
+* Với てもらう, người mang に thực hiện hành động.
+* Với てくれる, chủ thể thực hiện hành động giúp phía người nói.
+* Cảm ơn trực tiếp: てくれてありがとう; xin nhờ lịch sự: ていただけませんか.
+* Phân biệt 運転してもらう “nhờ ai lái” với 運転させてもらう “được phép tự lái”.
+Giới hạn thay thế Không phải mọi người hưởng lợi đều mang に: 妹の荷物を持ってあげる giữ の của quan hệ sở hữu. Nói てあげる thẳng với người được giúp có thể nghe như ban ơn.
+Ví dụ 友達が私の作文を直してくれました。 — Bạn sửa bài văn giúp tôi.
+Ví dụ 私は友達に作文を直してもらいました。 — Tôi được/nhờ bạn sửa bài văn giúp.
+Ví dụ 弟の作文を直してあげました。 — Tôi sửa bài văn giúp em trai.
+Ví dụ 父が車を運転させてくれました。 — Bố đã cho phép tôi lái xe. [tôi đón nhận sự cho phép như một lợi ích]
+Lỗi và cách sửa 私は友達を直してもらいました không có nghĩa “tôi nhờ bạn sửa bài”; cần 友達に作文を直してもらいました.
+Mức 3 theo thang biên soạn.
+Liên kết A A-L16-01, A-L16-02, A-L19-03, A-L22-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-20 なる・する: trở nên hay làm cho
+Các mẫu ～くなる／～になる; ～くする／～にする
+Cách hình thành い-adj bỏ い＋くなる／くする; な-adj／N＋になる／にする.
+Khác biệt cốt lõi なる lấy sự biến đổi làm trọng tâm; する nêu tác động làm thay đổi hoặc lựa chọn. Khác nhau ở vai trò tác nhân.
+Điều kiện lựa chọn 
+* Miêu tả âm lượng giảm: 小さくなる.
+* Nói tôi vặn nhỏ âm lượng: 小さくする.
+* Nにする còn có nghĩa chọn: コーヒーにする.
+Giới hạn thay thế Nになる có thể chỉ trở thành nghề/vai trò. Nにする lựa chọn không phải lúc nào cũng là thay đổi vật thành N.
+Ví dụ 部屋が暖かくなりました。 — Phòng đã trở nên ấm hơn.
+Ví dụ 暖房で部屋を暖かくしました。 — Tôi dùng máy sưởi làm phòng ấm lên.
+Ví dụ 飲み物はお茶にします。 — Đồ uống thì tôi chọn trà.
+Lỗi và cách sửa ×静かくなる → ○静かになる; ×安いにする → ○安くする.
+Phạm vi Đối chiếu ngoài các mục A được liên kết: Nにする lựa chọn. Chỉ gán vào B khi đã xác nhận nguồn bổ sung và vị trí.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L10-05, A-L21-04
+Nguồn ngữ pháp đối chiếu
+C-21 Bị động, sai khiến, sai khiến bị động
+Các mẫu 受身; 使役; 使役受身
+Cách hình thành 書く→書かれる／書かせる／書かせられる（書かされる）; 食べる→食べられる／食べさせる／食べさせられる.
+Khác biệt cốt lõi Bị động đưa bên chịu tác động làm chủ thể. Sai khiến đưa người cho phép/bắt làm làm chủ thể. Sai khiến bị động đưa người phải thực hiện hành động làm chủ thể.
+Điều kiện lựa chọn 
+* Gắn ba vai: ai gây ra, ai thực hiện, ai chịu tác động.
+* Sai khiến có thể là bắt hoặc cho phép; xác định bằng bối cảnh.
+* Sai khiến bị động thường mang trải nghiệm bị buộc làm; không coi mọi dạng này đều chỉ một cảm xúc.
+Giới hạn thay thế Với tha động từ có tân ngữ を, người bị khiến thường dùng に; không máy móc dùng hai を. Dạng rút gọn như 読まされる không áp dụng thành ×話さされる.
+Ví dụ 先生が学生に作文を書かせました。 — Thầy/cô yêu cầu học sinh viết bài văn.
+Ví dụ 私は先生に作文を書かされました。 — Tôi bị thầy/cô bắt viết bài văn.
+Ví dụ 私の作文が先生に読まれました。 — Bài văn của tôi đã được thầy/cô đọc.
+Lỗi và cách sửa 食べられた là bị ăn hoặc khả năng trong ngữ cảnh khác; không phải “bị bắt ăn”. Muốn “bị bắt ăn” dùng 食べさせられた.
+Mức 3 theo thang biên soạn.
+Liên kết A A-L21-01, A-L22-01, A-L23-01, A-L22-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-22 られる: khả năng, bị động và kính ngữ
+Các mẫu 可能形; 受身形; 尊敬の（ら）れる
+Cách hình thành Nhóm1: 読める ≠ 読まれる; nhóm 2: 食べられる có hình thức trùng; 来られる cũng cần ngữ cảnh; する→できる／される.
+Khác biệt cốt lõi Không xác định nghĩa chỉ từ đuôi られる. Phải đọc vai tác nhân, tân ngữ, khả năng và đối tượng được kính trọng.
+Điều kiện lựa chọn 
+* Nói năng lực/điều kiện làm được: khả năng.
+* Có ai tác động lên chủ thể: bị động.
+* Chủ thể là người được tôn kính, vẫn tự làm hành động: kính ngữ.
+Giới hạn thay thế が và を không phải phép thử tuyệt đối cho khả năng vì cả hai có thể xuất hiện theo ngữ cảnh. Dạng bỏ ら như 食べれる tồn tại trong khẩu ngữ nhưng dùng 食べられる cho chuẩn tham chiếu.
+Ví dụ 私は生の魚も食べられます。 — Tôi ăn được cả cá sống.
+Ví dụ 私の昼ご飯は弟に食べられました。 — Bữa trưa của tôi bị em trai ăn mất.
+Ví dụ 先生はもう帰られました。 — Thầy/cô đã về rồi. [kính ngữ]
+Lỗi và cách sửa ×本が読まれます với nghĩa “tôi đọc được sách” → ○本が読めます.
+Phạm vi Kính ngữ dạng（ら）れる là đối chiếu hình thức; xác nhận nguồn Genki B nếu đưa vào inventory.
+Mức 3 theo thang biên soạn.
+Liên kết A A-L13-01, A-L21-01, A-L19-01
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-23 の・こと・という・mệnh đề bổ nghĩa
+Các mẫu Vの／Vこと; NのN; 形容詞＋の; NというN; mệnh đề＋N
+Cách hình thành 読むの／読むこと; 私の本; 赤いの; 静かなの;「空」という店; 昨日買った本.
+Khác biệt cốt lõi の có nhiều vai: nối danh từ, thay danh từ đã biết, hoặc danh từ hóa sự việc. こと danh từ hóa sự việc; という nêu tên/nội dung; mệnh đề bổ nghĩa đặt trước danh từ.
+Điều kiện lựa chọn 
+* Muốn “quyển tôi mua”: 昨日買った本; không chèn の sau động từ.
+* Muốn “cái màu đỏ”: 赤いの; đây không phải danh từ hóa một hành động.
+* Trong cấu trúc cố định ことがある／ことにする phải giữ こと.
+Giới hạn thay thế の và こと thay được trong một số đánh giá hoạt động, nhưng không mọi nơi. Trực tiếp thấy/nghe một hành động thường dùng の. NというN và mệnh đề quan hệ không có cùng chức năng.
+Ví dụ ここで本を読むのが好きです。 — Tôi thích đọc sách ở đây.
+Ví dụ 昨日買った本を読みました。 — Tôi đọc quyển sách đã mua hôm qua.
+Ví dụ 赤いのをください。 — Cho tôi cái màu đỏ.
+Ví dụ 「空」という店で買いました。 — Tôi mua ở cửa hàng tên là Sora.
+Lỗi và cách sửa ×昨日買ったの本 → ○昨日買った本; ×静かの → ○静かなの khi “cái yên tĩnh”.
+Phạm vi Danh từ hóa bằng こと dùng đối chiếu; không cộng thành mục main độc lập nếu sách chỉ dạy trong cấu trúc cố định.
+Mức 3 theo thang biên soạn.
+Liên kết A A-L01-03, A-L05-03, A-L08-06, A-L09-05, A-L10-03, A-L15-04, A-L20-05
+Liên kết B B-L08-E-02
+Nguồn ngữ pháp đối chiếu
+C-24 は・が: chủ đề và phần được xác định
+Các mẫu ～は; ～が
+Cách hình thành Nは đặt chủ đề/đối chiếu; Nが đánh dấu chủ thể hoặc thành phần trong các cấu trúc như Nが好き. Mô tả bộ phận/thuộc tính: N1はN2がA, như 兄は背が高いです.
+Khác biệt cốt lõi は tổ chức “nói về X thì…”; が nhận diện hoặc trình bày thành phần làm sự việc. Việc chọn phụ thuộc thông tin đang được hỏi, bối cảnh và loại mệnh đề.
+Điều kiện lựa chọn 
+* Trả lời “ai tới?” thường giữ が ở người được xác định.
+* Đã chọn Minh làm chủ đề thì ミンさんは… cho biết điều về Minh.
+* は còn đối chiếu: 日本語は話せます gợi khác với ngôn ngữ khác tùy ngữ cảnh.
+* N1はN2がA: N1 là toàn thể được nói tới, N2 là đặc điểm được mô tả. 好き／嫌い cũng làな-adj thường dùng Nが, không phải động từ lấyを như tiếng Việt.
+Giới hạn thay thế Không dùng quy tắc cứng “は = thông tin cũ; が = thông tin mới” cho mọi câu. は không luôn là chủ ngữ, ví dụ この本は私が読みました.
+Ví dụ 誰が来ましたか。ミンさんが来ました。 — Ai đã đến? Minh đã đến.
+Ví dụ ミンさんは何をしましたか。 — Minh đã làm gì?
+Ví dụ この本は、私が読みました。 — Quyển sách này thì tôi là người đã đọc.
+Ví dụ 兄は背が高くて、音楽が好きです。 — Anh tôi cao và thích âm nhạc.
+Lỗi và cách sửa Khi hỏi “ai” trong vai chủ thể, tránh ×誰は来ましたか; dùng 誰が来ましたか.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L03-08, A-L08-07, A-L07-03, A-L01-01, A-L05-04
+Liên kết B B-L08-E-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-25 に・で・へ: vai của địa điểm
+Các mẫu 場所に; 場所で; 場所へ; 手段で
+Cách hình thành 存在する場所＋に; hành động diễn ra ở đâu＋で; đích hướng tới＋に／へ. に còn đánh dấu thời điểm, người nhận, đối tượng. Phương tiện＋で: バスで行く; dụng cụ＋で: ペンで書く.
+Khác biệt cốt lõi Địa danh không tự quyết định trợ từ. Động từ và quan hệ với địa danh quyết định: tồn tại, thực hiện hành động hay đi tới.
+Điều kiện lựa chọn 
+* Ở trong thư viện: 図書館にいる.
+* Học trong thư viện: 図書館で勉強する.
+* Đi tới thư viện: 図書館に／へ行く.
+* で có thể chỉ nơi hành động hoặc phương tiện; dựa vào danh từ và động từ, không dịch cố định là “ở”.
+Giới hạn thay thế Không rút thành “mọi hành động dùng で”: 住む dùng に; sự kiện tổ chức ở đâu thường dùng で với ある. に và へ thay nhau ở nhiều đích di chuyển nhưng không ở giờ/người nhận.
+Ví dụ 教室に学生がいます。 — Có học sinh trong lớp.
+Ví dụ 教室で学生が話しています。 — Học sinh đang nói chuyện trong lớp.
+Ví dụ 教室で会議があります。 — Có cuộc họp được tổ chức trong lớp.
+Lỗi và cách sửa ×七時で起きます → ○七時に起きます; ×友達へ会います → thông thường ○友達に会います.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L03-03, A-L03-04, A-L04-01, A-L04-02, A-L10-07
+Nguồn ngữ pháp đối chiếu
+C-26 だけ・しか～ない・数詞も: giới hạn và đánh giá số lượng
+Các mẫu ～だけ; ～しか～ない; 数詞＋も
+Cách hình thành N／số lượng＋だけ; N／số lượng＋しか＋vị ngữ phủ định; số lượng＋も＋khẳng định.
+Khác biệt cốt lõi だけ giới hạn trung tính hơn; しか～ない cũng giới hạn nhưng dễ gợi ít hơn mong đợi; 数詞も nhấn nhiều/đáng kể trong đánh giá người nói.
+Điều kiện lựa chọn 
+* Luôn kiểm tra phủ định sau しか.
+* Cùng số ba nhưng だけ／しか／も cho ba góc nhìn khác nhau.
+* Dịch しか＋ない thành “chỉ có”, không tách ない thành “không có”.
+* Phân biệt 友達も来た “bạn cũng tới” với 十人も来た “có tới mười người”: も sau con số thêm đánh giá lượng đáng kể.
+Giới hạn thay thế だけ có thể đi với phủ định và làm thay đổi phạm vi phủ định: 本だけ買わなかった là chỉ riêng sách thì không mua. Không thay bằng しか một cách cơ học.
+Ví dụ 学生は三人だけ来ました。 — Chỉ có ba học sinh tới.
+Ví dụ 学生は三人しか来ませんでした。 — Chỉ có ba học sinh tới thôi.
+Ví dụ 学生は三十人も来ました。 — Có tới ba mươi học sinh tới.
+Lỗi và cách sửa ×三人しか来ました → ○三人しか来ませんでした.
+Phạm vi だけ là B-L11-E-01: đã xác nhận liên kết L11-E trong đính chính chính thức; toàn bộ ghi chú và trang riêng còn cần đối chiếu.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L14-05, A-L02-05, A-L04-05
+Liên kết B B-L11-E-01
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-27 Câu hỏi trực tiếp, câu hỏi lồng và câu hỏi có/không
+Các mẫu ～か; 疑問詞…か; ～かどうか
+Cách hình thành Câu hỏi độc lập có thể lịch sự; trong câu lồng dùng thể thường, bỏ だ phi quá khứ của N/な-adj. Câu có từ nghi vấn＋か; câu có/không＋か（どうか）.
+Khác biệt cốt lõi Câu hỏi trực tiếp hỏi người nghe; câu hỏi lồng biến điều chưa biết thành thành phần của 知る／わかる／聞く. かどうか nghĩa “có…hay không”.
+Điều kiện lựa chọn 
+* Có いつ／誰／どこ… thì thường dùng ～か, không thêm どうか.
+* Không có từ nghi vấn, hỏi có/không: ～かどうか.
+* Giữ が cho chủ thể trong mệnh đề lồng khi cần làm rõ.
+Giới hạn thay thế か không chỉ là dấu kết thúc câu; nó còn đóng câu hỏi phụ bên trong câu chính. Một số động từ/ngữ cảnh cho phép lược どうか.
+Ví dụ 会議は何時に始まりますか。 — Cuộc họp bắt đầu lúc mấy giờ?
+Ví dụ 会議が何時に始まるか、知っていますか。 — Anh/chị biết cuộc họp bắt đầu lúc mấy giờ không?
+Ví dụ 会議があるかどうか、確認します。 — Tôi sẽ xác nhận có họp hay không.
+Lỗi và cách sửa ×いつ来るかどうか → ○いつ来るか; ×学生だかどうか → ○学生かどうか.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L01-02, A-L20-04
+Nguồn ngữ pháp đối chiếu
+C-28 Tự động từ, tha động từ và bị động
+Các mẫu 自動詞; 他動詞; 受身
+Cách hình thành ドアが開く／人がドアを開ける／ドアが人に開けられる; つく／つける, 消える／消す.
+Khác biệt cốt lõi Tự động từ diễn tả sự kiện/trạng thái của đối tượng; tha động từ diễn tả tác động lên đối tượng. Bị động là một cách tổ chức lại câu tác động, không phải cặp từ vựng tự/tha.
+Điều kiện lựa chọn 
+* Học cặp kèm trợ từ, không chỉ hai từ rời.
+* Muốn nói ai làm gì: tha động từ.
+* Muốn tập trung sự thay đổi mà không nêu tác nhân: tự động từ thường phù hợp.
+Giới hạn thay thế Không phải tự động từ luôn là sự việc “tự nhiên không ai gây ra”: ドアが開いた có thể do ai mở. Không phải cứ có を là tha động từ vì を còn đánh dấu tuyến đường/điểm rời.
+Ví dụ 電気が消えました。 — Đèn đã tắt.
+Ví dụ 私が電気を消しました。 — Tôi đã tắt đèn.
+Ví dụ 部屋の電気は係の人に消されました。 — Đèn trong phòng đã bị/được người phụ trách tắt.
+Lỗi và cách sửa ×ドアを閉まりました với nghĩa “tôi đã đóng cửa” → ○ドアを閉めました. 閉まる lấy cửa làm chủ thể: ドアが閉まりました.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L18-01, A-L18-02, A-L21-01, A-L21-02
+Liên kết B B-L08-U-02
+Nguồn ngữ pháp đối chiếu
+C-29 Lịch sự, tôn kính, khiêm nhường và khiêm tốn với người nghe
+Các mẫu 丁寧語; 尊敬語; 謙譲語; 丁重語／extra-modest
+Cách hình thành です／ます; 先生がいらっしゃる; 私が先生に伺う; 私は参ります／申します／おります.
+Khác biệt cốt lõi です／ます điều chỉnh cách nói với người nghe. Tôn kính nâng chủ thể hành động. Khiêm nhường trình bày hành động phía mình để kính trọng người nhận/đối tượng. Extra-modest thể hiện sự trịnh trọng với người nghe.
+Điều kiện lựa chọn 
+* Trước khi thay động từ, xác định ai thực hiện và ai được kính trọng.
+* Đi gặp thầy: 伺う; thầy đến: いらっしゃる.
+* Không dùng 尊敬語 để nâng bản thân trong lối dùng cơ bản.
+Giới hạn thay thế Không phân loại mọi ます là tôn kính. 参る có thể dùng khi đi tới nơi không có người được kính trọng; 伺う có hướng kính trọng tới người/nơi liên quan.
+Ví dụ 先生は研究室にいらっしゃいます。 — Thầy/cô đang ở phòng làm việc.
+Ví dụ 明日、先生の研究室に伺います。 — Ngày mai tôi xin tới phòng làm việc của thầy/cô.
+Ví dụ 私はハイと申します。 — Tôi tên là Hải. [trang trọng]
+Lỗi và cách sửa ×先生が参ります với ý nâng thầy → ○先生がいらっしゃいます; cách dùng về người trong công ty trước khách cần xét trong/ngoài nhóm.
+Mức 3 theo thang biên soạn.
+Liên kết A A-L19-01, A-L19-02, A-L20-01, A-L20-02, A-L08-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-30 た・たことがある・たり: quá khứ, trải nghiệm, liệt kê
+Các mẫu Vた; Vたことがある; Vたり…する
+Cách hình thành Vた để kể sự kiện; Vた＋ことがある; Vた＋り（…）＋する.
+Khác biệt cốt lõi た kể việc đã xảy ra; たことがある nói trong kinh nghiệm có việc ấy; たり liệt kê ví dụ hành động và không bắt buộc là quá khứ vì thì nằm ở する.
+Điều kiện lựa chọn 
+* Hỏi từng làm bao giờ chưa: たことがある.
+* Kể chuyến đi hôm qua: た.
+* Kể vài việc thường làm cuối tuần: たり…する.
+Giới hạn thay thế Không bỏ た trong mẫu trải nghiệm. V辞書形ことがある có nghĩa khác, thường “có lúc làm”; cần ghi thành mục khác nếu đưa vào B.
+Ví dụ 先週、京都へ行きました。 — Tuần trước tôi đã đi Kyoto.
+Ví dụ 京都へ行ったことがあります。 — Tôi từng đi Kyoto.
+Ví dụ 週末は本を読んだり、料理をしたりします。 — Cuối tuần tôi làm những việc như đọc sách, nấu ăn.
+Lỗi và cách sửa ×京都へ行くことがあります với ý “đã từng tới Kyoto” → ○行ったことがあります.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L09-01, A-L09-02, A-L04-04, A-L11-02, A-L11-03
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-31 すぎる・やすい・にくい・方: lượng, khả năng thao tác, cách làm
+Các mẫu ～すぎる; ～やすい; ～にくい; ～方
+Cách hình thành Vます-stem＋すぎる／やすい／にくい／方; すぎる còn nối い-adj bỏい vàな-adj. やすい／にくい chia nhưい-adj.
+Khác biệt cốt lõi すぎる đánh giá vượt mức; やすい／にくい đánh giá dễ/khó thực hiện; 方 biến hành động thành cách thức làm.
+Điều kiện lựa chọn 
+* Dễ đọc: 読みやすい; đọc quá nhiều: 読みすぎる; cách đọc: 読み方.
+* 見る→見方; する→し方, nhưng các danh từ＋する có thể cần Nの仕方.
+* Phân biệt hành động làm được (khả năng) với dễ thực hiện (やすい).
+Giới hạn thay thế 読める không đồng nghĩa 読みやすい: một văn bản có thể đọc được nhưng rất khó đọc. すぎる không chỉ mang nghĩa số lượng vật thể.
+Ví dụ この字は小さすぎます。 — Chữ này nhỏ quá.
+Ví dụ この字は読みにくいです。 — Chữ này khó đọc.
+Ví dụ この漢字の読み方を教えてください。 — Hãy chỉ tôi cách đọc chữ Hán này.
+Lỗi và cách sửa ×読むやすい → ○読みやすい; ○きれいすぎる không sai vì きれい làな-adj, không bỏい.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L12-02, A-L20-06, A-L23-06, A-L13-01
+Nguồn ngữ pháp đối chiếu
+C-32 より・ほうが・いちばん: hướng và phạm vi so sánh
+Các mẫu AよりBのほうが; AとBとどちら; 範囲でいちばん
+Cách hình thành AよりBのほうが＋tính từ; AとBとどちらのほうが…; nhómの中で／địa điểmで＋いちばん.
+Khác biệt cốt lõi より đánh dấu mốc so sánh; ほうが đánh dấu phía được chọn/nổi trội; いちばん chỉ cực đại trong phạm vi đã xác định.
+Điều kiện lựa chọn 
+* Gắn nghĩa tính từ với B trong AよりBのほうが.
+* Đổi hướng thì phải đổi đối tượng hoặc đổi cực tính.
+* Luôn biết phạm vi của いちばん; không bỏ ngầm phạm vi khi dễ hiểu nhầm.
+Giới hạn thay thế “AよりBのほうが高い” không nói B đắt tuyệt đối; chỉ nói đắt hơn A. So sánh hai bên và chọn nhất trong một tập là hai nhiệm vụ.
+Ví dụ バスより電車のほうが速いです。 — Tàu điện nhanh hơn xe buýt.
+Ví dụ 電車とバスと、どちらのほうが安いですか。 — Tàu điện và xe buýt, cái nào rẻ hơn?
+Ví dụ この三つの中で、これがいちばん軽いです。 — Trong ba món này, món này nhẹ nhất.
+Lỗi và cách sửa Không dịch バスより電車のほうが速い ngược thành “xe buýt nhanh hơn tàu”.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L10-01, A-L10-02
+Nguồn ngữ pháp đối chiếu
+C-33 ないで・なくて: không làm kèm theo và nối phủ định
+Các mẫu Vないで; Vなくて; い-adjくなくて; N／な-adjじゃなくて
+Cách hình thành Vない＋で; Vない bỏい＋くて; phủ định tính từ/danh từ nối bằng なくて theo cấu trúc tương ứng.
+Khác biệt cốt lõi ないで thường nêu không làm A mà làm B/không có A kèm theo B; なくて thường nối nội dung phủ định hoặc nêu thiếu A gây kết quả B.
+Điều kiện lựa chọn 
+* “Đi mà không ăn sáng”: 食べないで行く.
+* “Không hiểu nên khổ”: わからなくて困る.
+* Xin đừng làm: Vないでください, không đổi thành Vなくてください.
+Giới hạn thay thế Có vùng giao nhau; đừng khẳng định ないで chỉ cùng chủ ngữ trong mọi cách dùng. なくて không luôn là nguyên nhân, ví dụ phủ định rồi đính chính.
+Ví dụ 朝ご飯を食べないで、出かけました。 — Tôi ra ngoài mà không ăn sáng.
+Ví dụ 説明がわからなくて、困りました。 — Tôi gặp khó vì không hiểu phần giải thích.
+Ví dụ 赤じゃなくて、青いのをください。 — Không phải cái đỏ; cho tôi cái xanh.
+Lỗi và cách sửa ×忘れなくてください → ○忘れないでください.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L20-03, A-L08-05, A-L07-04, A-L16-05
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-34 Mục đích di chuyển và hành động đồng thời
+Các mẫu Vます-stem＋に行く; ～ながら
+Cách hình thành 食べに行く; Vます-stem＋ながら.
+Khác biệt cốt lõi に行く nối mục đích với di chuyển; ながら nêu hai việc đồng thời do cùng người thực hiện trong mẫu cơ bản.
+Điều kiện lựa chọn 
+* Đi thư viện để học: 勉強しに行く.
+* Nghe nhạc trong lúc học: 聞きながら勉強する; vế sau thường là hành động chính.
+Giới hạn thay thế Không thay に行く bằng ながら vì làm như vậy đổi mục đích thành đồng thời. ～ために／～ように chỉ dùng đối chiếu mở rộng sau khi kiểm tra phạm vi B.
+Ví dụ 駅へ友達を迎えに行きます。 — Tôi đi tới ga để đón bạn.
+Ví dụ 音楽を聞きながら、部屋を掃除します。 — Tôi dọn phòng trong lúc nghe nhạc.
+Lỗi và cách sửa ×食べるに行く → ○食べに行く; ×聞くながら → ○聞きながら.
+Phạm vi ために／ように mục đích không được tự thêm vào syllabus A.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L07-05, A-L18-05
+Nguồn ngữ pháp đối chiếu
+C-35 これ・この・ここ・だれの: vật, thuộc tính chỉ định, nơi và sở hữu
+Các mẫu これ／それ／あれ／どれ; この／その／あの／どの＋N; ここ／そこ／あそこ／どこ; だれの
+Cách hình thành これ dùng độc lập; この cần N theo sau; ここ là nơi; だれのN hỏi người sở hữu.
+Khác biệt cốt lõi こ・そ・あ mã hóa quan hệ chỉ định; れ／の／こ quyết định loại thành phần. Không chỉ chọn gần/xa mà còn chọn vật, danh từ đi kèm hay nơi.
+Điều kiện lựa chọn 
+* Đứng một mình: これ. Trước danh từ: この本.
+* Hỏi món nào: どれ／どのN; hỏi ở đâu: どこ.
+* Hỏi của ai: だれの; không đồng nghĩa “cái nào”.
+Giới hạn thay thế こ・そ・あ trong diễn ngôn còn dựa trên thông tin đã nhắc; sơ đồ gần người nói/gần người nghe/xa cả hai chỉ là khung cơ bản.
+Ví dụ これは誰の本ですか。 — Đây là sách của ai?
+Ví dụ この本は誰のですか。 — Quyển sách này là của ai?
+Ví dụ その本はどこにありますか。 — Quyển sách đó đang ở đâu?
+Lỗi và cách sửa ×これ本 → ○この本; ×このは私のです → ○これは私のです.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L02-01, A-L02-02, A-L02-03, A-L02-04
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-36 Thể lịch sự, thể thường và bốn ô chia vị ngữ
+Các mẫu ます／ません／ました／ませんでした; thể thường; い-adj; な-adj／N＋だ
+Cách hình thành Động từ: 読む／読まない／読んだ／読まなかった. い-adj: 高い／高くない／高かった／高くなかった. N/な-adj: だ／じゃない／だった／じゃなかった.
+Khác biệt cốt lõi Lịch sự là trục phong cách; khẳng định/phủ định và phi quá khứ/quá khứ là hai trục khác. Phi quá khứ động từ có thể nói thói quen hoặc việc tương lai; không tự có nghĩa đang làm.
+Điều kiện lựa chọn 
+* Xác định từ loại và nhóm động từ trước khi chia.
+* Thể thường bên trong mệnh đề không làm toàn câu mất lịch sự: 来ると思います.
+* Trong câu cơ bản, vị ngữ đặt cuối; trợ từ giữ vai của các danh ngữ dù thứ tự thay đổi.
+* B-L08-E-01 phân biệt Nする với Nをする; không chèn を vào mọi động từ ghépする.
+Giới hạn thay thế Không tạo thể thường bằng cách bỏ ます. Một số động từ đuôiる là nhóm 1, như 帰る. きれい kết thúc bằngい nhưng thuộc tính từな.
+Ví dụ 昨日は忙しかったです。 — Hôm qua tôi bận. [lịch sự]
+Ví dụ 昨日は忙しかった。 — Hôm qua tôi bận. [thông thường]
+Ví dụ 明日は図書館で勉強します。 — Ngày mai tôi sẽ học ở thư viện.
+Lỗi và cách sửa ×高いでした → ○高かったです; ×きれかった → ○きれいだった; ×読ました → ○読みました.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L01-01, A-L02-06, A-L03-01, A-L03-02, A-L03-07, A-L04-03, A-L04-04, A-L05-01, A-L05-02, A-L08-01, A-L08-02, A-L09-01, A-L09-02
+Liên kết B B-L08-E-01
+Nguồn ngữ pháp đối chiếu
+C-37 ね・よ・か: quan hệ thông tin với người nghe
+Các mẫu ～ね; ～よ; ～か
+Cách hình thành Đặt cuối mệnh đề: 寒いですね／寒いですよ／寒いですか.
+Khác biệt cốt lõi ね mời sự đồng tình hoặc xác nhận; よ đưa thông tin/nhắc người nghe chú ý; か đặt câu hỏi. Chúng điều chỉnh cách trao đổi chứ không thay nội dung sự việc.
+Điều kiện lựa chọn 
+* Cùng cảm nhận thời tiết: ね.
+* Báo cho người chưa biết: よ.
+* Cần người nghe trả lời: か.
+* そうですか với giọng xuống có thể là “ra vậy”, không bắt buộc yêu cầu câu trả lời mới; đối chiếu B-L01-E-02.
+Giới hạn thay thế よ không chỉ là dấu chấm nhấn mạnh; dùng nhiều có thể nghe áp đặt. ね không phải luôn “đúng không?”; giọng và ngữ cảnh có thể tạo cảm giác đồng cảm.
+Ví dụ この道は静かですね。 — Con đường này yên tĩnh nhỉ.
+Ví dụ この道は夜、暗いですよ。 — Con đường này buổi tối tối lắm đấy.
+Ví dụ この道は安全ですか。 — Con đường này có an toàn không?
+Lỗi và cách sửa Muốn báo một sự thật mới mà dùng ね có thể vô tình giả định người nghe đã biết; chọn よ khi cần thông báo, với giọng phù hợp.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L02-07, A-L01-02
+Liên kết B B-L01-E-02
+Nguồn ngữ pháp đối chiếu
+C-38 何か・何も・どこかに・どこにも: chưa xác định và phủ định toàn bộ
+Các mẫu 疑問詞＋か; 疑問詞＋も＋phủ định
+Cách hình thành 何か／誰か／どこかに; 何も／誰も／どこにも＋phủ định. Với địa điểm giữ trợ từ: どこにも、どこへも.
+Khác biệt cốt lõi か tạo “một cái/người/nơi nào đó”; も＋phủ định phủ nhận toàn bộ các lựa chọn. 何か không phải câu hỏi trực tiếp 何ですか.
+Điều kiện lựa chọn 
+* Tôi đã mua cái gì đó: 何か買った.
+* Không mua gì: 何も買わなかった.
+* Đi đâu đó: どこかに行く; không đi đâu: どこにも行かない.
+Giới hạn thay thế Không suy ra mọi 疑問詞＋も đều phải phủ định: いつも là “luôn luôn”; 何でも／誰でも có chức năng khác. Giữ các mẫu đó thành mục riêng khi đưa vào B.
+Ví dụ 何か飲みたいです。 — Tôi muốn uống thứ gì đó.
+Ví dụ 今朝は何も飲みませんでした。 — Sáng nay tôi chưa uống gì cả.
+Ví dụ 休みの日も、どこにも行きませんでした。 — Cả ngày nghỉ tôi cũng không đi đâu.
+Lỗi và cách sửa ×何も買いました với nghĩa “không mua gì” → ○何も買いませんでした.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L08-08, A-L10-06
+Nguồn ngữ pháp đối chiếu
+C-39 Thời điểm, thời lượng, tần suất và số lượng
+Các mẫu 時点＋に; 時間量; 頻度副詞; 期間に回数; 助数詞; たくさん
+Cách hình thành 七時に; 二時間; 週に三回; 本を三冊／学生が三人; よく／ときどき／あまり＋phủ định.
+Khác biệt cốt lõi “Lúc nào”, “bao lâu”, “bao nhiêu lần” và “bao nhiêu vật/người” cần bốn loại biểu thức khác nhau; không hoán đổi に hay bộ đếm.
+Điều kiện lựa chọn 
+* 七時に = lúc 7 giờ; 七時間 = trong 7 giờ.
+* 週に二回 = hai lần mỗi tuần; 二週間 = hai tuần.
+* たくさん là nhiều, không đưa con số chính xác. 一人／二人 đọc đặc biệt.
+Giới hạn thay thế 昨日／今日／毎日 thường không thêm に trong cách dùng cơ bản. Danh từ kèm số lượng có thể dùng 数＋counter＋の＋N; khi lượng đứng sau trợ từ thì không chèn の.
+Ví dụ 毎朝七時に起きます。 — Mỗi sáng tôi dậy lúc bảy giờ.
+Ví dụ 一日に二時間勉強します。 — Mỗi ngày tôi học hai giờ.
+Ví dụ 一週間に三回泳ぎます。 — Mỗi tuần tôi bơi ba lần.
+Ví dụ 本を三冊買いました。 — Tôi mua ba quyển sách.
+Lỗi và cách sửa ×二時間に勉強しました khi chỉ muốn nói “đã học hai giờ” → ○二時間勉強しました.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L03-04, A-L03-06, A-L04-06, A-L04-07, A-L05-06, A-L07-06, A-L13-06
+Liên kết B B-L01-E-03, B-L02-E-01
+Nguồn ngữ pháp đối chiếu
+C-40 と・や・も・たり・し: đang liệt kê cái gì?
+Các mẫu NとN; NやN; Nも; VたりVたりする; ～し
+Cách hình thành と／や nối danh từ; も thêm một thành phần có cùng nhận định; たり nối hành động tiêu biểu; し nối mệnh đề làm lý do/đặc điểm.
+Khác biệt cốt lõi Chọn mẫu theo đơn vị: danh từ, hành động hay cả lý do. と tạo danh sách xác định; や gợi các ví dụ chưa kể hết.
+Điều kiện lựa chọn 
+* Táo và chuối: りんごとバナナ.
+* Những thứ như táo, chuối: りんごやバナナ.
+* Làm những việc như đọc, viết: 読んだり書いたりする.
+Giới hạn thay thế と liên kết danh từ khác と chỉ điều kiện và と dẫn lời. も không phải từ “và” đặt giữa hai danh từ tùy ý.
+Ví dụ りんごとバナナを買いました。 — Tôi mua táo và chuối.
+Ví dụ りんごやバナナを買いました。 — Tôi mua những thứ như táo, chuối.
+Ví dụ パンも買いました。 — Tôi cũng mua bánh mì.
+Ví dụ 休みの日は読んだり書いたりします。 — Ngày nghỉ tôi làm những việc như đọc và viết.
+Lỗi và cách sửa ×食べますと飲みます với ý nối hai hành động “ăn và uống” → ○食べて、飲みます hoặc 食べたり飲んだりします theo nghĩa muốn nói.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L02-05, A-L04-05, A-L04-08, A-L11-02, A-L11-04, A-L13-02
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-41 もう・まだ・まで: hoàn thành và giới hạn thời gian
+Các mẫu もう～た; まだ～ていない; まだ～ている; ～まで; ～までに
+Cách hình thành もう＋quá khứ/hoàn thành; まだ＋ていない khi chưa làm; まだ＋trạng thái còn tiếp diễn; thời điểm＋まで／までに.
+Khác biệt cốt lõi もう/まだ đặt sự việc so với kỳ vọng. まで nói kéo dài tới mốc; までに đặt hạn chót hoàn tất.
+Điều kiện lựa chọn 
+* Đã làm chưa: もう送りましたか. Chưa: まだ送っていません.
+* Vẫn làm: まだ書いています.
+* Làm đến 5 giờ: 五時まで; nộp trước/chậm nhất 5 giờ: 五時までに.
+Giới hạn thay thế まだ＋phủ định không luôn dùng ていない: まだ知らない là một ví dụ. までに là đối chiếu bổ sung, chỉ gán B sau nguồn xác nhận.
+Ví dụ もうメールを送りました。 — Tôi đã gửi thư rồi.
+Ví dụ まだメールを送っていません。 — Tôi vẫn chưa gửi thư.
+Ví dụ 五時まで働きます。 — Tôi làm việc đến năm giờ.
+Ví dụ 五時までに送ります。 — Tôi sẽ gửi chậm nhất lúc năm giờ.
+Lỗi và cách sửa ×まだ送りませんでした khi muốn trả lời “đến giờ vẫn chưa gửi” → ○まだ送っていません; câu quá khứ có thể đúng trong mốc kể chuyện khác.
+Phạm vi までに là đối chiếu ngoài A; B cần xác minh nguồn.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L09-06, A-L23-05
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-42 Lời khuyên, mong ước, tiếc nuối và hài lòng
+Các mẫu ～たほうがいい; ～たらどう; ～といい; ～ばよかった; ～てよかった
+Cách hình thành Vた／Vない＋ほうがいい; Vたら＋どう; thể thường＋といい; ば形＋よかった; Vて＋よかった.
+Khác biệt cốt lõi たほうがいい khuyên nên; たらどう gợi cách xử lý; といい mong kết quả tốt; ばよかった tiếc điều không làm/đã làm; てよかった hài lòng vì sự việc đã xảy ra.
+Điều kiện lựa chọn 
+* Đưa giải pháp: 少し休んだらどうですか.
+* Mong khỏe: よくなるといいですね.
+* Tiếc không nghỉ: 休めばよかった.
+* Mừng đã nghỉ: 休んでよかった.
+Giới hạn thay thế た trong たほうがいい không biến lời khuyên thành sự kiện quá khứ. といい thường hướng tới kết quả mong muốn, không thay đơn giản cho một ý định mình tự quyết.
+Ví dụ 今日は早く寝たほうがいいです。 — Hôm nay bạn nên ngủ sớm.
+Ví dụ 試験がうまくいくといいですね。 — Mong kỳ thi diễn ra tốt đẹp.
+Ví dụ もっと早く寝ればよかったです。 — Giá mà tôi đã ngủ sớm hơn.
+Ví dụ 早く寝てよかったです。 — May là tôi đã ngủ sớm.
+Lỗi và cách sửa 寝ればよかった = tiếc vì đã không ngủ theo mong muốn; 寝てよかった = hài lòng vì đã ngủ. Không dịch cả hai thành “nên ngủ”.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L12-03, A-L14-04, A-L16-03, A-L18-06, A-L19-04
+Nguồn ngữ pháp đối chiếu
+Nguồn ngữ pháp đối chiếu
+C-43 てみる・たい・たことがある: thử, muốn và từng trải nghiệm
+Các mẫu Vてみる; Vたい; Vたことがある
+Cách hình thành Vて＋みる; Vます-stem＋たい; Vた＋ことがある.
+Khác biệt cốt lõi てみる là thử thực hiện để xem kết quả; たい mới nêu mong muốn; たことがある xác nhận kinh nghiệm. Có thể kết hợp: てみたい = muốn thử.
+Điều kiện lựa chọn 
+* Muốn thử nhưng chưa làm: 食べてみたい.
+* Kể đã thử: 食べてみた.
+* Hỏi đã từng ăn bao giờ: 食べたことがある.
+Giới hạn thay thế てみる không mang nghĩa “thử nhưng thất bại không thực hiện được”; thường giả định hành động thử được tiến hành ở thì tương ứng. Không nhầm みる với みたい biểu thị vẻ giống/suy đoán.
+Ví dụ 納豆を食べてみたいです。 — Tôi muốn ăn thử natto.
+Ví dụ 昨日、納豆を食べてみました。 — Hôm qua tôi đã ăn thử natto.
+Ví dụ 納豆を食べたことがあります。 — Tôi đã từng ăn natto.
+Lỗi và cách sửa ×食べるみます → ○食べてみます. 食べたい và 食べてみたい khác trọng tâm “muốn ăn” và “muốn thử ăn”.
+Mức 1 theo thang biên soạn.
+Liên kết A A-L13-04, A-L11-01, A-L11-03
+Nguồn ngữ pháp đối chiếu
+C-44 のような・のように・みたい: giống nhau và chức năng bổ nghĩa
+Các mẫu NのようなN; NのようにV／A; Nみたい
+Cách hình thành 雪のような花; 雪のように白い; 雪みたいだ／雪みたいな花／雪みたいに白い.
+Khác biệt cốt lõi ような đứng trước danh từ; ように bổ nghĩa động từ/tính từ; みたい có thể là so sánh tương tự khẩu ngữ hoặc suy đoán theo dấu hiệu.
+Điều kiện lựa chọn 
+* Hỏi phía sau là danh từ hay vị ngữ để chọn な／に.
+* “Hoa giống tuyết”: 雪のような花.
+* “Trắng như tuyết”: 雪のように白い.
+Giới hạn thay thế Nのように／Nのような trong Genki A-L22-06 không đồng nhất với ように chỉ mục đích. ～ようだ suy đoán là chức năng cần đánh dấu riêng nếu mở rộng.
+Ví dụ 雪のような白い花です。 — Đó là bông hoa trắng giống như tuyết.
+Ví dụ この花は雪のように白いです。 — Bông hoa này trắng như tuyết.
+Ví dụ この花は雪みたいです。 — Bông hoa này giống tuyết.
+Lỗi và cách sửa ×雪のように花 → ○雪のような花; ×雪のような白い → ○雪のように白い.
+Mức 2 theo thang biên soạn.
+Liên kết A A-L22-06, A-L17-05
+Nguồn ngữ pháp đối chiếu
+7 Phạm vi kiểm kê và nguồn
+Trạng thái nguồn là một phần của bản đồ. Mục A đã có bằng chứng vị trí đầy đủ; các mục B chưa kiểm kê hết tiếp tục để mở. Một mẫu đúng tiếng Nhật không tự động chứng minh nó xuất hiện trong Genki tại một bài cụ thể.
+* A hoàn tất khi có đúng mọi cặp bài–số mục trong syllabus chính thức, không gộp mất các đơn vị lặp lại và không thêm một mục mở rộng vào tổng 137.
+* B chỉ mang trạng thái đã xác minh cho từng mục có nguồn chỉ rõ vị trí E, U hoặc C. Có tên chương hoặc chủ đề trong mục lục chưa đủ để biết tất cả biểu đạt trong trang đó.
+* B cần tách hai trường: biểu đạt đã xác minh xuất hiện trong sách và cách dùng đã đọc đầy đủ. Đính chính chỉ chỉ ra vị trí thì không được dùng làm bằng chứng cho toàn bộ sắc thái sử dụng.
+* Một mẫu lặp lại ở A và B giữ một bản chất ngữ pháp nhưng có nhiều vị trí nguồn. Mục B bổ sung sắc thái hoặc tình huống, không cộng thêm vào 137 mục A.
+* C hoàn tất ở mức tài liệu đối chiếu khi từng nhóm có công thức, khác biệt cốt lõi, điều kiện sử dụng, giới hạn thay thế, ví dụ gốc có dịch và lỗi thường gặp; nguồn ngoài Genki giải thích ngữ pháp, không chứng minh vị trí trong Genki.
+* Để chốt toàn bộ B cần đối chiếu Grammar Index của cả hai quyển, từng Expression Notes, Useful Expressions, Culture Notes và đính chính theo lần in. Các ô chưa kiểm kê đầy đủ giữ trạng thái mở.
+Bảng kiểm kê B theo bài
+Bài
+	Expression Notes
+	Useful Expressions
+	Culture Notes
+	Mở đầu
+	Expression Notes 1
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	あいさつとおじぎ — Greetings and Bowing
+Có trong mục lục; nội dung còn mở
+	1
+	Expression Notes 2
+Đã đọc phần này trong mẫu chính thức
+	じかん — Time
+Có trong mục lục; nội dung còn mở
+	にほんじんのなまえ — Japanese Names
+Có trong mục lục; nội dung còn mở
+	2
+	Expression Notes 3
+Đính chính hoặc chỉ mục xác nhận một phần
+	きょうしつ — In the Classroom
+Đính chính hoặc chỉ mục xác nhận một phần
+	にほんのおかね — Japanese Currency
+Có trong mục lục; nội dung còn mở
+	3
+	Expression Notes 4
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	日本の家 — Japanese Houses
+Có trong mục lục; nội dung còn mở
+	4
+	Expression Notes 5
+Có trong mục lục; nội dung còn mở
+	日・週・月・年 — Days/Weeks/Months/Years
+Có trong mục lục; nội dung còn mở
+	日本の祝日 — Japanese National Holidays
+Đính chính xác nhận một phần nội dung
+	5
+	Expression Notes 6
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	日本の祭り — Japanese Festivals
+Có trong mục lục; nội dung còn mở
+	6
+	Expression Notes 7
+Có trong mục lục; nội dung còn mở
+	道を聞く／教える — Directions
+Có trong mục lục; nội dung còn mở
+	日本の教育制度 (1) — Education (1)
+Có trong mục lục; nội dung còn mở
+	7
+	Expression Notes 8
+Có trong mục lục; nội dung còn mở
+	体の部分 — Parts of the Body
+Đính chính hoặc chỉ mục xác nhận một phần
+	家族の呼び方 — Kinship Terms
+Có trong mục lục; nội dung còn mở
+	8
+	Expression Notes 9
+Đã đọc phần này trong mẫu chính thức
+	スーパーで — At the Supermarket
+Đã đọc phần này trong mẫu chính thức
+	日本の食べ物 — Foods in Japan
+Đã đọc; không ghi nhận cấu trúc mới độc lập
+	9
+	Không được liệt kê trong mục lục bản dịch chính thức
+	色 — Colors
+Có trong mục lục; nội dung còn mở
+	日本の伝統文化 — Traditional Culture
+Có trong mục lục; nội dung còn mở
+	10
+	Expression Notes 10
+Đính chính hoặc chỉ mục xác nhận một phần
+	駅で — At the Station
+Có trong mục lục; nội dung còn mở
+	日本の交通機関 — Public Transportation
+Có trong mục lục; nội dung còn mở
+	11
+	Expression Notes 11
+Đính chính hoặc chỉ mục xác nhận một phần
+	日本語のクラスで — In Japanese Class
+Có trong mục lục; nội dung còn mở
+	お正月 — New Year's
+Có trong mục lục; nội dung còn mở
+	12
+	Expression Notes 12
+Đính chính hoặc chỉ mục xác nhận một phần
+	健康と病気 — Health and Illness
+Có trong mục lục; nội dung còn mở
+	日本の気候 — Climate
+Có trong mục lục; nội dung còn mở
+	13
+	Expression Notes 1
+Đã đọc phần này trong mẫu chính thức
+	銀行で — At the Bank
+Có trong mục lục; nội dung còn mở
+	元号と干支 — Names of Years
+Có trong mục lục; nội dung còn mở
+	14
+	Expression Notes 2
+Đính chính hoặc chỉ mục xác nhận một phần
+	数え方 — Counters
+Có trong mục lục; nội dung còn mở
+	日本の年中行事 — Annual Events
+Có trong mục lục; nội dung còn mở
+	15
+	Expression Notes 3
+Có trong mục lục; nội dung còn mở
+	ホテルで — At the Hotel
+Có trong mục lục; nội dung còn mở
+	日本の宿 — Accommodations
+Có trong mục lục; nội dung còn mở
+	16
+	Expression Notes 4
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	贈り物の習慣 — Gift-giving
+Có trong mục lục; nội dung còn mở
+	17
+	Expression Notes 5
+Có trong mục lục; nội dung còn mở
+	美容院／ヘアサロンで — At the Hair Salon
+Có trong mục lục; nội dung còn mở
+	日本人のジェスチャー — Gestures
+Có trong mục lục; nội dung còn mở
+	18
+	Expression Notes 6
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	すし — Sushi
+Có trong mục lục; nội dung còn mở
+	19
+	Expression Notes 7
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	訪問のしかた — Visiting Someone's House
+Có trong mục lục; nội dung còn mở
+	20
+	Không được liệt kê trong mục lục bản dịch chính thức
+	Không được liệt kê ở syllabus
+	日本のポップカルチャー — Pop Culture
+Có trong mục lục; nội dung còn mở
+	21
+	Expression Notes 8
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	日本の宗教 — Religion
+Có trong mục lục; nội dung còn mở
+	22
+	Expression Notes 9
+Có trong mục lục; nội dung còn mở
+	Không được liệt kê ở syllabus
+	日本の教育制度 (2) — Education (2)
+Có trong mục lục; nội dung còn mở
+	23
+	Không được liệt kê trong mục lục bản dịch chính thức
+	Không được liệt kê ở syllabus
+	ことわざ — Proverbs
+Đính chính xác nhận một phần nội dung
+	
+
+Các phần B còn mở
+* ～ちゃう／～じゃう: Khẩu ngữ có ích để đối chiếu với ～てしまう; vị trí trong Genki E/U/C chưa xác minh.
+* ～とく: Khẩu ngữ thường đối chiếu với ～ておく; cần kiểm tra nguyên sách trước khi gán lesson/section.
+* ～たがる／ほしがる: Ứng viên để kiểm tra cách mô tả mong muốn người thứ ba; chưa xác minh vị trí chính xác trong E/U/C.
+* 知っています／知りません: Cặp diễn đạt trạng thái biết/không biết cần rà soát; chưa gán mục B hoặc trang.
+Tài liệu nguồn
+1. Trao đổi gốc về GENKI MASTER GRAMMAR MAP
+2. Genki — Giới thiệu Genki, cấu trúc sách và Grammar Index
+3. Genki — Syllabus chính thức Genki 3rd Edition — tiếng Anh
+4. Genki — Các thay đổi ngữ pháp giữa phiên bản 2 và 3
+5. Genki — Đính chính Genki 3rd Edition — tháng 3/2026
+6. Genki — Syllabus chính thức Genki 3rd Edition — tiếng Nhật
+7. Genki — index.html
+8. Genki — Bản dịch ngữ pháp tiếng Nhật — trang mẫu chính thức
+9. Genki — Genki I, bài 8 — trang mẫu chính thức
+10. Genki — resources
+11. Genki — Thông báo phát hành Grammar Index
+12. TUFS — Mô đun ngữ pháp 094 (C-01)
+13. TUFS — Mô đun ngữ pháp 084 (C-01, C-03)
+14. TUFS — Mô đun ngữ pháp 083 (C-02)
+15. Japan Foundation — Tài liệu BMA00018 (C-02, C-42)
+16. Japan Foundation — Tài liệu BTS00030 (C-02)
+17. TUFS — Mô đun ngữ pháp 095 (C-03, C-24, C-26, C-38)
+18. TUFS — Mô đun ngữ pháp 081 (C-04)
+19. Japan Foundation — Tài liệu BTS00120 (C-04)
+20. Japan Foundation — Tài liệu 201006.html (C-04)
+21. TUFS — Mô đun ngữ pháp 082 (C-05)
+22. Japan Foundation — Tài liệu BTS00029 (C-05)
+23. TUFS — Mô đun ngữ pháp 093 (C-06)
+24. TUFS — Mô đun ngữ pháp 044 (C-07)
+25. TUFS — Mô đun ngữ pháp 045 (C-07, C-41)
+26. TUFS — Mô đun ngữ pháp 046 (C-08, C-09)
+27. TUFS — Mô đun ngữ pháp 088 (C-08, C-43)
+28. Japan Foundation — Tài liệu setsumei14_4.pdf (C-09)
+29. TUFS — Mô đun ngữ pháp 067 (C-10)
+30. TUFS — Mô đun ngữ pháp 069 (C-10)
+31. Japan Foundation — Tài liệu BMA00032 (C-11)
+32. Japan Foundation — Tài liệu BTS00091 (C-11, C-20)
+33. TUFS — Mô đun ngữ pháp 058 (C-12)
+34. TUFS — Mô đun ngữ pháp 059 (C-12)
+35. Japan Foundation — Tài liệu BTS00136 (C-13)
+36. Japan Foundation — Tài liệu BMA00096 (C-13, C-19)
+37. TUFS — Mô đun ngữ pháp 062 (C-14)
+38. TUFS — Mô đun ngữ pháp 063 (C-14)
+39. TUFS — Mô đun ngữ pháp 076 (C-15, C-16, C-44)
+40. Japan Foundation — Tài liệu BMA00042 (C-17)
+41. Japan Foundation — Tài liệu BMA00016 (C-17)
+42. TUFS — Mô đun ngữ pháp 085 (C-18)
+43. TUFS — Mô đun ngữ pháp 086 (C-19)
+44. Japan Foundation — Tài liệu BTS00090 (C-21)
+45. Japan Foundation — Tài liệu BMA00031 (C-21)
+46. Japan Foundation — Tài liệu BMA00076 (C-21)
+47. Japan Foundation — Tài liệu BMA00037 (C-21)
+48. TUFS — Mô đun ngữ pháp 074 (C-22)
+49. Japan Foundation — Tài liệu BMA00085 (C-22)
+50. TUFS — Mô đun ngữ pháp 080 (C-23)
+51. Japan Foundation — Tài liệu BTS00038 (C-24)
+52. TUFS — Mô đun ngữ pháp 053 (C-24, C-25, C-32)
+53. Japan Foundation — Tài liệu BTS00122 (C-26)
+54. Japan Foundation — Tài liệu BTS00101 (C-27)
+55. Japan Foundation — Tài liệu BTS00002 (C-28)
+56. TUFS — Mô đun ngữ pháp 092 (C-29)
+57. Japan Foundation — Tài liệu BMA00089 (C-29)
+58. Japan Foundation — Tài liệu BTS00145 (C-30)
+59. Japan Foundation — Tài liệu BTS00067 (C-30)
+60. Japan Foundation — Tài liệu BTS00012 (C-31, C-34)
+61. Japan Foundation — Tài liệu BTS00133 (C-33)
+62. Japan Foundation — Tài liệu BMA00030 (C-33)
+63. TUFS — Mô đun ngữ pháp 012 (C-35)
+64. TUFS — Mô đun ngữ pháp 014 (C-35)
+65. TUFS — Mô đun ngữ pháp 042 (C-36)
+66. TUFS — Mô đun ngữ pháp 096 (C-37)
+67. TUFS — Mô đun ngữ pháp 018 (C-39)
+68. TUFS — Mô đun ngữ pháp 047 (C-40)
+69. TUFS — Mô đun ngữ pháp 048 (C-40)
+70. Japan Foundation — Tài liệu BTS00033 (C-41)
+71. Japan Foundation — Tài liệu BTS00119 (C-42)
+Các ví dụ mới, cách phân nhóm, mức khó và ghi chú đối chiếu là nội dung biên soạn. Nguồn xuất bản xác nhận phạm vi và vị trí; nguồn ngôn ngữ học được dùng để kiểm tra cách dùng. Những phần mở rộng trong C không làm tăng số mục A hoặc tự động trở thành mục B.
+GENKI MASTER GRAMMAR MAP
