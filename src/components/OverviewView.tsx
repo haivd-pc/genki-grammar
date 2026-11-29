@@ -18,6 +18,7 @@ interface OverviewViewProps {
   onNavigate: (target: NavTarget) => void;
   onOpenSearch: () => void;
   onOpenFlashcards: (config: FlashcardLaunchConfig) => void;
+  onOpenAchievements: () => void;
   onChangeDailyGoal: (goal: number) => void;
 }
 
@@ -28,13 +29,13 @@ export function OverviewView({
   onNavigate,
   onOpenSearch,
   onOpenFlashcards,
+  onOpenAchievements,
   onChangeDailyGoal,
 }: OverviewViewProps) {
   const [activeMorphId, setActiveMorphId] = useState(
     dataset.morphologySections[1]?.id ?? 'morph-4-2'
   );
   const [showFiveSentences, setShowFiveSentences] = useState(false);
-  const [achievementsExpanded, setAchievementsExpanded] = useState(false);
   const [openRefPanels, setOpenRefPanels] = useState<{
     guide: boolean;
     updates: boolean;
@@ -266,38 +267,21 @@ export function OverviewView({
           </div>
         </div>
 
-        {/* Row 2: 7-Day Progress Chart (7 cols) + Compact 3-Milestone Achievements (5 cols, expands full-width) */}
-        {achievementsExpanded ? (
-          <div className="space-y-5">
+        {/* Row 2: 7-Day Progress Chart (7 cols) + Compact 3-Milestone Achievements (5 cols, opens dialog) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          <div className="lg:col-span-7">
             <WeeklyProgressChart
               studyState={studyState}
               onNavigate={onNavigate}
             />
+          </div>
+          <div className="lg:col-span-5">
             <AchievementsCard
               studyState={studyState}
-              compact
-              expanded
-              onToggleExpanded={() => setAchievementsExpanded(false)}
+              onOpenAll={onOpenAchievements}
             />
           </div>
-        ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-7">
-              <WeeklyProgressChart
-                studyState={studyState}
-                onNavigate={onNavigate}
-              />
-            </div>
-            <div className="lg:col-span-5">
-              <AchievementsCard
-                studyState={studyState}
-                compact
-                expanded={false}
-                onToggleExpanded={() => setAchievementsExpanded(true)}
-              />
-            </div>
-          </div>
-        )}
+        </div>
       </div>
 
       {/* Section 1: Lesson Index (L01-L23) — Promoted for Fast Study Entry */}

@@ -1,6 +1,7 @@
 import { ArrowRight, Clock, Search, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { dataset, getItemSummary } from '../data/grammarData';
+import { useDialogScrollLock } from '../hooks/useDialogScrollLock';
 import type { NavTarget, SearchHit, StudyStoreState } from '../types/grammar';
 import { searchGrammar } from '../utils/search';
 
@@ -48,6 +49,9 @@ export function QuickSearchModal({
   const [category, setCategory] = useState<'ALL' | 'A' | 'B' | 'C' | 'GROUP'>('ALL');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useDialogScrollLock(open, dialogRef);
 
   useEffect(() => {
     if (open) {
@@ -112,6 +116,7 @@ export function QuickSearchModal({
 
   return (
     <div
+      ref={dialogRef}
       className="fixed inset-0 z-50 flex items-start justify-center bg-ink/25 backdrop-blur-[2px] px-4 pt-[8vh] sm:pt-[11vh]"
       role="dialog"
       aria-modal="true"
@@ -182,7 +187,7 @@ export function QuickSearchModal({
         </div>
 
         {/* Results or Suggestions */}
-        <div className="max-h-[58vh] overflow-y-auto calm-scroll">
+        <div className="max-h-[58vh] overflow-y-auto calm-scroll overscroll-contain">
           {!query.trim() ? (
             <div className="p-5 space-y-6">
               <div>

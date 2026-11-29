@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { bByAId, cByAId, dataset, groupById } from '../data/grammarData';
+import { useDialogScrollLock } from '../hooks/useDialogScrollLock';
 import type {
   GrammarAItem,
   GrammarBook,
@@ -88,6 +89,8 @@ export function GrammarAView({
     initialGroupFilter !== null
   );
   const [mobileListOpen, setMobileListOpen] = useState(false);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
+  useDialogScrollLock(mobileListOpen, mobileDrawerRef);
   const [pinnedFilterIds, setPinnedFilterIds] = useState<Set<string>>(() => new Set());
 
   // Clear sidebar pins whenever the user intentionally changes any filter
@@ -525,7 +528,7 @@ export function GrammarAView({
       {/* Scrollable Index List */}
       <div
         ref={listContainerRef}
-        className="flex-1 overflow-y-auto calm-scroll divide-y divide-hairline"
+        className="flex-1 overflow-y-auto calm-scroll overscroll-contain divide-y divide-hairline"
       >
         {filteredItems.length === 0 ? (
           <div className="p-6 text-center space-y-2">
@@ -646,6 +649,7 @@ export function GrammarAView({
       {/* Mobile Drawer Overlay */}
       {mobileListOpen && (
         <div
+          ref={mobileDrawerRef}
           className="fixed inset-0 z-40 lg:hidden bg-ink/25 flex"
           role="dialog"
           aria-modal="true"

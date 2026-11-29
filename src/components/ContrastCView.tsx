@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { aById, dataset } from '../data/grammarData';
+import { useDialogScrollLock } from '../hooks/useDialogScrollLock';
 import type {
   ContrastCItem,
   ContrastExample,
@@ -141,6 +142,8 @@ export function ContrastCView({
 }: ContrastCViewProps) {
   const [inlineQuery, setInlineQuery] = useState('');
   const [mobileListOpen, setMobileListOpen] = useState(false);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
+  useDialogScrollLock(mobileListOpen, mobileDrawerRef);
   const [showAllCSources, setShowAllCSources] = useState(false);
 
   const filteredItems = useMemo(() => {
@@ -269,7 +272,7 @@ export function ContrastCView({
 
       <ul
         ref={listContainerRef}
-        className="flex-1 overflow-y-auto calm-scroll divide-y divide-hairline"
+        className="flex-1 overflow-y-auto calm-scroll overscroll-contain divide-y divide-hairline"
       >
         {filteredItems.map((item) => {
           const isActive = item.id === activeItem.id;
@@ -350,6 +353,7 @@ export function ContrastCView({
 
       {mobileListOpen && (
         <div
+          ref={mobileDrawerRef}
           className="fixed inset-0 z-40 lg:hidden bg-ink/25 flex"
           role="dialog"
           aria-modal="true"

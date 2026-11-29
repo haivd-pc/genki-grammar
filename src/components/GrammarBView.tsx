@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, Bookmark, Check, List, RotateCcw, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { aById, bById, cById, dataset } from '../data/grammarData';
+import { useDialogScrollLock } from '../hooks/useDialogScrollLock';
 import type {
   BCategory,
   GrammarBItem,
@@ -64,6 +65,8 @@ export function GrammarBView({
   const [catFilter, setCatFilter] = useState<'ALL' | BCategory>('ALL');
   const [inlineQuery, setInlineQuery] = useState('');
   const [mobileListOpen, setMobileListOpen] = useState(false);
+  const mobileDrawerRef = useRef<HTMLDivElement>(null);
+  useDialogScrollLock(mobileListOpen, mobileDrawerRef);
 
   const filteredItems = useMemo(() => {
     const q = normalizeQuery(inlineQuery);
@@ -224,7 +227,7 @@ export function GrammarBView({
 
       <ul
         ref={listContainerRef}
-        className="flex-1 overflow-y-auto calm-scroll divide-y divide-hairline"
+        className="flex-1 overflow-y-auto calm-scroll overscroll-contain divide-y divide-hairline"
       >
         {filteredItems.map((item) => {
           const isActive = item.id === activeItem.id;
@@ -348,6 +351,7 @@ export function GrammarBView({
 
           {mobileListOpen && (
             <div
+              ref={mobileDrawerRef}
               className="fixed inset-0 z-40 lg:hidden bg-ink/25 flex"
               role="dialog"
               aria-modal="true"

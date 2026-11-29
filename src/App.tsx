@@ -5,6 +5,7 @@ import type {
   AuthAccountUser,
   CloudSyncState,
 } from './components/AccountMenu';
+import { AchievementsModal } from './components/AchievementsModal';
 import { BookmarksView } from './components/BookmarksView';
 import { ContrastCView } from './components/ContrastCView';
 import {
@@ -19,6 +20,7 @@ import { OverviewView } from './components/OverviewView';
 import { QuickSearchModal } from './components/QuickSearchModal';
 import { aByGroup, aByLesson, dataset, getSectionForId } from './data/grammarData';
 import { auth } from './firebase';
+import { scrollWindowSafely } from './hooks/useDialogScrollLock';
 import {
   clearLocalStudyRecord,
   getUserProfileKey,
@@ -113,6 +115,7 @@ export default function App() {
   const [navHistory, setNavHistory] = useState<HistoryEntry[]>([]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [flashcardOpen, setFlashcardOpen] = useState(false);
+  const [achievementsOpen, setAchievementsOpen] = useState(false);
   const [flashcardConfig, setFlashcardConfig] = useState<FlashcardLaunchConfig>({
     mode: 'smart',
   });
@@ -728,7 +731,7 @@ export default function App() {
       if (target.tab === 'grammarA' && target.itemId) setSelectedAId(target.itemId);
       if (target.tab === 'grammarB' && target.itemId) setSelectedBId(target.itemId);
       if (target.tab === 'contrastC' && target.itemId) setSelectedCId(target.itemId);
-      window.scrollTo(0, 0);
+      scrollWindowSafely(0);
     };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
@@ -740,10 +743,11 @@ export default function App() {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setFlashcardOpen(false);
+        setAchievementsOpen(false);
         setSearchOpen((v) => !v);
         return;
       }
-      if (e.key === '/' && !searchOpen && !flashcardOpen) {
+      if (e.key === '/' && !searchOpen && !flashcardOpen && !achievementsOpen) {
         const tag = (e.target as HTMLElement | null)?.tagName;
         if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
           e.preventDefault();
@@ -753,7 +757,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [searchOpen, flashcardOpen]);
+  }, [searchOpen, flashcardOpen, achievementsOpen]);
 
   const recordVisit = useCallback((id: string) => {
     const sec = getSectionForId(id);
@@ -820,7 +824,7 @@ export default function App() {
       }
 
       setActiveTab(target.tab);
-      window.scrollTo(0, 0);
+      scrollWindowSafely(0);
     },
     [pushCurrentToHistory, recordVisit]
   );
@@ -833,21 +837,21 @@ export default function App() {
       if (last.tab === 'grammarA' && last.itemId) setSelectedAId(last.itemId);
       if (last.tab === 'grammarB' && last.itemId) setSelectedBId(last.itemId);
       if (last.tab === 'contrastC' && last.itemId) setSelectedCId(last.itemId);
-      window.scrollTo(0, 0);
+      scrollWindowSafely(0);
       return prev.slice(0, -1);
     });
   }, []);
 
   const handleSelectTab = useCallback((tab: SectionTab) => {
     setActiveTab(tab);
-    window.scrollTo(0, 0);
+    scrollWindowSafely(0);
   }, []);
 
   const handleSelectA = useCallback(
     (id: string) => {
       setSelectedAId(id);
       recordVisit(id);
-      window.scrollTo(0, 0);
+      scrollWindowSafely(0);
     },
     [recordVisit]
   );
@@ -856,7 +860,7 @@ export default function App() {
     (id: string) => {
       setSelectedBId(id);
       recordVisit(id);
-      window.scrollTo(0, 0);
+      scrollWindowSafely(0);
     },
     [recordVisit]
   );
@@ -865,7 +869,7 @@ export default function App() {
     (id: string) => {
       setSelectedCId(id);
       recordVisit(id);
-      window.scrollTo(0, 0);
+      scrollWindowSafely(0);
     },
     [recordVisit]
   );
@@ -902,15 +906,22 @@ export default function App() {
 
   const handleOpenFlashcards = useCallback((config: FlashcardLaunchConfig) => {
     setSearchOpen(false);
+    setAchievementsOpen(false);
     setFlashcardConfig(config);
     setFlashcardOpen(true);
+  }, []);
+
+  const handleOpenAchievements = useCallback(() => {
+    setSearchOpen(false);
+    setFlashcardOpen(false);
+    setAchievementsOpen(true);
   }, []);
 
   const handleToggleRecallMode = useCallback(() => {
     setRecallMode((v) => !v);
   }, []);
 
-  const shortcutsBlocked = searchOpen || flashcardOpen;
+  const shortcutsBlocked = searchOpen || flashcardOpen || achievementsOpen;
   const stats = computeStudyStats(studyState);
 
   return (
@@ -933,6 +944,7 @@ export default function App() {
             onNavigate={handleNavigate}
             onOpenSearch={() => setSearchOpen(true)}
             onOpenFlashcards={handleOpenFlashcards}
+            onOpenAchievements={handleOpenAchievements}
             onChangeDailyGoal={handleChangeDailyGoal}
           />
         )}
@@ -1047,6 +1059,12 @@ export default function App() {
         onNavigate={handleNavigate}
         onChangeStatus={handleChangeStatus}
         onConfirmSrsReview={handleConfirmSrsReview}
+      />
+
+      <AchievementsModal
+        open={achievementsOpen}
+        studyState={studyState}
+        onClose={() => setAchievementsOpen(false)}
       />
     </div>
   );

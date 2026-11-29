@@ -8,8 +8,9 @@ import {
   Shuffle,
   X,
 } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { dataset } from '../data/grammarData';
+import { useDialogScrollLock } from '../hooks/useDialogScrollLock';
 import type { GrammarAItem, NavTarget, StudyStatus, StudyStoreState } from '../types/grammar';
 import { computeSrsInfo } from '../utils/bookmarks';
 import {
@@ -55,6 +56,9 @@ export function FlashcardModal({
   const [rememberedIds, setRememberedIds] = useState<string[]>([]);
   const [missedItems, setMissedItems] = useState<GrammarAItem[]>([]);
   const [sessionDone, setSessionDone] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+
+  useDialogScrollLock(open, dialogRef);
 
   const counts = useMemo(
     () => summarizeFlashcardDeckCounts(studyState, dataset.grammarA),
@@ -207,7 +211,8 @@ export function FlashcardModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-5 overflow-y-auto"
+      ref={dialogRef}
+      className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-xs flex items-start sm:items-center justify-center p-3 sm:p-5 overflow-y-auto overscroll-contain"
       role="dialog"
       aria-modal="true"
       aria-label="Phiên ôn thẻ Flashcard ngữ pháp"
