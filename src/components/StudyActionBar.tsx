@@ -68,29 +68,9 @@ export function StudyActionBar({
 
   return (
     <div className="space-y-3 py-3 border-y border-hairline">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        {/* Leading group: Progress Status (Check) + Study Tools */}
         <div className="flex flex-wrap items-center gap-2">
-          {/* Bookmark Toggle */}
-          <button
-            type="button"
-            onClick={() => onToggleBookmark(itemId, section)}
-            aria-pressed={bookmarked}
-            aria-label={bookmarked ? `Bỏ lưu dấu trang ${itemLabel}` : `Lưu dấu trang ${itemLabel}`}
-            title={bookmarked ? 'Đã lưu dấu trang — bấm để bỏ lưu' : 'Lưu dấu trang'}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-              bookmarked
-                ? 'bg-ochre-tint text-ochre-ink border-ochre-border'
-                : 'bg-surface text-ink-secondary border-hairline-strong hover:border-indigo-ink/40 hover:text-ink'
-            }`}
-          >
-            <Bookmark
-              className="w-3.5 h-3.5 shrink-0"
-              fill={bookmarked ? 'currentColor' : 'none'}
-              aria-hidden="true"
-            />
-            <span>Dấu trang</span>
-          </button>
-
           {/* Study Status Segmented Control */}
           <div
             role="group"
@@ -105,7 +85,7 @@ export function StudyActionBar({
                   type="button"
                   onClick={() => onChangeStatus(itemId, section, opt.id)}
                   aria-pressed={active}
-                  className={`px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-md border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? opt.id === 'mastered'
                         ? 'bg-sage-tint text-sage-ink border-sage-border'
@@ -115,7 +95,15 @@ export function StudyActionBar({
                       : 'border-transparent text-ink-muted hover:text-ink'
                   }`}
                 >
-                  {opt.label}
+                  {opt.id === 'mastered' && (
+                    <Check
+                      className={`w-3 h-3 shrink-0 ${
+                        active ? 'text-sage-ink stroke-[2.5]' : 'text-ink-subtle'
+                      }`}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{opt.label}</span>
                 </button>
               );
             })}
@@ -128,7 +116,7 @@ export function StudyActionBar({
               onClick={onToggleRecallMode}
               aria-pressed={recallMode}
               title="Ẩn công thức và nghĩa tiếng Việt để tự kiểm tra (Phím H)"
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 recallMode
                   ? 'bg-indigo-ink text-surface border-indigo-ink'
                   : 'bg-surface text-ink-secondary border-hairline-strong hover:border-indigo-ink/40 hover:text-ink'
@@ -149,7 +137,7 @@ export function StudyActionBar({
             onClick={() => setNoteOpen((v) => !v)}
             aria-expanded={noteOpen}
             title={savedNote.trim().length > 0 ? 'Đã có ghi chú cá nhân' : 'Thêm ghi chú cá nhân'}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               noteOpen || savedNote.trim().length > 0
                 ? 'bg-indigo-tint/70 text-indigo-ink border-indigo-border'
                 : 'bg-surface text-ink-secondary border-hairline-strong hover:text-ink'
@@ -165,35 +153,59 @@ export function StudyActionBar({
           </button>
         </div>
 
-        {/* Reading Font Size Switcher */}
-        <div
-          role="group"
-          aria-label="Cỡ chữ đọc"
-          className="inline-flex items-center gap-0.5 p-0.5 bg-surface-muted rounded-lg border border-hairline"
-        >
-          {(
-            [
-              { id: 'sm', label: 'A−', title: 'Cỡ chữ nhỏ' },
-              { id: 'md', label: 'A', title: 'Cỡ chữ chuẩn' },
-              { id: 'lg', label: 'A+', title: 'Cỡ chữ lớn' },
-            ] as const
-          ).map((opt) => (
-            <button
-              key={opt.id}
-              type="button"
-              title={opt.title}
-              aria-label={opt.title}
-              aria-pressed={fontScale === opt.id}
-              onClick={() => onChangeFontScale(opt.id)}
-              className={`w-8 py-1 text-xs font-medium rounded-md border transition-colors text-center cursor-pointer ${
-                fontScale === opt.id
-                  ? 'bg-surface text-indigo-ink border-hairline-strong'
-                  : 'border-transparent text-ink-muted hover:text-ink'
-              }`}
-            >
-              {opt.label}
-            </button>
-          ))}
+        {/* Trailing group: Bookmark Ribbon + Font Size */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Bookmark Toggle */}
+          <button
+            type="button"
+            onClick={() => onToggleBookmark(itemId, section)}
+            aria-pressed={bookmarked}
+            aria-label={bookmarked ? `Bỏ lưu dấu trang ${itemLabel}` : `Lưu dấu trang ${itemLabel}`}
+            title={bookmarked ? 'Đã lưu dấu trang — bấm để bỏ lưu (Phím B)' : 'Lưu dấu trang (Phím B)'}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              bookmarked
+                ? 'bg-ochre-tint text-ochre-ink border-ochre-border'
+                : 'bg-surface text-ink-secondary border-hairline-strong hover:border-ochre-border hover:text-ochre-ink'
+            }`}
+          >
+            <Bookmark
+              className="w-3.5 h-3.5 shrink-0"
+              fill={bookmarked ? 'currentColor' : 'none'}
+              aria-hidden="true"
+            />
+            <span>Dấu trang</span>
+          </button>
+
+          {/* Reading Font Size Switcher */}
+          <div
+            role="group"
+            aria-label="Cỡ chữ đọc"
+            className="inline-flex items-center gap-0.5 p-0.5 bg-surface-muted rounded-lg border border-hairline"
+          >
+            {(
+              [
+                { id: 'sm', label: 'A−', title: 'Cỡ chữ nhỏ' },
+                { id: 'md', label: 'A', title: 'Cỡ chữ chuẩn' },
+                { id: 'lg', label: 'A+', title: 'Cỡ chữ lớn' },
+              ] as const
+            ).map((opt) => (
+              <button
+                key={opt.id}
+                type="button"
+                title={opt.title}
+                aria-label={opt.title}
+                aria-pressed={fontScale === opt.id}
+                onClick={() => onChangeFontScale(opt.id)}
+                className={`w-7 py-1 text-xs font-medium rounded-md border transition-colors text-center cursor-pointer ${
+                  fontScale === opt.id
+                    ? 'bg-surface text-indigo-ink border-hairline-strong'
+                    : 'border-transparent text-ink-muted hover:text-ink'
+                }`}
+              >
+                {opt.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

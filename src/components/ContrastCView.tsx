@@ -295,35 +295,45 @@ export function ContrastCView({
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span
-                    className={`font-mono text-[11px] tabular-nums ${
-                      isActive ? 'text-indigo-ink font-medium' : 'text-ink-muted'
-                    }`}
-                  >
-                    {item.id}
-                  </span>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span
+                      className={`font-mono text-[11px] tabular-nums ${
+                        isActive ? 'text-indigo-ink font-medium' : 'text-ink-muted'
+                      }`}
+                    >
+                      {item.id}
+                    </span>
+                    {itemRec?.bookmarked && (
+                      <Bookmark
+                        className="w-3 h-3 text-ochre-ink shrink-0"
+                        fill="currentColor"
+                        aria-label="Đã lưu dấu trang"
+                      />
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
                     {itemSrs?.isDue ? (
                       <span
                         title={`Đến hạn ôn SRS (${itemSrs.shortLabel})`}
                         aria-label={`Đến hạn ôn SRS (${itemSrs.shortLabel})`}
                         className="inline-flex items-center gap-0.5 font-mono text-[10px] font-medium text-ochre-ink"
                       >
-                        <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                        SRS
+                        <RotateCcw className="w-3 h-3 shrink-0" aria-hidden="true" />
+                        <span>SRS</span>
                       </span>
-                    ) : (
-                      itemRec?.status === 'mastered' && (
-                        <Check className="w-3.5 h-3.5 text-sage-ink" aria-label="Đã nắm" />
-                      )
-                    )}
-                    {itemRec?.bookmarked && (
-                      <Bookmark
-                        className="w-3.5 h-3.5 text-ochre-ink"
-                        fill="currentColor"
-                        aria-label="Đã lưu dấu trang"
+                    ) : itemRec?.status === 'mastered' ? (
+                      <Check
+                        className="w-3.5 h-3.5 text-sage-ink shrink-0"
+                        aria-label="Đã nắm"
                       />
-                    )}
+                    ) : itemRec?.status === 'review' ? (
+                      <span
+                        title="Đang ôn"
+                        className="text-[10px] font-medium text-indigo-ink/80"
+                      >
+                        Đang ôn
+                      </span>
+                    ) : null}
                   </div>
                 </div>
                 <p className="text-[13px] font-medium mt-0.5 leading-snug">

@@ -498,145 +498,166 @@ export function BookmarksView({
           </div>
         ) : (
           <div className="divide-y divide-hairline bg-surface border border-hairline rounded-xl overflow-hidden">
-            {savedEntries.map(({ rec, summary, srs }) => (
-              <div
-                key={rec.id}
-                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-paper/50 transition-colors"
-              >
-                <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-muted tabular-nums">
-                    <span className="font-mono font-medium text-indigo-ink">
-                      {summary.id}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>{summary.meta}</span>
-                    {rec.status !== 'none' && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span
-                          className={
-                            rec.status === 'mastered'
-                              ? 'text-sage-ink font-medium'
-                              : 'text-indigo-ink font-medium'
-                          }
-                        >
-                          {STATUS_LABELS[rec.status]}
-                        </span>
-                      </>
-                    )}
-                    {srs && (
-                      <>
-                        <span aria-hidden="true">·</span>
-                        <span
-                          className={`inline-flex items-center gap-1 ${
-                            srs.isDue
-                              ? 'text-ochre-ink font-medium'
-                              : 'text-ink-muted'
-                          }`}
-                        >
-                          {srs.isDue ? (
-                            <RotateCcw className="w-3 h-3 shrink-0" aria-hidden="true" />
-                          ) : (
-                            <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
-                          )}
-                          <span>
-                            SRS: {srs.shortLabel} (Mức {srs.level}/{srs.maxLevel})
-                          </span>
-                        </span>
-                      </>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => openEntry(rec.id, rec.section)}
-                    className="text-base font-semibold text-ink hover:text-indigo-ink transition-colors text-left cursor-pointer"
-                  >
-                    {summary.title}
-                  </button>
-
-                  {rec.note.trim() && (
-                    <p className="text-sm text-ink-secondary bg-paper border border-hairline rounded-lg px-3 py-2 flex items-start gap-2 leading-relaxed">
-                      <StickyNote
-                        className="w-4 h-4 text-ink-muted mt-0.5 shrink-0"
-                        aria-hidden="true"
-                      />
-                      <span>{rec.note}</span>
-                    </p>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2 shrink-0">
-                  {srs?.isDue && (
+            {savedEntries.map(({ rec, summary, srs }) => {
+              const isMastered = rec.status === 'mastered';
+              return (
+                <div
+                  key={rec.id}
+                  className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-4 hover:bg-paper/50 transition-colors"
+                >
+                  <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                    {/* Leading Bookmark Ribbon Toggle */}
                     <button
                       type="button"
                       onClick={() => {
                         pinItemInPlace(rec.id);
-                        onConfirmSrsReview(rec.id, rec.section);
+                        onToggleBookmark(rec.id, rec.section);
                       }}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-ochre-ink bg-ochre-tint border border-ochre-border rounded-lg hover:bg-ochre-ink hover:text-surface transition-colors whitespace-nowrap cursor-pointer"
+                      aria-pressed={rec.bookmarked}
+                      aria-label={
+                        rec.bookmarked
+                          ? `Bỏ lưu dấu trang ${summary.id}`
+                          : `Lưu dấu trang ${summary.id}`
+                      }
+                      title={
+                        rec.bookmarked
+                          ? 'Đã lưu dấu trang — bấm để bỏ lưu'
+                          : 'Lưu dấu trang'
+                      }
+                      className={`mt-0.5 p-2 rounded-lg border shrink-0 transition-colors cursor-pointer ${
+                        rec.bookmarked
+                          ? 'bg-ochre-tint text-ochre-ink border-ochre-border'
+                          : 'bg-paper text-ink-muted border-hairline hover:border-ochre-border hover:text-ochre-ink'
+                      }`}
                     >
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Đã ôn (+{srs.nextIntervalDays} ngày)</span>
+                      <Bookmark
+                        className="w-4 h-4"
+                        fill={rec.bookmarked ? 'currentColor' : 'none'}
+                      />
                     </button>
-                  )}
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      pinItemInPlace(rec.id);
-                      onToggleBookmark(rec.id, rec.section);
-                    }}
-                    aria-pressed={rec.bookmarked}
-                    aria-label={
-                      rec.bookmarked
-                        ? `Bỏ lưu dấu trang ${summary.id}`
-                        : `Lưu dấu trang ${summary.id}`
-                    }
-                    className={`p-2 rounded-lg border transition-colors cursor-pointer ${
-                      rec.bookmarked
-                        ? 'bg-ochre-tint text-ochre-ink border-ochre-border'
-                        : 'bg-paper text-ink-muted border-hairline hover:text-ink'
-                    }`}
-                  >
-                    <Bookmark
-                      className="w-4 h-4"
-                      fill={rec.bookmarked ? 'currentColor' : 'none'}
-                    />
-                  </button>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-ink-muted tabular-nums">
+                        <span className="font-mono font-medium text-indigo-ink">
+                          {summary.id}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span>{summary.meta}</span>
+                        {rec.status !== 'none' && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span
+                              className={
+                                isMastered
+                                  ? 'text-sage-ink font-medium'
+                                  : 'text-indigo-ink font-medium'
+                              }
+                            >
+                              {STATUS_LABELS[rec.status]}
+                            </span>
+                          </>
+                        )}
+                        {srs && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span
+                              className={`inline-flex items-center gap-1 ${
+                                srs.isDue
+                                  ? 'text-ochre-ink font-medium'
+                                  : 'text-ink-muted'
+                              }`}
+                            >
+                              {srs.isDue ? (
+                                <RotateCcw className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              ) : (
+                                <Clock className="w-3 h-3 shrink-0" aria-hidden="true" />
+                              )}
+                              <span>
+                                SRS: {srs.shortLabel} (Mức {srs.level}/{srs.maxLevel})
+                              </span>
+                            </span>
+                          </>
+                        )}
+                      </div>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      pinItemInPlace(rec.id);
-                      onChangeStatus(
-                        rec.id,
-                        rec.section,
-                        rec.status === 'mastered' ? 'review' : 'mastered'
-                      );
-                    }}
-                    aria-pressed={rec.status === 'mastered'}
-                    aria-label={`Đổi trạng thái học của ${summary.id}`}
-                    className={`p-2 rounded-lg border transition-colors cursor-pointer ${
-                      rec.status === 'mastered'
-                        ? 'bg-sage-tint text-sage-ink border-sage-border'
-                        : 'bg-paper text-ink-muted border-hairline hover:text-ink'
-                    }`}
-                  >
-                    <Check className="w-4 h-4" />
-                  </button>
+                      <button
+                        type="button"
+                        onClick={() => openEntry(rec.id, rec.section)}
+                        className="text-base font-semibold text-ink hover:text-indigo-ink transition-colors text-left cursor-pointer"
+                      >
+                        {summary.title}
+                      </button>
 
-                  <button
-                    type="button"
-                    onClick={() => openEntry(rec.id, rec.section)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-indigo-ink bg-paper border border-hairline rounded-lg hover:border-indigo-ink/50 transition-colors cursor-pointer"
-                  >
-                    <span>Đọc</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+                      {rec.note.trim() && (
+                        <p className="text-sm text-ink-secondary bg-paper border border-hairline rounded-lg px-3 py-2 flex items-start gap-2 leading-relaxed">
+                          <StickyNote
+                            className="w-4 h-4 text-ink-muted mt-0.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span>{rec.note}</span>
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Trailing Actions: SRS Confirm + Original Checkmark + Read */}
+                  <div className="flex items-center gap-2 shrink-0 pl-12 sm:pl-0">
+                    {srs?.isDue && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          pinItemInPlace(rec.id);
+                          onConfirmSrsReview(rec.id, rec.section);
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-ochre-ink bg-ochre-tint border border-ochre-border rounded-lg hover:bg-ochre-ink hover:text-surface transition-colors whitespace-nowrap cursor-pointer"
+                      >
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                        <span>Đã ôn (+{srs.nextIntervalDays} ngày)</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        pinItemInPlace(rec.id);
+                        onChangeStatus(
+                          rec.id,
+                          rec.section,
+                          isMastered ? 'review' : 'mastered'
+                        );
+                      }}
+                      aria-pressed={isMastered}
+                      aria-label={
+                        isMastered
+                          ? `Bỏ đánh dấu Đã nắm cho ${summary.id}`
+                          : `Đánh dấu Đã nắm cho ${summary.id}`
+                      }
+                      title={
+                        isMastered
+                          ? 'Đã nắm — bấm để chuyển về Đang ôn'
+                          : 'Đánh dấu Đã nắm'
+                      }
+                      className={`p-2 rounded-lg border transition-colors cursor-pointer ${
+                        isMastered
+                          ? 'bg-sage-tint text-sage-ink border-sage-border'
+                          : 'bg-paper text-ink-muted border-hairline hover:border-sage-border hover:text-sage-ink'
+                      }`}
+                    >
+                      <Check className="w-4 h-4" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => openEntry(rec.id, rec.section)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-indigo-ink bg-paper border border-hairline rounded-lg hover:border-indigo-ink/50 transition-colors cursor-pointer"
+                    >
+                      <span>Đọc</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>
